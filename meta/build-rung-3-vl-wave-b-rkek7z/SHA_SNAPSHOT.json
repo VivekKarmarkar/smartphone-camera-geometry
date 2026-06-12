@@ -1,0 +1,10 @@
+{
+  "samples/knife.py": "0221e9eaff27ddfdb6e2f2f10d62492eff65d44378554585f3d644106ecfa0b0",
+  "samples/builder.py": "3f96c4166a9134e82d14b374e24efbd71d2fabc46770539d7a921f46fb9e1304",
+  "samples/prompt_to_spec.py": "c83e7a18fa89c58bbc9fd72e7739e70455b751f253b04d8de239481a28a501e8",
+  "samples/perceptual_score.py": "391a1a791ba1526e2cbeaeae46d6c8879f26b50f4398003ebb1234c715dad9ac",
+  "samples/verify_all.py": "a016396a1891a0dd16f18ab1916bb6927c49ca1758c8666baee31ec1331fdc65",
+  "samples/verify_wave_b.py": "732e4a49276f1587e2c258d2bbd40ac88000e8e06d893533693871151bedf0eb",
+  "samples/verify_wave_b1.py": "5376b771d5d52bd533c90780e9830fe0166540298d48d4dd27eda82a340bd51a",
+  "samples/verify_wave_b2.py": "b1bd328acb9ce46df8859aa34f4a5d37b77d47e1faba778dab3eecdc27a187aa"
+}

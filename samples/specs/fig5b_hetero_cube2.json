@@ -1,0 +1,153 @@
+{
+  "name": "fig5b_hetero_cube2",
+  "outer_geometry": "box",
+  "dimensions": {
+    "size_m": [
+      0.02,
+      0.02,
+      0.02
+    ]
+  },
+  "E_matrix": {
+    "requested": 200000.0,
+    "applied": 200000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.006,
+          0.013,
+          0.005
+        ],
+        "radius_m": 0.0045
+      },
+      "E": {
+        "requested": 1500000.0,
+        "applied": 1000000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    },
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.015,
+          0.006,
+          0.015
+        ],
+        "radius_m": 0.004
+      },
+      "E": {
+        "requested": 700000.0,
+        "applied": 700000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    },
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.016,
+          0.016,
+          0.008
+        ],
+        "radius_m": 0.0035
+      },
+      "E": {
+        "requested": 90000.0,
+        "applied": 90000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    },
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.005,
+          0.004,
+          0.013
+        ],
+        "radius_m": 0.004
+      },
+      "E": {
+        "requested": 300000.0,
+        "applied": 300000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    },
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.01,
+          0.011,
+          0.017
+        ],
+        "radius_m": 0.003
+      },
+      "E": {
+        "requested": 50000.0,
+        "applied": 50000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    },
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.011,
+          0.0035,
+          0.0035
+        ],
+        "radius_m": 0.0035
+      },
+      "E": {
+        "requested": 500000.0,
+        "applied": 500000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "approximation": true,
+  "citation": "printed p. 3728 / raw page 7",
+  "provenance": {
+    "paper": "Xiang et al., \"Tactile Elastography\", IEEE Transactions on Robotics, vol. 41, 2025 (papers/10.1109_tro.2025.3577024.pdf; printed pages 3722-3737)",
+    "replicates": "Fig. 5(b) \u2014 heterogeneous cube 2 (printed p. 3728 / raw page 7; slice label x=0.2 cm)",
+    "approximation_table": "meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md",
+    "frame": "Spec frame [0, 0.020]^3 m, z up; bottom face z=0 (fixed), pressed top face z=0.020 m. APPROXIMATION_TABLE.md states cube coordinates in a centered frame (cube z in [-0.010, +0.010] m); every table coordinate is translated by +0.010 m on each axis into this spec frame (pure frame convention per sample_schema.json, not a value change). Spec frame == world frame (Contract A box decision).",
+    "values": {
+      "cube_side_0.020_m": "approximation:true \u2014 side 0.020 m inferred from slice labels (z=0.8 cm, x=0.0 cm, y=0.0 cm; x=-0.15 cm on panels c/d) requiring span within [-1, +1] cm; printed p. 3728 / raw page 7. 'Cube' itself: caption, not approximation; slice label x=0.2 cm",
+      "material_model": "the paper gives NO analytic heterogeneous field \u2014 the entire blob parameterization (count, centers, radii, per-blob E) is replica-designed (approximation:true) to reproduce the random-looking smooth GT distribution on the jet 0.001-1.5 MPa colorbar (printed p. 3728 / raw page 7) \u2014 a visibly DIFFERENT random field from Fig. 5(a); expressed as a multi-region inclusion list (6 spheres, one E each) per the Wave B schema extension",
+      "blob_table_centered_frame": "approximation:true (all) \u2014 table centers (m)/radius (m)/E_req (Pa): b1 (-0.004,+0.003,-0.005)/0.0045/1.5e6 (hottest); b2 (+0.005,-0.004,+0.005)/0.004/7e5; b3 (+0.006,+0.006,-0.002)/0.0035/9e4; b4 (-0.005,-0.006,+0.003)/0.004/3e5; b5 (0.000,+0.001,+0.0075)/0.003/5e4 (softest); b6 (+0.001,-0.007,-0.007)/0.0035/5e5 \u2014 spec-frame centers add +0.010 m per axis plus the D-I2 nudges listed below (printed p. 3728)",
+      "E_matrix_2e5_Pa": "approximation:false \u2014 paper-stated uniform 0.2 MPa initial/background modulus (printed p. 3727)",
+      "contrast_check": "applied min 5e4 Pa, max 1e6 Pa -> 20x <= 100x cap; max clamped from 1.5e6 Pa (printed p. 3728)",
+      "bottom_face_fixed": "paper-stated kc=1000 rigid bottom attachment (printed p. 3727); the fixed-bottom-face mapping is a replica convention (approximation:false for the BC itself)"
+    },
+    "beyond_table_adjustments": [
+      "b5 center z: table +0.0075 m -> +0.007 m (0.5 mm down; sphere top was 0.5 mm above the top face; now exactly tangent).",
+      "b6 center y: table -0.007 m -> -0.0065 m and center z: table -0.007 m -> -0.0065 m (0.5 mm in each; sphere was 0.5 mm outside the -y face and the bottom face; now exactly tangent).",
+      "Centered-frame values (spec frame adds +0.010 m), forced by WAVE_B_CONTRACT D-I2; at or below the table's pixel-read resolution."
+    ]
+  },
+  "notes": [
+    "Wave B paper-replica entry authored strictly from meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md; spec-authoring step only \u2014 no GPU build performed here.",
+    "E values on disk are post-ceiling_validator {requested, applied} pairs; the builder consumes 'applied' only (FORMAL_CONTRACT C.6 / Contract H).",
+    "Heterogeneous entry: 6 sphere regions, one E each.",
+    "Expected validator warnings: E_ABOVE_CEILING on inclusions[0].E (1.5e6 -> 1e6 Pa) + CONTRAST_ABOVE_DEFAULT advisory (20x)."
+  ],
+  "tag": "B",
+  "category": "B"
+}

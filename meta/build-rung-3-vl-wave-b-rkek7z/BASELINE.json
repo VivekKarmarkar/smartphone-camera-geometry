@@ -1,0 +1,42 @@
+{
+  "phase": "wave_b3_phase0_baseline_freeze",
+  "timestamp_utc": "2026-06-10T23:59Z",
+  "verifier_exit_codes": {
+    "samples/verify_all.py": 0,
+    "samples/verify_wave_b.py": 0,
+    "samples/verify_wave_b1.py": 0,
+    "samples/verify_wave_b2.py": 0
+  },
+  "verifier_check_counts": {
+    "samples/verify_all.py": "146/146 passed",
+    "samples/verify_wave_b.py": "144/144 passed",
+    "samples/verify_wave_b1.py": "151/151 passed",
+    "samples/verify_wave_b2.py": "6/6 checks PASS (a-f)"
+  },
+  "gpu": {
+    "device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "driver": "570.153.02",
+    "cuda": "12.8",
+    "memory_used_mib": 14,
+    "compute_processes": [],
+    "note": "Only Xorg (graphics, 4 MiB) attached; no compute process occupies the GPU. Genesis builds may run serially without queueing behind anything."
+  },
+  "npz_caches": {
+    "directory": "samples/cache",
+    "naming": "<entry>_mesh.npz with arrays vertices (n,3), tets (m,4), emap (m,)",
+    "required_entries": [
+      "fig4a_cube_cake", "fig4b_cube_torus", "fig4c_cube_cone_hard",
+      "fig4d_cube_cone_soft", "fig4e_cylinder_hole_inclusion",
+      "fig4f_hyperboloid_inclusion", "fig4g_hemisphere_blobs",
+      "model1_shallow", "model2_deep"
+    ],
+    "missing_or_bad": [],
+    "validation": "each cache loaded via venv numpy; shapes consistent (emap length == tet count), all values finite, expected unique-modulus counts (2 for single-region entries, 3 for fig4e)"
+  },
+  "shipped_backup": {
+    "directory": "meta/build-rung-3-vl-wave-b-rkek7z/shipped_backup",
+    "sha_verified": "all 8 byte-frozen backups hash-identical to samples/ originals per SHA_SNAPSHOT.json",
+    "gui_sample_library.py_sha256": "a13eeee9bd02a52f1b2314c09fb2bff94d32b275e7a8b58d8c459afd82e83702",
+    "gui_note": "gui_sample_library.py backup is a diff reference only (additive-hook file); deliberately excluded from SHA_SNAPSHOT.json"
+  }
+}

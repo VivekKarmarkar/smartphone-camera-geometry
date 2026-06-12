@@ -1,0 +1,43 @@
+{
+  "name": "cylinder_centered_cone",
+  "outer_geometry": "cylinder",
+  "dimensions": {
+    "radius_m": 0.025,
+    "height_m": 0.05
+  },
+  "E_matrix": {
+    "requested": 100000.0,
+    "applied": 100000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "cone",
+      "pose": {
+        "apex_m": [
+          0.0,
+          0.0,
+          0.025
+        ],
+        "base_z_m": 0.0,
+        "base_radius_m": 0.012
+      },
+      "E": {
+        "requested": 1000000.0,
+        "applied": 1000000.0
+      }
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "notes": [
+    "'5 cm cylinder' interpreted as height=0.05 m, radius=0.025 m (1:2 aspect ratio, typical for soft-body phantoms).",
+    "'Centered hard cone (apex upward)' \u2192 cone with apex at mid-height (0, 0, 0.025 m) on the cylinder axis, base disk at z=0. Base radius 0.012 m chosen as interior scaling (0.48\u00d7 cylinder radius) to keep cone geometry sound and interior.",
+    "'Stiffness 10:1' exactly preserved: E_matrix=100 kPa, E_cone=1 MPa, ratio 1e6/1e5=10. Both within legal band [1e3, 1e6] Pa; contrast cap 100x satisfied.",
+    "Cone fully interior: apex on axis; base disk fully inside cylinder's base; lateral surface stays within cylinder radius at all heights z \u2208 [0, 0.025]."
+  ],
+  "tag": "ai_suggested",
+  "category": "C"
+}

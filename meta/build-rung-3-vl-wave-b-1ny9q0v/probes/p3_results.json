@@ -1,0 +1,127 @@
+{
+  "display": ":1",
+  "gtk": "3.24.33",
+  "theme": "Pop-dark",
+  "entry_icon": {
+    "events": [
+      {
+        "gesture": "hold",
+        "signal": "icon-press",
+        "x_time_ms": 83357303,
+        "mono": 83357.3053
+      },
+      {
+        "gesture": "hold",
+        "signal": "icon-release",
+        "x_time_ms": 83357807,
+        "mono": 83357.8093
+      },
+      {
+        "gesture": "slide",
+        "signal": "icon-press",
+        "x_time_ms": 83358365,
+        "mono": 83358.3673
+      },
+      {
+        "gesture": "slide",
+        "signal": "icon-release",
+        "x_time_ms": 83358873,
+        "mono": 83358.8745
+      },
+      {
+        "gesture": "tap",
+        "signal": "icon-press",
+        "x_time_ms": 83359430,
+        "mono": 83359.4318
+      },
+      {
+        "gesture": "tap",
+        "signal": "icon-release",
+        "x_time_ms": 83359494,
+        "mono": 83359.4957
+      }
+    ],
+    "icon_kind": "emoji-pixbuf",
+    "granularity": {
+      "hold": {
+        "press": 1,
+        "release": 1,
+        "dt_ms": 504
+      },
+      "slide": {
+        "press": 1,
+        "release": 1,
+        "dt_ms": 508
+      },
+      "tap": {
+        "press": 1,
+        "release": 1,
+        "dt_ms": 64
+      }
+    },
+    "viable_for_push_to_talk": true
+  },
+  "overlay_button": {
+    "events": [
+      {
+        "gesture": "hold",
+        "signal": "pressed",
+        "x_time_ms": 83361266,
+        "mono": 83361.2675
+      },
+      {
+        "gesture": "hold",
+        "signal": "released",
+        "x_time_ms": 83361770,
+        "mono": 83361.7718
+      },
+      {
+        "gesture": "slide",
+        "signal": "pressed",
+        "x_time_ms": 83362327,
+        "mono": 83362.3286
+      },
+      {
+        "gesture": "slide",
+        "signal": "released",
+        "x_time_ms": 83362835,
+        "mono": 83362.8372
+      },
+      {
+        "gesture": "tap",
+        "signal": "pressed",
+        "x_time_ms": 83363392,
+        "mono": 83363.3943
+      },
+      {
+        "gesture": "tap",
+        "signal": "released",
+        "x_time_ms": 83363455,
+        "mono": 83363.4574
+      }
+    ],
+    "granularity": {
+      "hold": {
+        "press": 1,
+        "release": 1,
+        "dt_ms": 504
+      },
+      "slide": {
+        "press": 1,
+        "release": 1,
+        "dt_ms": 508
+      },
+      "tap": {
+        "press": 1,
+        "release": 1,
+        "dt_ms": 63
+      }
+    },
+    "viable_for_push_to_talk": true
+  },
+  "notes": [
+    "entry icon target root coords: (435, 146), icon_area=(335, 9, 16, 16)",
+    "overlay button target root coords: (422, 146)"
+  ],
+  "winner": "entry-icon"
+}

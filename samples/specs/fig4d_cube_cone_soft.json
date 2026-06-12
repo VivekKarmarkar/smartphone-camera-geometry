@@ -1,0 +1,62 @@
+{
+  "name": "fig4d_cube_cone_soft",
+  "outer_geometry": "box",
+  "dimensions": {
+    "size_m": [
+      0.02,
+      0.02,
+      0.02
+    ]
+  },
+  "E_matrix": {
+    "requested": 200000.0,
+    "applied": 200000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "cone",
+      "pose": {
+        "apex_m": [
+          0.01,
+          0.0105,
+          0.017
+        ],
+        "base_z_m": 0.008,
+        "base_radius_m": 0.0045
+      },
+      "E": {
+        "requested": 20000.0,
+        "applied": 20000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "approximation": true,
+  "citation": "printed p. 3728 / raw page 7",
+  "provenance": {
+    "paper": "Xiang et al., \"Tactile Elastography\", IEEE Transactions on Robotics, vol. 41, 2025 (papers/10.1109_tro.2025.3577024.pdf; printed pages 3722-3737)",
+    "replicates": "Fig. 4(d) \u2014 cube with a softer cone inclusion (printed p. 3728 / raw page 7)",
+    "approximation_table": "meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md",
+    "frame": "Spec frame [0, 0.020]^3 m, z up; bottom face z=0 (fixed), pressed top face z=0.020 m. APPROXIMATION_TABLE.md states cube coordinates in a centered frame (cube z in [-0.010, +0.010] m); every table coordinate is translated by +0.010 m on each axis into this spec frame (pure frame convention per sample_schema.json, not a value change). Spec frame == world frame (Contract A box decision).",
+    "values": {
+      "cube_side_0.020_m": "approximation:true \u2014 side 0.020 m inferred from slice labels (z=0.8 cm, x=0.0 cm, y=0.0 cm; x=-0.15 cm on panels c/d) requiring span within [-1, +1] cm; printed p. 3728 / raw page 7. 'Cube' itself: caption, not approximation",
+      "cone_sdf_params": "approximation:true \u2014 IDENTICAL cone geometry to fig4c_cube_cone_hard: identical slice labels (z=0.6 / y=0.1 / x=-0.15) and caption parallelism 'cube with a softer cone'; GT blue blob shows small placement jitter vs (c) that is below approximation resolution (printed p. 3728). approximation:true \u2014 table apex (0, +0.0005, +0.007) m -> spec (0.010, 0.0105, 0.017) m; axis (0,0,-1) apex-up; height 0.009 m -> base plane table z=-0.002 m -> spec z=0.008 m; base radius 0.0045 m; half-angle atan(0.0045/0.009)=26.6 deg. gt_c.png: triangle ~0.9 cm wide x ~0.9 cm tall; z=0.6 cm slice small blob -> apex above 0.6 cm; slices y=0.1 / x=-0.15 -> axis near (0, +0.05~0.1 cm) (printed p. 3728)",
+      "E_matrix_2e5_Pa": "approximation:true \u2014 GT background saturates the red end of the 0.001-0.15 MPa display colorbar; taken as the paper-stated 0.2 MPa initial value with the display range clipped per the paper's colormap-range caveat (printed p. 3727 + p. 3728)",
+      "E_inclusion_2e4_Pa": "approximation:true \u2014 deep blue on the 0.001-0.15 MPa colorbar read as ~0.02 MPa (printed p. 3728); no clamp (10x contrast, exactly the advisory default \u2014 validator-clean)",
+      "bottom_face_fixed": "paper-stated kc=1000 rigid bottom attachment (printed p. 3727); the fixed-bottom-face mapping is a replica convention (approximation:false for the BC itself)"
+    }
+  },
+  "notes": [
+    "Wave B paper-replica entry authored strictly from meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md; spec-authoring step only \u2014 no GPU build performed here.",
+    "E values on disk are post-ceiling_validator {requested, applied} pairs; the builder consumes 'applied' only (FORMAL_CONTRACT C.6 / Contract H).",
+    "Expected validator warnings: none (2e4/2e5 both in-bounds; contrast exactly 10x)."
+  ],
+  "tag": "B",
+  "category": "B"
+}

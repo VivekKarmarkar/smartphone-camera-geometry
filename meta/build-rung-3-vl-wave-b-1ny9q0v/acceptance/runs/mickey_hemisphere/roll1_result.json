@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "source_text": "a hemisphere phantom with a stiff Mickey Mouse shaped inclusion in the middle",
+  "model": "claude-haiku-4-5",
+  "attempts": 1,
+  "spec": {
+    "name": "hemisphere_mickey_mouse",
+    "outer_geometry": "hemisphere",
+    "dimensions": {
+      "radius_m": 0.04
+    },
+    "E_matrix": {
+      "requested": 100000.0,
+      "applied": 100000.0
+    },
+    "nu": 0.45,
+    "inclusions": [
+      {
+        "shape": "blobs",
+        "pose": {
+          "blobs": [
+            {
+              "center_m": [
+                0.0,
+                0.0,
+                0.015
+              ],
+              "radius_m": 0.007
+            },
+            {
+              "center_m": [
+                -0.011,
+                0.0,
+                0.022
+              ],
+              "radius_m": 0.004
+            },
+            {
+              "center_m": [
+                0.011,
+                0.0,
+                0.022
+              ],
+              "radius_m": 0.004
+            }
+          ]
+        },
+        "E": {
+          "requested": 1000000.0,
+          "applied": 1000000.0
+        }
+      }
+    ],
+    "route": "fem_internals",
+    "boundary": {
+      "bottom_face_fixed": true
+    },
+    "notes": [
+      "CANONICAL MICKEY-MOUSE silhouette (WAVE_B1_CONTRACT M.3): exactly THREE spheres in ONE 'blobs' inclusion \u2014 one head (center (0,0,0.015) m, radius 0.007 m) plus two symmetrical ears (radius 0.004 m each, centers at (\u00b10.011, 0, 0.022) m). Ears tangent-or-separated: center distance \u2248 0.0130 m \u2265 r_head + r_ear = 0.011 m. Ear/head radius ratio 0.571 (canonical ~0.6). No ear overlap (inter-ear distance 0.022 m > 0.008 m). All blobs strictly inside dome-up hemisphere (radius 0.04 m). Stiffness 10x contrast: 1e5 Pa (matrix), 1e6 Pa (inclusion). Hemisphere radius inferred from centimetre-scale default (no sizes specified). Request honored exactly."
+    ]
+  },
+  "validator": {
+    "warnings": [],
+    "clamp_warnings": [],
+    "n_warnings": 0,
+    "n_clamps": 0
+  }
+}

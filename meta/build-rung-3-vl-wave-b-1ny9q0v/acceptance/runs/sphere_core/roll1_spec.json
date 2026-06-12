@@ -1,0 +1,36 @@
+{
+  "name": "sphere_soft_stiff_core",
+  "outer_geometry": "sphere",
+  "dimensions": {
+    "radius_m": 0.01
+  },
+  "E_matrix": {
+    "requested": 100000.0,
+    "applied": 100000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.0,
+          0.0,
+          0.01
+        ],
+        "radius_m": 0.0025
+      },
+      "E": {
+        "requested": 1000000.0,
+        "applied": 1000000.0
+      }
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "notes": [
+    "Sphere outer geometry (WAVE_B1_CONTRACT M): full sphere radius 1 cm, tangent to ground plane at z=0, center at (0,0,R)=(0,0,0.01). Soft outer (E=1e5 Pa), stiff core inclusion (E=1e6 Pa) at sphere center, 10x contrast. Unspecified inclusion radius interpreted as 2.5 mm ('small'). Request honored exactly."
+  ]
+}

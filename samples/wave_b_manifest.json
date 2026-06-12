@@ -1,0 +1,374 @@
+{
+  "manifest": "wave_b_manifest",
+  "description": "Verifier source of truth for the rung 3-vL sample library: Wave A (#001/#002) + the 10 Wave B paper-replica entries. Screenshot basenames are the expected knife outputs under samples/screenshots/.",
+  "generated_utc": "2026-06-10T05:22:33+00:00",
+  "paper": "Xiang et al., \"Tactile Elastography\", IEEE Transactions on Robotics, vol. 41, 2025 (papers/10.1109_tro.2025.3577024.pdf; printed pages 3722-3737)",
+  "approximation_table": "meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md",
+  "spec_dir": "samples/specs",
+  "screenshot_dir": "samples/screenshots",
+  "entries": [
+    {
+      "id": "model1_shallow",
+      "wave": "A",
+      "replicates": "Simulated Model 1 \u2014 spherical hard inclusion, shallow (printed p. 3728)",
+      "spec_file": "model1_shallow.json",
+      "outer_geometry": "box",
+      "regions": [
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 1,
+      "inclusion_shapes": [
+        "sphere"
+      ],
+      "has_hole": false,
+      "heterogeneous": false,
+      "screenshots": [
+        "model1_shallow_axial.png",
+        "model1_shallow_sagittal.png",
+        "model1_shallow_coronal.png"
+      ]
+    },
+    {
+      "id": "model2_deep",
+      "wave": "A",
+      "replicates": "Simulated Model 2 \u2014 spherical hard inclusion, deep (printed p. 3728)",
+      "spec_file": "model2_deep.json",
+      "outer_geometry": "box",
+      "regions": [
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 1,
+      "inclusion_shapes": [
+        "sphere"
+      ],
+      "has_hole": false,
+      "heterogeneous": false,
+      "screenshots": [
+        "model2_deep_axial.png",
+        "model2_deep_sagittal.png",
+        "model2_deep_coronal.png"
+      ]
+    },
+    {
+      "id": "fig4a_cube_cake",
+      "wave": "B",
+      "replicates": "Fig. 4(a) cube + hard two-tier cake inclusion (printed p. 3728 / raw page 7)",
+      "spec_file": "fig4a_cube_cake.json",
+      "outer_geometry": "box",
+      "regions": [
+        {
+          "shape": "cake",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 1,
+      "inclusion_shapes": [
+        "cake"
+      ],
+      "has_hole": false,
+      "heterogeneous": false,
+      "screenshots": [
+        "fig4a_cube_cake_axial.png",
+        "fig4a_cube_cake_sagittal.png",
+        "fig4a_cube_cake_coronal.png"
+      ]
+    },
+    {
+      "id": "fig4b_cube_torus",
+      "wave": "B",
+      "replicates": "Fig. 4(b) cube + hard torus inclusion (printed p. 3728 / raw page 7)",
+      "spec_file": "fig4b_cube_torus.json",
+      "outer_geometry": "box",
+      "regions": [
+        {
+          "shape": "torus",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 1,
+      "inclusion_shapes": [
+        "torus"
+      ],
+      "has_hole": false,
+      "heterogeneous": false,
+      "screenshots": [
+        "fig4b_cube_torus_axial.png",
+        "fig4b_cube_torus_sagittal.png",
+        "fig4b_cube_torus_coronal.png"
+      ]
+    },
+    {
+      "id": "fig4c_cube_cone_hard",
+      "wave": "B",
+      "replicates": "Fig. 4(c) cube + hard cone inclusion (printed p. 3728 / raw page 7)",
+      "spec_file": "fig4c_cube_cone_hard.json",
+      "outer_geometry": "box",
+      "regions": [
+        {
+          "shape": "cone",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 1,
+      "inclusion_shapes": [
+        "cone"
+      ],
+      "has_hole": false,
+      "heterogeneous": false,
+      "screenshots": [
+        "fig4c_cube_cone_hard_axial.png",
+        "fig4c_cube_cone_hard_sagittal.png",
+        "fig4c_cube_cone_hard_coronal.png"
+      ]
+    },
+    {
+      "id": "fig4d_cube_cone_soft",
+      "wave": "B",
+      "replicates": "Fig. 4(d) cube + softer cone inclusion (printed p. 3728 / raw page 7)",
+      "spec_file": "fig4d_cube_cone_soft.json",
+      "outer_geometry": "box",
+      "regions": [
+        {
+          "shape": "cone",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 1,
+      "inclusion_shapes": [
+        "cone"
+      ],
+      "has_hole": false,
+      "heterogeneous": false,
+      "screenshots": [
+        "fig4d_cube_cone_soft_axial.png",
+        "fig4d_cube_cone_soft_sagittal.png",
+        "fig4d_cube_cone_soft_coronal.png"
+      ]
+    },
+    {
+      "id": "fig4e_cylinder_hole_inclusion",
+      "wave": "B",
+      "replicates": "Fig. 4(e) cylinder + hole AND inclusion (printed p. 3728 / raw page 7)",
+      "spec_file": "fig4e_cylinder_hole_inclusion.json",
+      "outer_geometry": "cylinder",
+      "regions": [
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "cake",
+          "role": "hole"
+        }
+      ],
+      "n_regions": 2,
+      "inclusion_shapes": [
+        "sphere",
+        "cake:hole"
+      ],
+      "has_hole": true,
+      "heterogeneous": false,
+      "screenshots": [
+        "fig4e_cylinder_hole_inclusion_axial.png",
+        "fig4e_cylinder_hole_inclusion_sagittal.png",
+        "fig4e_cylinder_hole_inclusion_coronal.png"
+      ]
+    },
+    {
+      "id": "fig4f_hyperboloid_inclusion",
+      "wave": "B",
+      "replicates": "Fig. 4(f) hyperboloid + inclusion (printed p. 3728 / raw page 7)",
+      "spec_file": "fig4f_hyperboloid_inclusion.json",
+      "outer_geometry": "hyperboloid",
+      "regions": [
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 1,
+      "inclusion_shapes": [
+        "sphere"
+      ],
+      "has_hole": false,
+      "heterogeneous": false,
+      "screenshots": [
+        "fig4f_hyperboloid_inclusion_axial.png",
+        "fig4f_hyperboloid_inclusion_sagittal.png",
+        "fig4f_hyperboloid_inclusion_coronal.png"
+      ]
+    },
+    {
+      "id": "fig4g_hemisphere_blobs",
+      "wave": "B",
+      "replicates": "Fig. 4(g) hemisphere (dome-up) + distributed multi-blob inclusions (printed p. 3728 / raw page 7)",
+      "spec_file": "fig4g_hemisphere_blobs.json",
+      "outer_geometry": "hemisphere",
+      "regions": [
+        {
+          "shape": "blobs",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 1,
+      "inclusion_shapes": [
+        "blobs"
+      ],
+      "has_hole": false,
+      "heterogeneous": false,
+      "screenshots": [
+        "fig4g_hemisphere_blobs_axial.png",
+        "fig4g_hemisphere_blobs_sagittal.png",
+        "fig4g_hemisphere_blobs_coronal.png"
+      ]
+    },
+    {
+      "id": "fig5a_hetero_cube1",
+      "wave": "B",
+      "replicates": "Fig. 5(a) heterogeneous cube 1 (printed p. 3728 / raw page 7)",
+      "spec_file": "fig5a_hetero_cube1.json",
+      "outer_geometry": "box",
+      "regions": [
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 6,
+      "inclusion_shapes": [
+        "sphere",
+        "sphere",
+        "sphere",
+        "sphere",
+        "sphere",
+        "sphere"
+      ],
+      "has_hole": false,
+      "heterogeneous": true,
+      "screenshots": [
+        "fig5a_hetero_cube1_axial.png",
+        "fig5a_hetero_cube1_sagittal.png",
+        "fig5a_hetero_cube1_coronal.png"
+      ]
+    },
+    {
+      "id": "fig5b_hetero_cube2",
+      "wave": "B",
+      "replicates": "Fig. 5(b) heterogeneous cube 2 (printed p. 3728 / raw page 7)",
+      "spec_file": "fig5b_hetero_cube2.json",
+      "outer_geometry": "box",
+      "regions": [
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 6,
+      "inclusion_shapes": [
+        "sphere",
+        "sphere",
+        "sphere",
+        "sphere",
+        "sphere",
+        "sphere"
+      ],
+      "has_hole": false,
+      "heterogeneous": true,
+      "screenshots": [
+        "fig5b_hetero_cube2_axial.png",
+        "fig5b_hetero_cube2_sagittal.png",
+        "fig5b_hetero_cube2_coronal.png"
+      ]
+    },
+    {
+      "id": "fig5c_hetero_hemisphere",
+      "wave": "B",
+      "replicates": "Fig. 5(c) heterogeneous hemisphere (dome-up) (printed p. 3728 / raw page 7)",
+      "spec_file": "fig5c_hetero_hemisphere.json",
+      "outer_geometry": "hemisphere",
+      "regions": [
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        },
+        {
+          "shape": "sphere",
+          "role": "inclusion"
+        }
+      ],
+      "n_regions": 5,
+      "inclusion_shapes": [
+        "sphere",
+        "sphere",
+        "sphere",
+        "sphere",
+        "sphere"
+      ],
+      "has_hole": false,
+      "heterogeneous": true,
+      "screenshots": [
+        "fig5c_hetero_hemisphere_axial.png",
+        "fig5c_hetero_hemisphere_sagittal.png",
+        "fig5c_hetero_hemisphere_coronal.png"
+      ]
+    }
+  ]
+}

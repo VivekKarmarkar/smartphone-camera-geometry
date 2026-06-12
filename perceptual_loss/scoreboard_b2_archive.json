@@ -1,0 +1,1128 @@
+{
+ "stage": "Wave B.2 - full perceptual-loss scoring run (52 mapped gt atoms)",
+ "generated_utc": "2026-06-10",
+ "source_paper": "Xiang et al., IEEE T-RO 2025, DOI 10.1109/tro.2025.3577024",
+ "metric": {
+  "name": "perceptual loss (structural dissimilarity)",
+  "definition": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+  "library": {
+   "scikit-image": "0.25.2",
+   "resampling": "PIL LANCZOS (deterministic)"
+  },
+  "preprocessing": "P = pad_to_square_1.0 . resize_uniform . normalize_Tbg=0.97 . rgb2gray . trim_content_bbox; identical pure function applied to both images (METRIC_SPEC_B2.md, frozen iteration 3 of 3)",
+  "spec": "meta/build-rung-3-vl-wave-b-e6e8l8/METRIC_SPEC_B2.md",
+  "implementation": "samples/perceptual_score.py",
+  "range_note": "loss in [0, 2]; values > 1 mean negative SSIM (anticorrelated structure at blob scale)"
+ },
+ "calibration": {
+  "matched_floor": 0.576123,
+  "mismatched_scale": 0.693398,
+  "separation": 0.117275,
+  "matched_grade_threshold": 0.63,
+  "note": "pilot pair (freeze iteration 3 of 3, pilot camera = manifest intent az -37.5, el 30, zoom 1.0): MATCHED = fig4 a_gt_3d crop vs fig4a_cube_cake impressionist render = 0.576123; MISMATCHED = same render vs fig6 a_gt_3d_scatter crop = 0.693398; separation +0.117275 (~20% of floor). it1 (S=256/win=7/T_bg=.94) was NOT separated (-0.011); it2 (S=128/win=11 gaussian) weakly separated (+0.047)."
+ },
+ "swarm_decision": {
+  "decision": "serial (swarm skipped)",
+  "why": "METRIC_SPEC_B2 pilot wall-clock: ~1.3 s per fixed-camera atom, ~8 s per camera-iterated atom. This run measured: 9 camera-iterated atoms (5 sweep rounds, 34 renders total, ~19 s per 15-render round) + 43 fixed-preset atoms (score+compose ~0.1 s each) = under 5 minutes of serial compute, far below the ~40-minute fan-out threshold. The /swarm skill was therefore not invoked."
+ },
+ "totals": {
+  "gt_atoms_total": 67,
+  "gt_atoms_scored": 52,
+  "gt_atoms_mapping_null": 15,
+  "loss_min": 0.509854,
+  "loss_max": 1.104463,
+  "loss_mean": 0.870041,
+  "best_atom": {
+   "atom": "fig4_a_gt_3d",
+   "entry": "fig4a_cube_cake",
+   "loss": 0.509854
+  },
+  "worst_atom": {
+   "atom": "fig4_a_gt_x_slice",
+   "entry": "fig4a_cube_cake",
+   "loss": 1.104463
+  },
+  "atoms_at_matched_grade": [
+   "fig4_a_gt_3d",
+   "fig4_c_gt_3d"
+  ]
+ },
+ "per_entry": {
+  "fig4a_cube_cake": {
+   "n_atoms": 4,
+   "loss_min": 0.509854,
+   "loss_mean": 0.93352,
+   "loss_max": 1.104463
+  },
+  "fig4b_cube_torus": {
+   "n_atoms": 4,
+   "loss_min": 0.672592,
+   "loss_mean": 0.919569,
+   "loss_max": 1.053411
+  },
+  "fig4c_cube_cone_hard": {
+   "n_atoms": 4,
+   "loss_min": 0.590223,
+   "loss_mean": 0.926274,
+   "loss_max": 1.058877
+  },
+  "fig4d_cube_cone_soft": {
+   "n_atoms": 4,
+   "loss_min": 0.69797,
+   "loss_mean": 0.884434,
+   "loss_max": 0.955061
+  },
+  "fig4e_cylinder_hole_inclusion": {
+   "n_atoms": 4,
+   "loss_min": 0.641412,
+   "loss_mean": 0.768355,
+   "loss_max": 0.894245
+  },
+  "fig4f_hyperboloid_inclusion": {
+   "n_atoms": 4,
+   "loss_min": 0.732403,
+   "loss_mean": 0.830843,
+   "loss_max": 0.876296
+  },
+  "fig4g_hemisphere_blobs": {
+   "n_atoms": 4,
+   "loss_min": 0.669864,
+   "loss_mean": 0.803072,
+   "loss_max": 0.896503
+  },
+  "model1_shallow": {
+   "n_atoms": 12,
+   "loss_min": 0.67209,
+   "loss_mean": 0.923475,
+   "loss_max": 1.047743
+  },
+  "model2_deep": {
+   "n_atoms": 12,
+   "loss_min": 0.67958,
+   "loss_mean": 0.824682,
+   "loss_max": 0.96353
+  }
+ },
+ "atoms": [
+  {
+   "fig": 4,
+   "subplot": "a_gt_3d",
+   "entry": "fig4a_cube_cake",
+   "render_png": "perceptual_loss/renders_b2/fig4a_cube_cake_azm55_el30_z1.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_a_gt_3d_crop.png",
+   "camera_final": {
+    "mode": "impressionist",
+    "azimuth_deg": -55.0,
+    "elevation_deg": 30.0,
+    "zoom": 1.0,
+    "render_png": "perceptual_loss/renders_b2/fig4a_cube_cake_azm55_el30_z1.png"
+   },
+   "loss": 0.509854,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_a_gt_3d_fig4a_cube_cake.png",
+   "atom_key": "fig4_a_gt_3d",
+   "visual_flag": null,
+   "camera_iteration": "5 rounds; metric path (-45,30) 0.5630 -> (-50,30) 0.5625 -> (-55,30) 0.5099; (-60,30) worse; eye accepts the -55 azimuth (right face prominence matches the crop). FINAL (-55,30,1.0)."
+  },
+  {
+   "fig": 4,
+   "subplot": "a_gt_x_slice",
+   "entry": "fig4a_cube_cake",
+   "render_png": "samples/screenshots/fig4a_cube_cake_sagittal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_a_gt_x_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "sagittal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4a_cube_cake_sagittal.png"
+   },
+   "loss": 1.104463,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_a_gt_x_slice_fig4a_cube_cake.png",
+   "atom_key": "fig4_a_gt_x_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "a_gt_y_slice",
+   "entry": "fig4a_cube_cake",
+   "render_png": "samples/screenshots/fig4a_cube_cake_coronal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_a_gt_y_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "coronal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4a_cube_cake_coronal.png"
+   },
+   "loss": 1.102973,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_a_gt_y_slice_fig4a_cube_cake.png",
+   "atom_key": "fig4_a_gt_y_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "a_gt_z_slice",
+   "entry": "fig4a_cube_cake",
+   "render_png": "samples/screenshots/fig4a_cube_cake_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_a_gt_z_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4a_cube_cake_axial.png"
+   },
+   "loss": 1.016788,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_a_gt_z_slice_fig4a_cube_cake.png",
+   "atom_key": "fig4_a_gt_z_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "b_gt_3d",
+   "entry": "fig4b_cube_torus",
+   "render_png": "perceptual_loss/renders_b2/fig4b_cube_torus_azm37p5_el40_z1.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_b_gt_3d_crop.png",
+   "camera_final": {
+    "mode": "impressionist",
+    "azimuth_deg": -37.5,
+    "elevation_deg": 40.0,
+    "zoom": 1.0,
+    "render_png": "perceptual_loss/renders_b2/fig4b_cube_torus_azm37p5_el40_z1.png"
+   },
+   "loss": 0.672592,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_b_gt_3d_fig4b_cube_torus.png",
+   "atom_key": "fig4_b_gt_3d",
+   "visual_flag": null,
+   "camera_iteration": "5 rounds; numeric optimum (-37.5,50) 0.6242 REJECTED by eye (top face far more open than the crop's oblique view); lowest-loss eye-consistent camera taken. FINAL (-37.5,40,1.0) loss 0.6726."
+  },
+  {
+   "fig": 4,
+   "subplot": "b_gt_x_slice",
+   "entry": "fig4b_cube_torus",
+   "render_png": "samples/screenshots/fig4b_cube_torus_sagittal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_b_gt_x_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "sagittal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4b_cube_torus_sagittal.png"
+   },
+   "loss": 0.975909,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_b_gt_x_slice_fig4b_cube_torus.png",
+   "atom_key": "fig4_b_gt_x_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "b_gt_y_slice",
+   "entry": "fig4b_cube_torus",
+   "render_png": "samples/screenshots/fig4b_cube_torus_coronal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_b_gt_y_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "coronal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4b_cube_torus_coronal.png"
+   },
+   "loss": 0.976363,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_b_gt_y_slice_fig4b_cube_torus.png",
+   "atom_key": "fig4_b_gt_y_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "b_gt_z_slice",
+   "entry": "fig4b_cube_torus",
+   "render_png": "samples/screenshots/fig4b_cube_torus_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_b_gt_z_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4b_cube_torus_axial.png"
+   },
+   "loss": 1.053411,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_b_gt_z_slice_fig4b_cube_torus.png",
+   "atom_key": "fig4_b_gt_z_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "c_gt_3d",
+   "entry": "fig4c_cube_cone_hard",
+   "render_png": "perceptual_loss/renders_b2/fig4c_cube_cone_hard_azm45_el25_z1.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_c_gt_3d_crop.png",
+   "camera_final": {
+    "mode": "impressionist",
+    "azimuth_deg": -45.0,
+    "elevation_deg": 25.0,
+    "zoom": 1.0,
+    "render_png": "perceptual_loss/renders_b2/fig4c_cube_cone_hard_azm45_el25_z1.png"
+   },
+   "loss": 0.590223,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_c_gt_3d_fig4c_cube_cone_hard.png",
+   "atom_key": "fig4_c_gt_3d",
+   "visual_flag": "Blue colorbar sliver on the crop's left edge (frozen manifest box; METRIC_SPEC_B2 soft constraint C6). Flagged (mild).",
+   "camera_iteration": "5 rounds; numeric drift toward flat elevations ((-45,15) 0.5728) rejected by eye (crop shows a clearly open top face); eye-consistent FINAL (-45,25,1.0) loss 0.5902. Crop carries a blue colorbar sliver on its left edge (frozen manifest box; spec C6 case)."
+  },
+  {
+   "fig": 4,
+   "subplot": "c_gt_x_slice",
+   "entry": "fig4c_cube_cone_hard",
+   "render_png": "samples/screenshots/fig4c_cube_cone_hard_sagittal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_c_gt_x_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "sagittal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4c_cube_cone_hard_sagittal.png"
+   },
+   "loss": 1.021589,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_c_gt_x_slice_fig4c_cube_cone_hard.png",
+   "atom_key": "fig4_c_gt_x_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "c_gt_y_slice",
+   "entry": "fig4c_cube_cone_hard",
+   "render_png": "samples/screenshots/fig4c_cube_cone_hard_coronal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_c_gt_y_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "coronal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4c_cube_cone_hard_coronal.png"
+   },
+   "loss": 1.058877,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_c_gt_y_slice_fig4c_cube_cone_hard.png",
+   "atom_key": "fig4_c_gt_y_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "c_gt_z_slice",
+   "entry": "fig4c_cube_cone_hard",
+   "render_png": "samples/screenshots/fig4c_cube_cone_hard_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_c_gt_z_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4c_cube_cone_hard_axial.png"
+   },
+   "loss": 1.034406,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_c_gt_z_slice_fig4c_cube_cone_hard.png",
+   "atom_key": "fig4_c_gt_z_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "d_gt_3d",
+   "entry": "fig4d_cube_cone_soft",
+   "render_png": "perceptual_loss/renders_b2/fig4d_cube_cone_soft_azm42_el32_z1.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_d_gt_3d_crop.png",
+   "camera_final": {
+    "mode": "impressionist",
+    "azimuth_deg": -42.0,
+    "elevation_deg": 32.0,
+    "zoom": 1.0,
+    "render_png": "perceptual_loss/renders_b2/fig4d_cube_cone_soft_azm42_el32_z1.png"
+   },
+   "loss": 0.69797,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_d_gt_3d_fig4d_cube_cone_soft.png",
+   "atom_key": "fig4_d_gt_3d",
+   "visual_flag": null,
+   "camera_iteration": "3 rounds; metric and eye agree. FINAL (-42,32,1.0) loss 0.6980."
+  },
+  {
+   "fig": 4,
+   "subplot": "d_gt_x_slice",
+   "entry": "fig4d_cube_cone_soft",
+   "render_png": "samples/screenshots/fig4d_cube_cone_soft_sagittal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_d_gt_x_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "sagittal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4d_cube_cone_soft_sagittal.png"
+   },
+   "loss": 0.935143,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_d_gt_x_slice_fig4d_cube_cone_soft.png",
+   "atom_key": "fig4_d_gt_x_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "d_gt_y_slice",
+   "entry": "fig4d_cube_cone_soft",
+   "render_png": "samples/screenshots/fig4d_cube_cone_soft_coronal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_d_gt_y_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "coronal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4d_cube_cone_soft_coronal.png"
+   },
+   "loss": 0.949561,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_d_gt_y_slice_fig4d_cube_cone_soft.png",
+   "atom_key": "fig4_d_gt_y_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "d_gt_z_slice",
+   "entry": "fig4d_cube_cone_soft",
+   "render_png": "samples/screenshots/fig4d_cube_cone_soft_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_d_gt_z_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4d_cube_cone_soft_axial.png"
+   },
+   "loss": 0.955061,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_d_gt_z_slice_fig4d_cube_cone_soft.png",
+   "atom_key": "fig4_d_gt_z_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "e_gt_3d",
+   "entry": "fig4e_cylinder_hole_inclusion",
+   "render_png": "perceptual_loss/renders_b2/fig4e_cylinder_hole_inclusion_azm35_el25_z1.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_e_gt_3d_crop.png",
+   "camera_final": {
+    "mode": "impressionist",
+    "azimuth_deg": -35.0,
+    "elevation_deg": 25.0,
+    "zoom": 1.0,
+    "render_png": "perceptual_loss/renders_b2/fig4e_cylinder_hole_inclusion_azm35_el25_z1.png"
+   },
+   "loss": 0.876927,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_e_gt_3d_fig4e_cylinder_hole_inclusion.png",
+   "atom_key": "fig4_e_gt_3d",
+   "visual_flag": null,
+   "camera_iteration": "4 rounds; camera saturated near (-35,25); residual loss is idiom, not viewpoint: the printed panel is a coarse-mesh wireframe ring with heavy black edges, our cylinder cloud is fine-mesh haze. FINAL (-35,25,1.0) loss 0.8769."
+  },
+  {
+   "fig": 4,
+   "subplot": "e_gt_x_slice",
+   "entry": "fig4e_cylinder_hole_inclusion",
+   "render_png": "samples/screenshots/fig4e_cylinder_hole_inclusion_sagittal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_e_gt_x_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "sagittal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4e_cylinder_hole_inclusion_sagittal.png"
+   },
+   "loss": 0.660834,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_e_gt_x_slice_fig4e_cylinder_hole_inclusion.png",
+   "atom_key": "fig4_e_gt_x_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "e_gt_y_slice",
+   "entry": "fig4e_cylinder_hole_inclusion",
+   "render_png": "samples/screenshots/fig4e_cylinder_hole_inclusion_coronal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_e_gt_y_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "coronal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4e_cylinder_hole_inclusion_coronal.png"
+   },
+   "loss": 0.641412,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_e_gt_y_slice_fig4e_cylinder_hole_inclusion.png",
+   "atom_key": "fig4_e_gt_y_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "e_gt_z_slice",
+   "entry": "fig4e_cylinder_hole_inclusion",
+   "render_png": "samples/screenshots/fig4e_cylinder_hole_inclusion_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_e_gt_z_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4e_cylinder_hole_inclusion_axial.png"
+   },
+   "loss": 0.894245,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_e_gt_z_slice_fig4e_cylinder_hole_inclusion.png",
+   "atom_key": "fig4_e_gt_z_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "f_gt_3d",
+   "entry": "fig4f_hyperboloid_inclusion",
+   "render_png": "perceptual_loss/renders_b2/fig4f_hyperboloid_inclusion_azm45_el30_z1.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_f_gt_3d_crop.png",
+   "camera_final": {
+    "mode": "impressionist",
+    "azimuth_deg": -45.0,
+    "elevation_deg": 30.0,
+    "zoom": 1.0,
+    "render_png": "perceptual_loss/renders_b2/fig4f_hyperboloid_inclusion_azm45_el30_z1.png"
+   },
+   "loss": 0.732403,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_f_gt_3d_fig4f_hyperboloid_inclusion.png",
+   "atom_key": "fig4_f_gt_3d",
+   "visual_flag": null,
+   "camera_iteration": "2 rounds; interior optimum first sweep; same coarse-wireframe idiom gap as e. FINAL (-45,30,1.0) loss 0.7324."
+  },
+  {
+   "fig": 4,
+   "subplot": "f_gt_x_slice",
+   "entry": "fig4f_hyperboloid_inclusion",
+   "render_png": "samples/screenshots/fig4f_hyperboloid_inclusion_sagittal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_f_gt_x_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "sagittal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4f_hyperboloid_inclusion_sagittal.png"
+   },
+   "loss": 0.850545,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_f_gt_x_slice_fig4f_hyperboloid_inclusion.png",
+   "atom_key": "fig4_f_gt_x_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "f_gt_y_slice",
+   "entry": "fig4f_hyperboloid_inclusion",
+   "render_png": "samples/screenshots/fig4f_hyperboloid_inclusion_coronal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_f_gt_y_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "coronal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4f_hyperboloid_inclusion_coronal.png"
+   },
+   "loss": 0.864129,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_f_gt_y_slice_fig4f_hyperboloid_inclusion.png",
+   "atom_key": "fig4_f_gt_y_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "f_gt_z_slice",
+   "entry": "fig4f_hyperboloid_inclusion",
+   "render_png": "samples/screenshots/fig4f_hyperboloid_inclusion_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_f_gt_z_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4f_hyperboloid_inclusion_axial.png"
+   },
+   "loss": 0.876296,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_f_gt_z_slice_fig4f_hyperboloid_inclusion.png",
+   "atom_key": "fig4_f_gt_z_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "g_gt_3d",
+   "entry": "fig4g_hemisphere_blobs",
+   "render_png": "perceptual_loss/renders_b2/fig4g_hemisphere_blobs_azm40_el12_z1.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_g_gt_3d_crop.png",
+   "camera_final": {
+    "mode": "impressionist",
+    "azimuth_deg": -40.0,
+    "elevation_deg": 12.0,
+    "zoom": 1.0,
+    "render_png": "perceptual_loss/renders_b2/fig4g_hemisphere_blobs_azm40_el12_z1.png"
+   },
+   "loss": 0.669864,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_g_gt_3d_fig4g_hemisphere_blobs.png",
+   "atom_key": "fig4_g_gt_3d",
+   "visual_flag": null,
+   "camera_iteration": "4 rounds; low-elevation dome view wins numerically and by eye. FINAL (-40,12,1.0) loss 0.6699."
+  },
+  {
+   "fig": 4,
+   "subplot": "g_gt_x_slice",
+   "entry": "fig4g_hemisphere_blobs",
+   "render_png": "samples/screenshots/fig4g_hemisphere_blobs_sagittal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_g_gt_x_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "sagittal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4g_hemisphere_blobs_sagittal.png"
+   },
+   "loss": 0.853145,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_g_gt_x_slice_fig4g_hemisphere_blobs.png",
+   "atom_key": "fig4_g_gt_x_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "g_gt_y_slice",
+   "entry": "fig4g_hemisphere_blobs",
+   "render_png": "samples/screenshots/fig4g_hemisphere_blobs_coronal.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_g_gt_y_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "coronal",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4g_hemisphere_blobs_coronal.png"
+   },
+   "loss": 0.792777,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_g_gt_y_slice_fig4g_hemisphere_blobs.png",
+   "atom_key": "fig4_g_gt_y_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 4,
+   "subplot": "g_gt_z_slice",
+   "entry": "fig4g_hemisphere_blobs",
+   "render_png": "samples/screenshots/fig4g_hemisphere_blobs_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig4_g_gt_z_slice_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/fig4g_hemisphere_blobs_axial.png"
+   },
+   "loss": 0.896503,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig4_g_gt_z_slice_fig4g_hemisphere_blobs.png",
+   "atom_key": "fig4_g_gt_z_slice",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 6,
+   "subplot": "a_gt_3d_scatter",
+   "entry": "model1_shallow",
+   "render_png": "perceptual_loss/renders_b2/model1_shallow_azm37p5_el30_z1.png",
+   "crop_png": "perceptual_loss/crops_b2/fig6_a_gt_3d_scatter_crop.png",
+   "camera_final": {
+    "mode": "impressionist",
+    "azimuth_deg": -37.5,
+    "elevation_deg": 30.0,
+    "zoom": 1.0,
+    "render_png": "perceptual_loss/renders_b2/model1_shallow_azm37p5_el30_z1.png"
+   },
+   "loss": 0.67209,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig6_a_gt_3d_scatter_model1_shallow.png",
+   "atom_key": "fig6_a_gt_3d_scatter",
+   "visual_flag": "Crop includes axis-label glyphs ('x','y') and a colorbar sliver at the right edge. Flagged (mild).",
+   "camera_iteration": "5 rounds; metric nearly flat (0.628-0.672 across el 5-30) because axis-label glyphs and a colorbar sliver in the frozen crop box dominate; el 5 too flat by eye -> manifest-intent camera kept. FINAL (-37.5,30,1.0) loss 0.6721 (= pilot-convention camera)."
+  },
+  {
+   "fig": 6,
+   "subplot": "a_gt_slice_planes",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig6_a_gt_slice_planes_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 0.815469,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig6_a_gt_slice_planes_model1_shallow.png",
+   "atom_key": "fig6_a_gt_slice_planes",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 6,
+   "subplot": "b_gt_3d_scatter",
+   "entry": "model2_deep",
+   "render_png": "perceptual_loss/renders_b2/model2_deep_azm45_el30_z1.png",
+   "crop_png": "perceptual_loss/crops_b2/fig6_b_gt_3d_scatter_crop.png",
+   "camera_final": {
+    "mode": "impressionist",
+    "azimuth_deg": -45.0,
+    "elevation_deg": 30.0,
+    "zoom": 1.0,
+    "render_png": "perceptual_loss/renders_b2/model2_deep_azm45_el30_z1.png"
+   },
+   "loss": 0.690423,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig6_b_gt_3d_scatter_model2_deep.png",
+   "atom_key": "fig6_b_gt_3d_scatter",
+   "visual_flag": "Crop includes axis-label glyphs. Flagged (mild).",
+   "camera_iteration": "2 rounds; interior optimum, eye agrees. FINAL (-45,30,1.0) loss 0.6904."
+  },
+  {
+   "fig": 6,
+   "subplot": "b_gt_slice_planes",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig6_b_gt_slice_planes_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.67958,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig6_b_gt_slice_planes_model2_deep.png",
+   "atom_key": "fig6_b_gt_slice_planes",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 7,
+   "subplot": "gt_m2_z0.4cm",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig7_gt_m2_z0.4cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.829915,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig7_gt_m2_z0.4cm_model2_deep.png",
+   "atom_key": "fig7_gt_m2_z0.4cm",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 7,
+   "subplot": "gt_m2_z0.5cm",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig7_gt_m2_z0.5cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.819955,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig7_gt_m2_z0.5cm_model2_deep.png",
+   "atom_key": "fig7_gt_m2_z0.5cm",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 7,
+   "subplot": "gt_m2_z0.6cm",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig7_gt_m2_z0.6cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.752035,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig7_gt_m2_z0.6cm_model2_deep.png",
+   "atom_key": "fig7_gt_m2_z0.6cm",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 7,
+   "subplot": "gt_m2_z0.7cm",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig7_gt_m2_z0.7cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.845851,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig7_gt_m2_z0.7cm_model2_deep.png",
+   "atom_key": "fig7_gt_m2_z0.7cm",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 7,
+   "subplot": "gt_m2_z0.8cm",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig7_gt_m2_z0.8cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.745657,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig7_gt_m2_z0.8cm_model2_deep.png",
+   "atom_key": "fig7_gt_m2_z0.8cm",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 7,
+   "subplot": "gt_m2_z0.9cm",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig7_gt_m2_z0.9cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.850229,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig7_gt_m2_z0.9cm_model2_deep.png",
+   "atom_key": "fig7_gt_m2_z0.9cm",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m1_z0.1cm",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m1_z0.1cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 1.047743,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m1_z0.1cm_model1_shallow.png",
+   "atom_key": "fig8_gt_m1_z0.1cm",
+   "visual_flag": "SEVERE box misregistration: crop shows header text ('Truth') plus a thin panel sliver. Score kept, flagged.",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m1_z0.2cm",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m1_z0.2cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 0.996801,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m1_z0.2cm_model1_shallow.png",
+   "atom_key": "fig8_gt_m1_z0.2cm",
+   "visual_flag": "Crop straddles two adjacent slice panels (gutter mid-crop). Box offset, flagged.",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m1_z0.3cm",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m1_z0.3cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 0.962261,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m1_z0.3cm_model1_shallow.png",
+   "atom_key": "fig8_gt_m1_z0.3cm",
+   "visual_flag": "Crop straddles two adjacent slice panels. Flagged.",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m1_z0.4cm",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m1_z0.4cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 0.938063,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m1_z0.4cm_model1_shallow.png",
+   "atom_key": "fig8_gt_m1_z0.4cm",
+   "visual_flag": "Crop straddles two adjacent slice panels. Flagged.",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m1_z0.5cm",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m1_z0.5cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 0.942717,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m1_z0.5cm_model1_shallow.png",
+   "atom_key": "fig8_gt_m1_z0.5cm",
+   "visual_flag": "Crop straddles panels (gutter near top). Flagged (mild).",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m1_z0.6cm",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m1_z0.6cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 0.945094,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m1_z0.6cm_model1_shallow.png",
+   "atom_key": "fig8_gt_m1_z0.6cm",
+   "visual_flag": "Crop straddles two plain panels (gutter mid-crop). Flagged (mild).",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m1_z0.7cm",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m1_z0.7cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 0.947167,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m1_z0.7cm_model1_shallow.png",
+   "atom_key": "fig8_gt_m1_z0.7cm",
+   "visual_flag": "Crop straddles two plain panels. Flagged (mild).",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m1_z0.8cm",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m1_z0.8cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 0.95942,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m1_z0.8cm_model1_shallow.png",
+   "atom_key": "fig8_gt_m1_z0.8cm",
+   "visual_flag": "Crop straddles two plain panels. Flagged (mild).",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m1_z0.9cm",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m1_z0.9cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 0.943056,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m1_z0.9cm_model1_shallow.png",
+   "atom_key": "fig8_gt_m1_z0.9cm",
+   "visual_flag": "Crop straddles panels (gutter near top). Flagged (mild).",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m1_z0cm",
+   "entry": "model1_shallow",
+   "render_png": "samples/screenshots/model1_shallow_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m1_z0cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model1_shallow_axial.png"
+   },
+   "loss": 0.911814,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m1_z0cm_model1_shallow.png",
+   "atom_key": "fig8_gt_m1_z0cm",
+   "visual_flag": "SEVERE box misregistration in the frozen manifest crop: the crop is dominated by the printed column-header text ('Groun[d]'), not a slice panel. Entry pairing (model1_shallow Ground-Truth column) is correct; the box is offset upward. Score kept, flagged.",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m2_z0.1cm",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m2_z0.1cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.941011,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m2_z0.1cm_model2_deep.png",
+   "atom_key": "fig8_gt_m2_z0.1cm",
+   "visual_flag": "Gutter straddle; plain matrix. Flagged (mild).",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m2_z0.2cm",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m2_z0.2cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.96353,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m2_z0.2cm_model2_deep.png",
+   "atom_key": "fig8_gt_m2_z0.2cm",
+   "visual_flag": "Gutter straddle; plain matrix. Flagged (mild).",
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m2_z0.3cm",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m2_z0.3cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.816163,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m2_z0.3cm_model2_deep.png",
+   "atom_key": "fig8_gt_m2_z0.3cm",
+   "visual_flag": null,
+   "camera_iteration": null
+  },
+  {
+   "fig": 8,
+   "subplot": "gt_m2_z0cm",
+   "entry": "model2_deep",
+   "render_png": "samples/screenshots/model2_deep_axial.png",
+   "crop_png": "perceptual_loss/crops_b2/fig8_gt_m2_z0cm_crop.png",
+   "camera_final": {
+    "mode": "normal_knife_preset",
+    "preset": "axial",
+    "camera": "pyvista iso (preset, fixed)",
+    "render_png": "samples/screenshots/model2_deep_axial.png"
+   },
+   "loss": 0.961831,
+   "metric": "loss = 1 - SSIM (skimage 0.25.2, win=31 uniform, gray, data_range=1) after content-trim, white-pad to square, resize 128x128",
+   "atom_png": "perceptual_loss/atom_fig8_gt_m2_z0cm_model2_deep.png",
+   "atom_key": "fig8_gt_m2_z0cm",
+   "visual_flag": "Gutter straddle; plain-matrix slices above the deep inclusion (consistent with the manifest's own note). Flagged (mild).",
+   "camera_iteration": null
+  }
+ ],
+ "driven_toward_zero": "Engineering reading (driven-toward-zero):\n\n1. CLOSEST TO THE CALIBRATION FLOOR (matched-grade, loss < ~0.63):\n   fig4_a_gt_3d (0.5099, BELOW the 0.5761 pilot floor \u2014 the 5-round camera\n   refinement bought ~0.066 over the pilot camera) and fig4_c_gt_3d (0.5902).\n   Both are translucent-scatter cube atoms where our impressionist idiom is\n   structurally the same picture as the printed panel.\n\n2. THE 3-D SCATTER FAMILY clusters at 0.51-0.73 (9 atoms), i.e. at or near\n   the matched/mismatched calibration band. Residual levers, in order:\n   (a) palette/alpha differences (their pink soft cloud vs our viridis cloud\n       \u2014 discarded hue helps but luminance profiles still differ);\n   (b) the printed panels' coarse surface wireframe (fig4_e 0.877, fig4_f\n       0.732: their cylinder/hyperboloid meshes are drawn with heavy black\n       edges that read as texture at the 128-px blob scale \u2014 a mesh-density\n       display artifact, not a camera or geometry error);\n   (c) frozen-box ink (axis glyphs, colorbar slivers) in fig6/fig4c crops.\n\n3. THE SLICE FAMILY LAGS BY CONSTRUCTION (43 atoms, 0.64-1.10; 8 atoms\n   exceed 1.0 = anticorrelated structure). Dominant cause: the Normal-mode\n   knife.py preset is an OBLIQUE iso-camera render of the clipped 3-D body\n   with an in-frame scalar bar and title text, while the printed gt slice\n   panels are FLAT in-plane 2-D modulus maps. The comparison is honest but\n   idiom-mismatched end to end. The single biggest lever toward zero is a\n   flat in-plane slice renderer (new lean module; knife.py itself stays\n   untouched per the shipped-file guardrail) that (i) renders the slice\n   normal-on, (ii) drops the scalar bar and title from the scored frame,\n   and (iii) clips at the per-atom depth named in the manifest plane field\n   instead of the fixed inclusion-center preset plane (fig7/fig8 depth\n   stacks compare 10-14 different depths against one fixed preset image).\n\n4. FROZEN-BOX MISREGISTRATION (fig8 model1 column, flagged above) puts a\n   floor under those atoms that no renderer can pass: two crops score\n   header TEXT against a phantom render (1.048, 0.912). These scores are\n   kept and flagged rather than deleted; fixing them requires a manifest\n   box revision, which is out of scope for this run (classifications and\n   boxes frozen).\n",
+ "visual_pass": {
+  "protocol": "every composed atom_*.png Read once; flags below; no score deleted or recomputed",
+  "wrong_entry_pairings": [],
+  "flags": {
+   "fig8_gt_m1_z0cm": "SEVERE box misregistration in the frozen manifest crop: the crop is dominated by the printed column-header text ('Groun[d]'), not a slice panel. Entry pairing (model1_shallow Ground-Truth column) is correct; the box is offset upward. Score kept, flagged.",
+   "fig8_gt_m1_z0.1cm": "SEVERE box misregistration: crop shows header text ('Truth') plus a thin panel sliver. Score kept, flagged.",
+   "fig8_gt_m1_z0.2cm": "Crop straddles two adjacent slice panels (gutter mid-crop). Box offset, flagged.",
+   "fig8_gt_m1_z0.3cm": "Crop straddles two adjacent slice panels. Flagged.",
+   "fig8_gt_m1_z0.4cm": "Crop straddles two adjacent slice panels. Flagged.",
+   "fig8_gt_m1_z0.5cm": "Crop straddles panels (gutter near top). Flagged (mild).",
+   "fig8_gt_m1_z0.6cm": "Crop straddles two plain panels (gutter mid-crop). Flagged (mild).",
+   "fig8_gt_m1_z0.7cm": "Crop straddles two plain panels. Flagged (mild).",
+   "fig8_gt_m1_z0.8cm": "Crop straddles two plain panels. Flagged (mild).",
+   "fig8_gt_m1_z0.9cm": "Crop straddles panels (gutter near top). Flagged (mild).",
+   "fig8_gt_m2_z0cm": "Gutter straddle; plain-matrix slices above the deep inclusion (consistent with the manifest's own note). Flagged (mild).",
+   "fig8_gt_m2_z0.1cm": "Gutter straddle; plain matrix. Flagged (mild).",
+   "fig8_gt_m2_z0.2cm": "Gutter straddle; plain matrix. Flagged (mild).",
+   "fig4_c_gt_3d": "Blue colorbar sliver on the crop's left edge (frozen manifest box; METRIC_SPEC_B2 soft constraint C6). Flagged (mild).",
+   "fig6_a_gt_3d_scatter": "Crop includes axis-label glyphs ('x','y') and a colorbar sliver at the right edge. Flagged (mild).",
+   "fig6_b_gt_3d_scatter": "Crop includes axis-label glyphs. Flagged (mild)."
+  }
+ }
+}

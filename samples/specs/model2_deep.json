@@ -1,0 +1,67 @@
+{
+  "name": "model2_deep",
+  "outer_geometry": "box",
+  "dimensions": {
+    "size_m": [
+      0.01,
+      0.01,
+      0.01
+    ]
+  },
+  "E_matrix": {
+    "requested": 100000.0,
+    "applied": 100000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.005,
+          0.005,
+          0.003
+        ],
+        "radius_m": 0.002
+      },
+      "E": {
+        "requested": 1000000.0,
+        "applied": 1000000.0
+      }
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "provenance": {
+    "paper": "Xiang et al., \"Tactile Elastography\", IEEE Transactions on Robotics, vol. 41, 2025 (papers/10.1109_tro.2025.3577024.pdf; printed pages 3722-3737)",
+    "replicates": "Simulated Model 2 \u2014 spherical hard inclusion at a DEEP layer (printed p. 3728)",
+    "pinned_numerics": "meta/build-rung-3-vl-wave-a-lm7i03/MODEL_NUMERICS.md (pinned 2026-06-09); journal entries [5]-[11] in tactile_elastography_reconstruction/ask-question-about-paper_tactile_elastography.md; bottom-face BC: find-evidence-in-paper journal entry [2]",
+    "frame": "Spec frame [0, 0.01]^3 m, z up; bottom face z=0 (fixed), pressed top face z=0.01 m. Identity to the Genesis world frame by the Contract-A builder decision: gs.morphs.Box(pos=(L/2, L/2, L/2), size=(L, L, L)).",
+    "values": {
+      "cube_edge_0.01_m": "figure-derived: text says only 'two unit cubes' (printed 3728); Fig. 7 depth axis spans 0-0.9 cm (printed 3729); the paper's other simulated cube is explicitly 'side length: 1 cm' (printed 3731). [journal 5]",
+      "inclusion_shape_sphere": "text-quoted: 'two spherical hard inclusions in different depths' (printed 3728). [journal 5]",
+      "inclusion_radius_0.002_m": "chosen-not-cited: paper silent for Models 1 & 2 [journal 6]. Anchors: r = 2 mm in the paper's own depth-estimation simulated cube (printed 3731); d = 4 mm in the real-world phantom (printed 3732); Fig. 7(a) ground-truth blob spans ~3-4 mm.",
+      "E_matrix_1e5_Pa": "figure-derived [journal 9]: Fig. 6 colorbar floor 0.1 MPa = the blue cube body (printed 3728); never stated in prose. NOT the 0.2 MPa optimizer init (printed 3727), NOT the ~0.2 MPa real-phantom silicone (printed 3733), NOT the ~0.12 MPa sensor gel.",
+      "E_inclusion_1e6_Pa": "figure-derived [journal 10]: Fig. 6 colorbar ceiling 1 MPa = the red sphere (printed 3728). 10x contrast \u2014 exactly the validator's advisory default and the top of the documented Genesis FEM-stable envelope (<= ~1e6 Pa); validator-clean.",
+      "nu_0.45": "chosen-not-cited, paper-anchored [journal 11]: the paper's only numeric Poisson ratio is 'Neo-Hookean model with a Poisson ratio 0.45', quoted for the human-hand experiment (printed 3733); the simulations' default nu is never printed; default-nu assumption confirmed (printed 3735).",
+      "bottom_face_fixed": "text-quoted: 'defining zero-length springs on the fixing nodes, which ensures the bottom of the object to be tested is fixed in the simulated environment' (printed 3725, PDF p.4).",
+      "constitutive_model": "paper: stable neo-Hookean with lam = E*nu/((1+nu)(1-2nu)), mu = E/(2(1+nu)) (printed 3725). The Genesis Route-1 build uses linear_corotated per the verified hetero_tests/test3.py pattern \u2014 a deliberate, documented substitution; geometry and E-map identical.",
+      "inclusion_center_0.005_0.005_0.003_m": "chosen-not-cited, figure-anchored [journal 8]: caption 'Inclusion at a deep layer' (printed 3728); Fig. 7 blob in depth slices 0.5-0.8 cm; Fig. 8(b) depth axis 7-8.5e-3 m. Depth 7.0 mm below the pressed top face (z = 3 mm), laterally centered; sphere depth span 5-9 mm, 1 mm clearance above the fixed bottom face."
+    },
+    "units_inconsistencies_recorded_not_inherited": [
+      "pmax units clash (printed 3729): body text 'maximum pressure pmax ranging from 5 kPa to 20 kPa' vs Table II header pmax (MPa) 0.09-0.18 (= 90-180 kPa), a 9-18x discrepancy. Affects rung 3-v0 pressing, NOT Wave A geometry; both interpretations carried until resolved.",
+      "Three nearby moduli, do not conflate: 0.1 MPa simulated matrix (Fig. 6, used here) vs ~0.2 MPa real-world phantom silicone (printed 3733) vs ~0.12 MPa tactile-sensor gel.",
+      "Mixed length units across figures: Fig. 7 axes in cm, Fig. 8 axes in 1e-3 m, real-world specs in mm; no prose statement of the simulated cube size anywhere. This spec is normalized to SI metres.",
+      "Optimizer parameters are not phantom parameters: initial uniform E = 0.2 MPa, bounds 0.001-100 MPa (printed 3727) describe the inverse solver, not the ground-truth phantoms."
+    ]
+  },
+  "notes": [
+    "Wave A scope: geometry + E-map + inspection + gravity settle only; no pressing, camera, tactile stream, or force labels (rung 3-v0+).",
+    "Solid inclusion only; the spherical-HOLE phantom is deferred \u2014 tetgen silently FILLS cavities; holes are to be emulated later as near-zero-E elements via Route 1.",
+    "E values on disk are post-ceiling_validator {requested, applied} pairs; the builder consumes 'applied' only (FORMAL_CONTRACT C.6)."
+  ],
+  "tag": "B",
+  "category": "B"
+}

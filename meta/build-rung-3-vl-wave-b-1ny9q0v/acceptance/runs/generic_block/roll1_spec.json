@@ -1,0 +1,58 @@
+{
+  "name": "box_dual_spheres",
+  "outer_geometry": "box",
+  "dimensions": {
+    "size_m": [
+      0.01,
+      0.01,
+      0.01
+    ]
+  },
+  "E_matrix": {
+    "requested": 100000.0,
+    "applied": 100000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.005,
+          0.005,
+          0.003
+        ],
+        "radius_m": 0.002
+      },
+      "E": {
+        "requested": 1000000.0,
+        "applied": 1000000.0
+      }
+    },
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.005,
+          0.005,
+          0.007
+        ],
+        "radius_m": 0.002
+      },
+      "E": {
+        "requested": 1000000.0,
+        "applied": 1000000.0
+      }
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "notes": [
+    "Rectangular block interpreted as 1 cm cube (centimetre-scale baseline, no size given).",
+    "Two stiff spheres positioned at different depths: sphere 1 at z=3 mm (shallow), sphere 2 at z=7 mm (deep); both 2 mm radius.",
+    "Young's moduli: E_matrix = 1e5 Pa (soft), E_spheres = 1e6 Pa (stiff), 10x contrast within 100x validator cap.",
+    "Both spheres horizontally centered at (x,y)=(5,5) mm and strictly interior to the box. Request fulfilled with invented dimensions as specified."
+  ]
+}

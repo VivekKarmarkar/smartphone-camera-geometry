@@ -1,0 +1,1816 @@
+{
+  "model1_shallow": {
+    "entry": "model1_shallow",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 3.4918853391928266e-11,
+    "tuning_iterations": 0,
+    "n_elements": 57998,
+    "n_vertices": 11143,
+    "inclusion_tet_count": 1823,
+    "inclusion_tet_counts": [
+      1823
+    ],
+    "n_bottom_fixed_vertices": 526,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 100000.0,
+        "applied": 100000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 1000000.0,
+            "applied": 1000000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/model1_shallow_mesh.npz",
+    "spec": "samples/specs/model1_shallow.json",
+    "timestamp": "2026-06-10T04:13:25-04:00",
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.002,
+      "target_edge_m": 0.0006666666666666666,
+      "v_max_feature_m3": 3.4918853391928266e-11,
+      "v_max_preflight_m3": 4.999999999999999e-10,
+      "v_max_cap_floor_m3": 6.478781988986072e-12,
+      "v_max_final_m3": 3.4918853391928266e-11,
+      "mean_tet_edge_m": 0.0005520220861753702,
+      "elements_across_min_feature": 3.623043443527414,
+      "cap_bound": false,
+      "warning": null
+    }
+  },
+  "model2_deep": {
+    "entry": "model2_deep",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 3.4918853391928266e-11,
+    "tuning_iterations": 0,
+    "n_elements": 57998,
+    "n_vertices": 11143,
+    "inclusion_tet_count": 1756,
+    "inclusion_tet_counts": [
+      1756
+    ],
+    "n_bottom_fixed_vertices": 526,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 100000.0,
+        "applied": 100000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 1000000.0,
+            "applied": 1000000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/model2_deep_mesh.npz",
+    "spec": "samples/specs/model2_deep.json",
+    "timestamp": "2026-06-10T04:13:51-04:00",
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.002,
+      "target_edge_m": 0.0006666666666666666,
+      "v_max_feature_m3": 3.4918853391928266e-11,
+      "v_max_preflight_m3": 4.999999999999999e-10,
+      "v_max_cap_floor_m3": 6.478781988986072e-12,
+      "v_max_final_m3": 3.4918853391928266e-11,
+      "mean_tet_edge_m": 0.0005520220861753702,
+      "elements_across_min_feature": 3.623043443527414,
+      "cap_bound": false,
+      "warning": null
+    }
+  },
+  "fig4a_cube_cake": {
+    "entry": "fig4a_cube_cake",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 5.1830255911888575e-11,
+    "tuning_iterations": 0,
+    "n_elements": 300657,
+    "n_vertices": 53383,
+    "inclusion_tet_count": 18235,
+    "inclusion_tet_counts": [
+      18235
+    ],
+    "n_bottom_fixed_vertices": 1510,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 200000.0,
+        "applied": 200000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 3000000.0,
+            "applied": 1000000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/fig4a_cube_cake_mesh.npz",
+    "spec": "samples/specs/fig4a_cube_cake.json",
+    "timestamp": "2026-06-10T04:14:28-04:00",
+    "outer_geometry": "box",
+    "regions": [
+      {
+        "shape": "cake",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": null,
+    "bottom_bc": {
+      "n_pinned": 1510,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.00225,
+      "target_edge_m": 0.0007499999999999999,
+      "v_max_feature_m3": 4.97184455521791e-11,
+      "v_max_preflight_m3": 3.9999999999999994e-09,
+      "v_max_cap_floor_m3": 5.1830255911888575e-11,
+      "v_max_final_m3": 5.1830255911888575e-11,
+      "mean_tet_edge_m": 0.0006390855237623818,
+      "elements_across_min_feature": 3.5206555560106403,
+      "cap_bound": true,
+      "warning": {
+        "code": "ADAPTIVE_SIZING_CAP_BOUND",
+        "tet_cap": 350000,
+        "n_est_uncapped": 364866,
+        "message": "feature_min_radius 2.25e-03 m wants maxvolume 4.972e-11 m^3 (~364866 tets) but TET_CAP=350000 binds; built at 5.183e-11 m^3. Elements across the smallest feature: 3.5 < 3.0 target may be missed. CAP TAKES PRECEDENCE (WAVE_B1_CONTRACT L.2)."
+      }
+    }
+  },
+  "fig4b_cube_torus": {
+    "entry": "fig4b_cube_torus",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 1.1785113019775793e-10,
+    "tuning_iterations": 0,
+    "n_elements": 134174,
+    "n_vertices": 24547,
+    "inclusion_tet_count": 17429,
+    "inclusion_tet_counts": [
+      17429
+    ],
+    "n_bottom_fixed_vertices": 883,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 200000.0,
+        "applied": 200000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 3000000.0,
+            "applied": 1000000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/fig4b_cube_torus_mesh.npz",
+    "spec": "samples/specs/fig4b_cube_torus.json",
+    "timestamp": "2026-06-10T04:15:07-04:00",
+    "outer_geometry": "box",
+    "regions": [
+      {
+        "shape": "torus",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": null,
+    "bottom_bc": {
+      "n_pinned": 883,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.003,
+      "target_edge_m": 0.001,
+      "v_max_feature_m3": 1.1785113019775793e-10,
+      "v_max_preflight_m3": 3.9999999999999994e-09,
+      "v_max_cap_floor_m3": 5.1830255911888575e-11,
+      "v_max_final_m3": 1.1785113019775793e-10,
+      "mean_tet_edge_m": 0.0008367167754740891,
+      "elements_across_min_feature": 3.585442634755567,
+      "cap_bound": false,
+      "warning": null
+    }
+  },
+  "fig4c_cube_cone_hard": {
+    "entry": "fig4c_cube_cone_hard",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 5.1830255911888575e-11,
+    "tuning_iterations": 0,
+    "n_elements": 300657,
+    "n_vertices": 53383,
+    "inclusion_tet_count": 7011,
+    "inclusion_tet_counts": [
+      7011
+    ],
+    "n_bottom_fixed_vertices": 1510,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 200000.0,
+        "applied": 200000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 1500000.0,
+            "applied": 1000000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/fig4c_cube_cone_hard_mesh.npz",
+    "spec": "samples/specs/fig4c_cube_cone_hard.json",
+    "timestamp": "2026-06-10T04:15:38-04:00",
+    "outer_geometry": "box",
+    "regions": [
+      {
+        "shape": "cone",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": null,
+    "bottom_bc": {
+      "n_pinned": 1510,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.0014999999999999998,
+      "target_edge_m": 0.0004999999999999999,
+      "v_max_feature_m3": 1.473139127471973e-11,
+      "v_max_preflight_m3": 1.6833124676832153e-09,
+      "v_max_cap_floor_m3": 5.1830255911888575e-11,
+      "v_max_final_m3": 5.1830255911888575e-11,
+      "mean_tet_edge_m": 0.0006390855237623818,
+      "elements_across_min_feature": 2.3471037040070937,
+      "cap_bound": true,
+      "warning": {
+        "code": "ADAPTIVE_SIZING_CAP_BOUND",
+        "tet_cap": 350000,
+        "n_est_uncapped": 1231424,
+        "message": "feature_min_radius 1.50e-03 m wants maxvolume 1.473e-11 m^3 (~1231424 tets) but TET_CAP=350000 binds; built at 5.183e-11 m^3. Elements across the smallest feature: 2.3 < 3.0 target may be missed. CAP TAKES PRECEDENCE (WAVE_B1_CONTRACT L.2)."
+      }
+    }
+  },
+  "fig4d_cube_cone_soft": {
+    "entry": "fig4d_cube_cone_soft",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 5.1830255911888575e-11,
+    "tuning_iterations": 0,
+    "n_elements": 300657,
+    "n_vertices": 53383,
+    "inclusion_tet_count": 7011,
+    "inclusion_tet_counts": [
+      7011
+    ],
+    "n_bottom_fixed_vertices": 1510,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 200000.0,
+        "applied": 200000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 20000.0,
+            "applied": 20000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/fig4d_cube_cone_soft_mesh.npz",
+    "spec": "samples/specs/fig4d_cube_cone_soft.json",
+    "timestamp": "2026-06-10T04:16:10-04:00",
+    "outer_geometry": "box",
+    "regions": [
+      {
+        "shape": "cone",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": null,
+    "bottom_bc": {
+      "n_pinned": 1510,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.0014999999999999998,
+      "target_edge_m": 0.0004999999999999999,
+      "v_max_feature_m3": 1.473139127471973e-11,
+      "v_max_preflight_m3": 1.6833124676832153e-09,
+      "v_max_cap_floor_m3": 5.1830255911888575e-11,
+      "v_max_final_m3": 5.1830255911888575e-11,
+      "mean_tet_edge_m": 0.0006390855237623818,
+      "elements_across_min_feature": 2.3471037040070937,
+      "cap_bound": true,
+      "warning": {
+        "code": "ADAPTIVE_SIZING_CAP_BOUND",
+        "tet_cap": 350000,
+        "n_est_uncapped": 1231424,
+        "message": "feature_min_radius 1.50e-03 m wants maxvolume 1.473e-11 m^3 (~1231424 tets) but TET_CAP=350000 binds; built at 5.183e-11 m^3. Elements across the smallest feature: 2.3 < 3.0 target may be missed. CAP TAKES PRECEDENCE (WAVE_B1_CONTRACT L.2)."
+      }
+    }
+  },
+  "fig4e_cylinder_hole_inclusion": {
+    "entry": "fig4e_cylinder_hole_inclusion",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 3.1819805153394622e-09,
+    "tuning_iterations": 0,
+    "n_elements": 190035,
+    "n_vertices": 34729,
+    "inclusion_tet_count": 1820,
+    "inclusion_tet_counts": [
+      1820,
+      45016
+    ],
+    "n_bottom_fixed_vertices": 2358,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 10000.0,
+        "applied": 10000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 100000.0,
+            "applied": 100000.0
+          }
+        },
+        {
+          "index": 1,
+          "E": {
+            "requested": 1000.0,
+            "applied": 1000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/fig4e_cylinder_hole_inclusion_mesh.npz",
+    "spec": "samples/specs/fig4e_cylinder_hole_inclusion.json",
+    "timestamp": "2026-06-10T04:16:45-04:00",
+    "outer_geometry": "cylinder",
+    "regions": [
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "cake",
+        "role": "hole"
+      }
+    ],
+    "n_unique_E": 3,
+    "frame_witness": {
+      "bbox_spec": [
+        [
+          -0.055,
+          -0.055,
+          0.0
+        ],
+        [
+          0.055,
+          0.055,
+          0.032
+        ]
+      ],
+      "bbox_world": [
+        [
+          -0.054999999701976776,
+          -0.054999999701976776,
+          0.0
+        ],
+        [
+          0.054999999701976776,
+          0.054999999701976776,
+          0.03200000151991844
+        ]
+      ],
+      "max_dev_m": 1.5199184411063271e-09,
+      "pass": true
+    },
+    "bottom_bc": {
+      "n_pinned": 2358,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.009,
+      "target_edge_m": 0.0029999999999999996,
+      "v_max_feature_m3": 3.1819805153394622e-09,
+      "v_max_preflight_m3": 2.693299948293143e-08,
+      "v_max_cap_floor_m3": 1.9702375695982638e-09,
+      "v_max_final_m3": 3.1819805153394622e-09,
+      "mean_tet_edge_m": 0.0025038952312406936,
+      "elements_across_min_feature": 3.594399592965577,
+      "cap_bound": false,
+      "warning": null
+    },
+    "surface_coscale": {
+      "outer": "cylinder",
+      "h_t_m": 0.0030000000000000005,
+      "params": {
+        "sections": 116
+      },
+      "s_surf_m": 0.00297909648185239,
+      "clamped": false
+    }
+  },
+  "fig4f_hyperboloid_inclusion": {
+    "entry": "fig4f_hyperboloid_inclusion",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 1.8414239093399677e-09,
+    "tuning_iterations": 0,
+    "n_elements": 90749,
+    "n_vertices": 18303,
+    "inclusion_tet_count": 1900,
+    "inclusion_tet_counts": [
+      1900
+    ],
+    "n_bottom_fixed_vertices": 1070,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 200000.0,
+        "applied": 200000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 2000000.0,
+            "applied": 1000000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/fig4f_hyperboloid_inclusion_mesh.npz",
+    "spec": "samples/specs/fig4f_hyperboloid_inclusion.json",
+    "timestamp": "2026-06-10T04:17:20-04:00",
+    "outer_geometry": "hyperboloid",
+    "regions": [
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": {
+      "bbox_spec": [
+        [
+          -0.03,
+          -0.03,
+          0.0
+        ],
+        [
+          0.03,
+          0.03,
+          0.04
+        ]
+      ],
+      "bbox_world": [
+        [
+          -0.029999999329447746,
+          -0.029999999329447746,
+          0.0
+        ],
+        [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.03999999910593033
+        ]
+      ],
+      "max_dev_m": 8.940696724635266e-10,
+      "pass": true
+    },
+    "bottom_bc": {
+      "n_pinned": 1070,
+      "tau_used": 0.0001,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.0075,
+      "target_edge_m": 0.0025,
+      "v_max_feature_m3": 1.8414239093399677e-09,
+      "v_max_preflight_m3": 3.2421236185046655e-08,
+      "v_max_cap_floor_m3": 4.201002421126876e-10,
+      "v_max_final_m3": 1.8414239093399677e-09,
+      "mean_tet_edge_m": 0.001874475004014813,
+      "elements_across_min_feature": 4.0011203051181,
+      "cap_bound": false,
+      "warning": null
+    },
+    "surface_coscale": {
+      "outer": "hyperboloid",
+      "h_t_m": 0.002500000000000001,
+      "params": {
+        "sections": 76,
+        "n_profile": 17
+      },
+      "s_surf_m": 0.0025,
+      "clamped": false
+    }
+  },
+  "fig4g_hemisphere_blobs": {
+    "entry": "fig4g_hemisphere_blobs",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 9.428090415820634e-10,
+    "tuning_iterations": 0,
+    "n_elements": 273609,
+    "n_vertices": 48494,
+    "inclusion_tet_count": 7688,
+    "inclusion_tet_counts": [
+      7688
+    ],
+    "n_bottom_fixed_vertices": 2803,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 200000.0,
+        "applied": 200000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 2000000.0,
+            "applied": 1000000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/fig4g_hemisphere_blobs_mesh.npz",
+    "spec": "samples/specs/fig4g_hemisphere_blobs.json",
+    "timestamp": "2026-06-10T04:17:55-04:00",
+    "outer_geometry": "hemisphere",
+    "regions": [
+      {
+        "shape": "blobs",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": {
+      "bbox_spec": [
+        [
+          -0.03999999910593033,
+          -0.03999999910593033,
+          0.0
+        ],
+        [
+          0.03999999910593033,
+          0.03999999910593033,
+          0.03999999910593033
+        ]
+      ],
+      "bbox_world": [
+        [
+          -0.03999999910593033,
+          -0.03999999910593033,
+          0.0
+        ],
+        [
+          0.03999999910593033,
+          0.03999999910593033,
+          0.03999999910593033
+        ]
+      ],
+      "max_dev_m": 0.0,
+      "pass": true
+    },
+    "bottom_bc": {
+      "n_pinned": 2803,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.006,
+      "target_edge_m": 0.002,
+      "v_max_feature_m3": 9.428090415820634e-10,
+      "v_max_preflight_m3": 6.702064327658224e-08,
+      "v_max_cap_floor_m3": 8.684242731011631e-10,
+      "v_max_final_m3": 9.428090415820634e-10,
+      "mean_tet_edge_m": 0.0016890093018527628,
+      "elements_across_min_feature": 3.5523783044997357,
+      "cap_bound": false,
+      "warning": null
+    },
+    "surface_coscale": {
+      "outer": "hemisphere",
+      "h_t_m": 0.002000000000000001,
+      "params": {
+        "subdivisions": 5
+      },
+      "s_surf_m": 0.0013143750000000002,
+      "clamped": false
+    }
+  },
+  "fig5a_hetero_cube1": {
+    "entry": "fig5a_hetero_cube1",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 1.871432298973656e-10,
+    "tuning_iterations": 0,
+    "n_elements": 85828,
+    "n_vertices": 16073,
+    "inclusion_tet_count": 1821,
+    "inclusion_tet_counts": [
+      3899,
+      2733,
+      2676,
+      1821,
+      3896,
+      1884
+    ],
+    "n_bottom_fixed_vertices": 667,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 200000.0,
+        "applied": 200000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 1500000.0,
+            "applied": 1000000.0
+          }
+        },
+        {
+          "index": 1,
+          "E": {
+            "requested": 600000.0,
+            "applied": 600000.0
+          }
+        },
+        {
+          "index": 2,
+          "E": {
+            "requested": 400000.0,
+            "applied": 400000.0
+          }
+        },
+        {
+          "index": 3,
+          "E": {
+            "requested": 800000.0,
+            "applied": 800000.0
+          }
+        },
+        {
+          "index": 4,
+          "E": {
+            "requested": 50000.0,
+            "applied": 50000.0
+          }
+        },
+        {
+          "index": 5,
+          "E": {
+            "requested": 100000.0,
+            "applied": 100000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/fig5a_hetero_cube1_mesh.npz",
+    "spec": "samples/specs/fig5a_hetero_cube1.json",
+    "timestamp": "2026-06-10T04:18:28-04:00",
+    "outer_geometry": "box",
+    "regions": [
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 7,
+    "frame_witness": null,
+    "bottom_bc": {
+      "n_pinned": 667,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.0035,
+      "target_edge_m": 0.0011666666666666668,
+      "v_max_feature_m3": 1.871432298973656e-10,
+      "v_max_preflight_m3": 1.5840224318665096e-09,
+      "v_max_cap_floor_m3": 5.1830255911888575e-11,
+      "v_max_final_m3": 1.871432298973656e-10,
+      "mean_tet_edge_m": 0.0009700519286882424,
+      "elements_across_min_feature": 3.608054266468902,
+      "cap_bound": false,
+      "warning": null
+    }
+  },
+  "fig5b_hetero_cube2": {
+    "entry": "fig5b_hetero_cube2",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 1.1785113019775793e-10,
+    "tuning_iterations": 0,
+    "n_elements": 134174,
+    "n_vertices": 24547,
+    "inclusion_tet_count": 1847,
+    "inclusion_tet_counts": [
+      6199,
+      4405,
+      2867,
+      4228,
+      1847,
+      2837
+    ],
+    "n_bottom_fixed_vertices": 883,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 200000.0,
+        "applied": 200000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 1500000.0,
+            "applied": 1000000.0
+          }
+        },
+        {
+          "index": 1,
+          "E": {
+            "requested": 700000.0,
+            "applied": 700000.0
+          }
+        },
+        {
+          "index": 2,
+          "E": {
+            "requested": 90000.0,
+            "applied": 90000.0
+          }
+        },
+        {
+          "index": 3,
+          "E": {
+            "requested": 300000.0,
+            "applied": 300000.0
+          }
+        },
+        {
+          "index": 4,
+          "E": {
+            "requested": 50000.0,
+            "applied": 50000.0
+          }
+        },
+        {
+          "index": 5,
+          "E": {
+            "requested": 500000.0,
+            "applied": 500000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/fig5b_hetero_cube2_mesh.npz",
+    "spec": "samples/specs/fig5b_hetero_cube2.json",
+    "timestamp": "2026-06-10T04:18:57-04:00",
+    "outer_geometry": "box",
+    "regions": [
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 7,
+    "frame_witness": null,
+    "bottom_bc": {
+      "n_pinned": 883,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.003,
+      "target_edge_m": 0.001,
+      "v_max_feature_m3": 1.1785113019775793e-10,
+      "v_max_preflight_m3": 9.97518499367831e-10,
+      "v_max_cap_floor_m3": 5.1830255911888575e-11,
+      "v_max_final_m3": 1.1785113019775793e-10,
+      "mean_tet_edge_m": 0.0008367167754740891,
+      "elements_across_min_feature": 3.585442634755567,
+      "cap_bound": false,
+      "warning": null
+    }
+  },
+  "fig5c_hetero_hemisphere": {
+    "entry": "fig5c_hetero_hemisphere",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 1.4971458391789248e-09,
+    "tuning_iterations": 0,
+    "n_elements": 178672,
+    "n_vertices": 32837,
+    "inclusion_tet_count": 1875,
+    "inclusion_tet_counts": [
+      2709,
+      3887,
+      2713,
+      1875,
+      3920
+    ],
+    "n_bottom_fixed_vertices": 2169,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 200000.0,
+        "applied": 200000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 1200000.0,
+            "applied": 1000000.0
+          }
+        },
+        {
+          "index": 1,
+          "E": {
+            "requested": 600000.0,
+            "applied": 600000.0
+          }
+        },
+        {
+          "index": 2,
+          "E": {
+            "requested": 80000.0,
+            "applied": 80000.0
+          }
+        },
+        {
+          "index": 3,
+          "E": {
+            "requested": 300000.0,
+            "applied": 300000.0
+          }
+        },
+        {
+          "index": 4,
+          "E": {
+            "requested": 150000.0,
+            "applied": 150000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/fig5c_hetero_hemisphere_mesh.npz",
+    "spec": "samples/specs/fig5c_hetero_hemisphere.json",
+    "timestamp": "2026-06-10T04:19:28-04:00",
+    "outer_geometry": "hemisphere",
+    "regions": [
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      },
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 6,
+    "frame_witness": {
+      "bbox_spec": [
+        [
+          -0.03999999910593033,
+          -0.03999999910593033,
+          0.0
+        ],
+        [
+          0.03999999910593033,
+          0.03999999910593033,
+          0.03999999910593033
+        ]
+      ],
+      "bbox_world": [
+        [
+          -0.03999999910593033,
+          -0.03999999910593033,
+          0.0
+        ],
+        [
+          0.03999999910593033,
+          0.03999999910593033,
+          0.03999999910593033
+        ]
+      ],
+      "max_dev_m": 0.0,
+      "pass": true
+    },
+    "bottom_bc": {
+      "n_pinned": 2169,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.007,
+      "target_edge_m": 0.0023333333333333335,
+      "v_max_feature_m3": 1.4971458391789248e-09,
+      "v_max_preflight_m3": 1.2672179454932077e-08,
+      "v_max_cap_floor_m3": 8.684242731011631e-10,
+      "v_max_final_m3": 1.4971458391789248e-09,
+      "mean_tet_edge_m": 0.0019449885789026853,
+      "elements_across_min_feature": 3.598992855757142,
+      "cap_bound": false,
+      "warning": null
+    },
+    "surface_coscale": {
+      "outer": "hemisphere",
+      "h_t_m": 0.0023333333333333344,
+      "params": {
+        "subdivisions": 5
+      },
+      "s_surf_m": 0.0013143750000000002,
+      "clamped": false
+    }
+  },
+  "hemisphere_deep_sphere": {
+    "entry": "hemisphere_deep_sphere",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 9.428090415820634e-10,
+    "tuning_iterations": 0,
+    "n_elements": 273609,
+    "n_vertices": 48494,
+    "inclusion_tet_count": 1878,
+    "inclusion_tet_counts": [
+      1878
+    ],
+    "n_bottom_fixed_vertices": 2803,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 100000.0,
+        "applied": 100000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 500000.0,
+            "applied": 500000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/hemisphere_deep_sphere_mesh.npz",
+    "spec": "samples/specs/hemisphere_deep_sphere.json",
+    "timestamp": "2026-06-10T04:19:57-04:00",
+    "outer_geometry": "hemisphere",
+    "regions": [
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": {
+      "bbox_spec": [
+        [
+          -0.03999999910593033,
+          -0.03999999910593033,
+          0.0
+        ],
+        [
+          0.03999999910593033,
+          0.03999999910593033,
+          0.03999999910593033
+        ]
+      ],
+      "bbox_world": [
+        [
+          -0.03999999910593033,
+          -0.03999999910593033,
+          0.0
+        ],
+        [
+          0.03999999910593033,
+          0.03999999910593033,
+          0.03999999910593033
+        ]
+      ],
+      "max_dev_m": 0.0,
+      "pass": true
+    },
+    "bottom_bc": {
+      "n_pinned": 2803,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.006,
+      "target_edge_m": 0.002,
+      "v_max_feature_m3": 9.428090415820634e-10,
+      "v_max_preflight_m3": 7.980147994942648e-09,
+      "v_max_cap_floor_m3": 8.684242731011631e-10,
+      "v_max_final_m3": 9.428090415820634e-10,
+      "mean_tet_edge_m": 0.0016890093018527628,
+      "elements_across_min_feature": 3.5523783044997357,
+      "cap_bound": false,
+      "warning": null
+    },
+    "surface_coscale": {
+      "outer": "hemisphere",
+      "h_t_m": 0.002000000000000001,
+      "params": {
+        "subdivisions": 5
+      },
+      "s_surf_m": 0.0013143750000000002,
+      "clamped": false
+    }
+  },
+  "hemisphere_mickey_mouse_inclusion": {
+    "entry": "hemisphere_mickey_mouse_inclusion",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 1.473139127471974e-11,
+    "tuning_iterations": 0,
+    "n_elements": 273609,
+    "n_vertices": 48494,
+    "inclusion_tet_count": 7945,
+    "inclusion_tet_counts": [
+      7945
+    ],
+    "n_bottom_fixed_vertices": 2803,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 100000.0,
+        "applied": 100000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 500000.0,
+            "applied": 500000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/hemisphere_mickey_mouse_inclusion_mesh.npz",
+    "spec": "samples/specs/hemisphere_mickey_mouse_inclusion.json",
+    "timestamp": "2026-06-10T04:20:27-04:00",
+    "outer_geometry": "hemisphere",
+    "regions": [
+      {
+        "shape": "blobs",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": {
+      "bbox_spec": [
+        [
+          -0.009999999776482582,
+          -0.009999999776482582,
+          0.0
+        ],
+        [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ]
+      ],
+      "bbox_world": [
+        [
+          -0.009999999776482582,
+          -0.009999999776482582,
+          0.0
+        ],
+        [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ]
+      ],
+      "max_dev_m": 0.0,
+      "pass": true
+    },
+    "bottom_bc": {
+      "n_pinned": 2803,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.0015,
+      "target_edge_m": 0.0005,
+      "v_max_feature_m3": 1.473139127471974e-11,
+      "v_max_preflight_m3": 1.0471975511965975e-09,
+      "v_max_cap_floor_m3": 1.3569129267205673e-11,
+      "v_max_final_m3": 1.473139127471974e-11,
+      "mean_tet_edge_m": 0.0004222523254631907,
+      "elements_across_min_feature": 3.5523783044997357,
+      "cap_bound": false,
+      "warning": null
+    },
+    "surface_coscale": {
+      "outer": "hemisphere",
+      "h_t_m": 0.0005000000000000002,
+      "params": {
+        "subdivisions": 5
+      },
+      "s_surf_m": 0.00032859375000000006,
+      "clamped": false
+    }
+  },
+  "sphere_demo": {
+    "entry": "sphere_demo",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 3.4918853391928266e-11,
+    "tuning_iterations": 0,
+    "n_elements": 233799,
+    "n_vertices": 40596,
+    "inclusion_tet_count": 11082,
+    "inclusion_tet_counts": [
+      11082
+    ],
+    "n_bottom_fixed_vertices": 169,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 100000.0,
+        "applied": 100000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 500000.0,
+            "applied": 500000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/sphere_demo_mesh.npz",
+    "spec": "samples/specs/sphere_demo.json",
+    "timestamp": "2026-06-10T04:10:45-04:00",
+    "outer_geometry": "sphere",
+    "regions": [
+      {
+        "shape": "blobs",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": {
+      "bbox_spec": [
+        [
+          -0.01,
+          -0.01,
+          0.0
+        ],
+        [
+          0.01,
+          0.01,
+          0.02
+        ]
+      ],
+      "bbox_world": [
+        [
+          -0.009999999776482582,
+          -0.009999999776482582,
+          0.0
+        ],
+        [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.019999999552965164
+        ]
+      ],
+      "max_dev_m": 4.470348362317633e-10,
+      "pass": true
+    },
+    "bottom_bc": {
+      "n_pinned": 169,
+      "tau_used": 0.0005,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.002,
+      "target_edge_m": 0.0006666666666666666,
+      "v_max_feature_m3": 3.4918853391928266e-11,
+      "v_max_preflight_m3": 2.094395102393195e-09,
+      "v_max_cap_floor_m3": 2.7138258534411346e-11,
+      "v_max_final_m3": 3.4918853391928266e-11,
+      "mean_tet_edge_m": 0.0005629641158334779,
+      "elements_across_min_feature": 3.5526243036627054,
+      "cap_bound": false,
+      "warning": null
+    },
+    "surface_coscale": {
+      "outer": "sphere",
+      "h_t_m": 0.000666666666666667,
+      "params": {
+        "subdivisions": 4
+      },
+      "s_surf_m": 0.0006571875000000001,
+      "clamped": false
+    },
+    "settle_witness": {
+      "xy_drift_m": 0.0,
+      "z_sag_m": 0.0
+    }
+  },
+  "_wave_b1_paper_fidelity_note": {
+    "note": "PAPER FIDELITY (Wave B.1 adaptive-sizing rung): the Tactile Elastography paper itself used 1,130-3,130 tetrahedra with average edge <= 10% of the bbox diagonal (printed p. 3727 + Table I). Every library entry already exceeds paper fidelity by an order of magnitude or more; this rung's adaptive per-spec element sizing (WAVE_B1_CONTRACT Contracts J/K/L: target edge = feature_min_radius/3, TET_CAP = 350000) fixes SMALL-FEATURE resolution and visual quality (e.g. the Mickey 1.5 mm ears), not paper compliance. Authoritative per-entry sizing decisions live in each entry's 'adaptive_sizing' record; the digest below mirrors them (target edge, achieved mean edge, capped flag, loud warning where applicable).",
+    "per_entry": {
+      "model1_shallow": {
+        "target_edge_m": 0.0006666666666666666,
+        "achieved_mean_tet_edge_m": 0.0005520220861753702,
+        "capped": false
+      },
+      "model2_deep": {
+        "target_edge_m": 0.0006666666666666666,
+        "achieved_mean_tet_edge_m": 0.0005520220861753702,
+        "capped": false
+      },
+      "fig4a_cube_cake": {
+        "target_edge_m": 0.0007499999999999999,
+        "achieved_mean_tet_edge_m": 0.0006390855237623818,
+        "capped": true,
+        "loud_warning": "feature_min_radius 2.25e-03 m wants maxvolume 4.972e-11 m^3 (~364866 tets) but TET_CAP=350000 binds; built at 5.183e-11 m^3. Elements across the smallest feature: 3.5 < 3.0 target may be missed. CAP TAKES PRECEDENCE (WAVE_B1_CONTRACT L.2)."
+      },
+      "fig4b_cube_torus": {
+        "target_edge_m": 0.001,
+        "achieved_mean_tet_edge_m": 0.0008367167754740891,
+        "capped": false
+      },
+      "fig4c_cube_cone_hard": {
+        "target_edge_m": 0.0004999999999999999,
+        "achieved_mean_tet_edge_m": 0.0006390855237623818,
+        "capped": true,
+        "loud_warning": "feature_min_radius 1.50e-03 m wants maxvolume 1.473e-11 m^3 (~1231424 tets) but TET_CAP=350000 binds; built at 5.183e-11 m^3. Elements across the smallest feature: 2.3 < 3.0 target may be missed. CAP TAKES PRECEDENCE (WAVE_B1_CONTRACT L.2)."
+      },
+      "fig4d_cube_cone_soft": {
+        "target_edge_m": 0.0004999999999999999,
+        "achieved_mean_tet_edge_m": 0.0006390855237623818,
+        "capped": true,
+        "loud_warning": "feature_min_radius 1.50e-03 m wants maxvolume 1.473e-11 m^3 (~1231424 tets) but TET_CAP=350000 binds; built at 5.183e-11 m^3. Elements across the smallest feature: 2.3 < 3.0 target may be missed. CAP TAKES PRECEDENCE (WAVE_B1_CONTRACT L.2)."
+      },
+      "fig4e_cylinder_hole_inclusion": {
+        "target_edge_m": 0.0029999999999999996,
+        "achieved_mean_tet_edge_m": 0.0025038952312406936,
+        "capped": false
+      },
+      "fig4f_hyperboloid_inclusion": {
+        "target_edge_m": 0.0025,
+        "achieved_mean_tet_edge_m": 0.001874475004014813,
+        "capped": false
+      },
+      "fig4g_hemisphere_blobs": {
+        "target_edge_m": 0.002,
+        "achieved_mean_tet_edge_m": 0.0016890093018527628,
+        "capped": false
+      },
+      "fig5a_hetero_cube1": {
+        "target_edge_m": 0.0011666666666666668,
+        "achieved_mean_tet_edge_m": 0.0009700519286882424,
+        "capped": false
+      },
+      "fig5b_hetero_cube2": {
+        "target_edge_m": 0.001,
+        "achieved_mean_tet_edge_m": 0.0008367167754740891,
+        "capped": false
+      },
+      "fig5c_hetero_hemisphere": {
+        "target_edge_m": 0.0023333333333333335,
+        "achieved_mean_tet_edge_m": 0.0019449885789026853,
+        "capped": false
+      },
+      "hemisphere_deep_sphere": {
+        "target_edge_m": 0.002,
+        "achieved_mean_tet_edge_m": 0.0016890093018527628,
+        "capped": false
+      },
+      "hemisphere_mickey_mouse_inclusion": {
+        "target_edge_m": 0.0005,
+        "achieved_mean_tet_edge_m": 0.0004222523254631907,
+        "capped": false
+      },
+      "sphere_demo": {
+        "target_edge_m": 0.0006666666666666666,
+        "achieved_mean_tet_edge_m": 0.0005629641158334779,
+        "capped": false
+      }
+    }
+  },
+  "cylinder_centered_cone": {
+    "entry": "cylinder_centered_cone",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 6.36052934400266e-10,
+    "tuning_iterations": 0,
+    "n_elements": 301841,
+    "n_vertices": 53294,
+    "inclusion_tet_count": 11746,
+    "inclusion_tet_counts": [
+      11746
+    ],
+    "n_bottom_fixed_vertices": 1471,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 100000.0,
+        "applied": 100000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 1000000.0,
+            "applied": 1000000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/cylinder_centered_cone_mesh.npz",
+    "spec": "samples/specs/cylinder_centered_cone.json",
+    "timestamp": "2026-06-11T03:12:03-04:00",
+    "outer_geometry": "cylinder",
+    "regions": [
+      {
+        "shape": "cone",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": {
+      "bbox_spec": [
+        [
+          -0.025,
+          -0.024984770675477396,
+          0.0
+        ],
+        [
+          0.025,
+          0.024984770675477396,
+          0.05
+        ]
+      ],
+      "bbox_world": [
+        [
+          -0.02500000037252903,
+          -0.024984771385788918,
+          0.0
+        ],
+        [
+          0.02500000037252903,
+          0.024984771385788918,
+          0.05000000074505806
+        ]
+      ],
+      "max_dev_m": 7.450580569168253e-10,
+      "pass": true
+    },
+    "bottom_bc": {
+      "n_pinned": 1471,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.004,
+      "target_edge_m": 0.0013333333333333333,
+      "v_max_feature_m3": 2.7935082713542613e-10,
+      "v_max_preflight_m3": 4.9087385212340514e-08,
+      "v_max_cap_floor_m3": 6.36052934400266e-10,
+      "v_max_final_m3": 6.36052934400266e-10,
+      "mean_tet_edge_m": 0.001472258548482145,
+      "elements_across_min_feature": 2.7169140937397724,
+      "cap_bound": true,
+      "warning": {
+        "code": "ADAPTIVE_SIZING_CAP_BOUND",
+        "tet_cap": 350000,
+        "n_est_uncapped": 796914,
+        "message": "feature_min_radius 4.00e-03 m wants maxvolume 2.794e-10 m^3 (~796914 tets) but TET_CAP=350000 binds; built at 6.361e-10 m^3. Elements across the smallest feature: 2.7 < 3.0 target may be missed. CAP TAKES PRECEDENCE (WAVE_B1_CONTRACT L.2)."
+      }
+    },
+    "surface_coscale": {
+      "outer": "cylinder",
+      "h_t_m": 0.001754095238203161,
+      "params": {
+        "sections": 90
+      },
+      "s_surf_m": 0.0017453292519943296,
+      "clamped": false
+    }
+  },
+  "hyperboloid_torus_midheight": {
+    "entry": "hyperboloid_torus_midheight",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 5.800802761730424e-10,
+    "tuning_iterations": 0,
+    "n_elements": 341772,
+    "n_vertices": 62156,
+    "inclusion_tet_count": 5822,
+    "inclusion_tet_counts": [
+      5822
+    ],
+    "n_bottom_fixed_vertices": 1526,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 100000.0,
+        "applied": 100000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 1000000.0,
+            "applied": 1000000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/hyperboloid_torus_midheight_mesh.npz",
+    "spec": "samples/specs/hyperboloid_torus_midheight.json",
+    "timestamp": "2026-06-11T03:14:25-04:00",
+    "outer_geometry": "hyperboloid",
+    "regions": [
+      {
+        "shape": "torus",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": {
+      "bbox_spec": [
+        [
+          -0.02498573727324295,
+          -0.024996434063992747,
+          0.0
+        ],
+        [
+          0.025,
+          0.024996434063992747,
+          0.06
+        ]
+      ],
+      "bbox_world": [
+        [
+          -0.02498573809862137,
+          -0.024996433407068253,
+          0.0
+        ],
+        [
+          0.02500000037252903,
+          0.024996433407068253,
+          0.05999999865889549
+        ]
+      ],
+      "max_dev_m": 1.341104505225843e-09,
+      "pass": true
+    },
+    "bottom_bc": {
+      "n_pinned": 1526,
+      "tau_used": 0.0001,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.003,
+      "target_edge_m": 0.001,
+      "v_max_feature_m3": 1.1785113019775793e-10,
+      "v_max_preflight_m3": 1.5668983947169464e-08,
+      "v_max_cap_floor_m3": 5.800802761730424e-10,
+      "v_max_final_m3": 5.800802761730424e-10,
+      "mean_tet_edge_m": 0.0013582003405477612,
+      "elements_across_min_feature": 2.2088052185218143,
+      "cap_bound": true,
+      "warning": {
+        "code": "ADAPTIVE_SIZING_CAP_BOUND",
+        "tet_cap": 350000,
+        "n_est_uncapped": 1722751,
+        "message": "feature_min_radius 3.00e-03 m wants maxvolume 1.179e-10 m^3 (~1722751 tets) but TET_CAP=350000 binds; built at 5.801e-10 m^3. Elements across the smallest feature: 2.2 < 3.0 target may be missed. CAP TAKES PRECEDENCE (WAVE_B1_CONTRACT L.2)."
+      }
+    },
+    "surface_coscale": {
+      "outer": "hyperboloid",
+      "h_t_m": 0.0017010540594570192,
+      "params": {
+        "sections": 93,
+        "n_profile": 37
+      },
+      "s_surf_m": 0.0016890283083816093,
+      "clamped": false
+    }
+  },
+  "cylinder_eccentric_sphere": {
+    "entry": "cylinder_eccentric_sphere",
+    "built": true,
+    "route": "fem_internals",
+    "maxvolume": 1.8414239093399677e-09,
+    "tuning_iterations": 0,
+    "n_elements": 105752,
+    "n_vertices": 19364,
+    "inclusion_tet_count": 1850,
+    "inclusion_tet_counts": [
+      1850
+    ],
+    "n_bottom_fixed_vertices": 693,
+    "settle": {
+      "steps": 60,
+      "solver": "implicit",
+      "dt": 0.016666666666666666
+    },
+    "nan_detected": false,
+    "nan_step": null,
+    "requested_vs_applied": {
+      "E_matrix": {
+        "requested": 100000.0,
+        "applied": 100000.0
+      },
+      "inclusions": [
+        {
+          "index": 0,
+          "E": {
+            "requested": 1000000.0,
+            "applied": 1000000.0
+          }
+        }
+      ],
+      "clamp_warnings": []
+    },
+    "mesh_npz": "samples/cache/cylinder_eccentric_sphere_mesh.npz",
+    "spec": "samples/specs/cylinder_eccentric_sphere.json",
+    "timestamp": "2026-06-11T03:16:02-04:00",
+    "outer_geometry": "cylinder",
+    "regions": [
+      {
+        "shape": "sphere",
+        "role": "inclusion"
+      }
+    ],
+    "n_unique_E": 2,
+    "frame_witness": {
+      "bbox_spec": [
+        [
+          -0.02496892303047306,
+          -0.02499222955002041,
+          0.0
+        ],
+        [
+          0.025,
+          0.02499222955002041,
+          0.05
+        ]
+      ],
+      "bbox_world": [
+        [
+          -0.02496892213821411,
+          -0.02499222941696644,
+          0.0
+        ],
+        [
+          0.02500000037252903,
+          0.02499222941696644,
+          0.05000000074505806
+        ]
+      ],
+      "max_dev_m": 8.922589472826203e-10,
+      "pass": true
+    },
+    "bottom_bc": {
+      "n_pinned": 693,
+      "tau_used": 1e-06,
+      "escalated": false
+    },
+    "adaptive_sizing": {
+      "feature_min_radius_m": 0.0075,
+      "target_edge_m": 0.0025,
+      "v_max_feature_m3": 1.8414239093399677e-09,
+      "v_max_preflight_m3": 1.5586226552622358e-08,
+      "v_max_cap_floor_m3": 6.36052934400266e-10,
+      "v_max_final_m3": 1.8414239093399677e-09,
+      "mean_tet_edge_m": 0.0020947684167439288,
+      "elements_across_min_feature": 3.5803480423186196,
+      "cap_bound": false,
+      "warning": null
+    },
+    "surface_coscale": {
+      "outer": "cylinder",
+      "h_t_m": 0.002500000000000001,
+      "params": {
+        "sections": 63
+      },
+      "s_surf_m": 0.002493327502849042,
+      "clamped": false
+    }
+  }
+}

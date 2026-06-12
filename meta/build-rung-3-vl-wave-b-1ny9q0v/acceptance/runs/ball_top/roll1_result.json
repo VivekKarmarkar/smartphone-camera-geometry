@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "source_text": "I want a soft ball resting on the ground with a stiff inclusion near the top",
+  "model": "claude-haiku-4-5",
+  "attempts": 1,
+  "spec": {
+    "name": "soft_ball_stiff_top_inclusion",
+    "outer_geometry": "sphere",
+    "dimensions": {
+      "radius_m": 0.01
+    },
+    "E_matrix": {
+      "requested": 100000.0,
+      "applied": 100000.0
+    },
+    "nu": 0.45,
+    "inclusions": [
+      {
+        "shape": "sphere",
+        "pose": {
+          "center_m": [
+            0.0,
+            0.0,
+            0.015
+          ],
+          "radius_m": 0.002
+        },
+        "E": {
+          "requested": 1000000.0,
+          "applied": 1000000.0
+        }
+      }
+    ],
+    "route": "fem_internals",
+    "boundary": {
+      "bottom_face_fixed": true
+    },
+    "notes": [
+      "Soft ball: outer sphere radius 0.01 m, E=100 kPa. Stiff inclusion: sphere radius 0.002 m, center z=0.015 m (near top at z=0.02 m), E=1000 kPa, 10x contrast. No dimensions or stiffness ratios specified in request; centimetre-scale body and 10x modulus contrast chosen as typical defaults for 'soft' vs 'stiff'. Inclusion positioned strictly interior. Sphere outer geometry honored directly per WAVE_B1_CONTRACT Contract M."
+    ]
+  },
+  "validator": {
+    "warnings": [],
+    "clamp_warnings": [],
+    "n_warnings": 0,
+    "n_clamps": 0
+  }
+}

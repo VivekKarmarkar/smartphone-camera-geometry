@@ -1,0 +1,112 @@
+{
+  "started_utc": "2026-06-10T08:32:20.700010+00:00",
+  "finished_utc": "2026-06-10T08:35:21.949282+00:00",
+  "prompt_to_spec_sha256": "c83e7a18fa89c58bbc9fd72e7739e70455b751f253b04d8de239481a28a501e8",
+  "contract": "/home/vivekkarmarkar/Python Files/smartphone-camera-geometry/meta/build-rung-3-vl-wave-b-1ny9q0v/WAVE_B1_CONTRACT.md",
+  "bands": {
+    "canonical_ear_head_ratio": 0.6,
+    "ratio_band": [
+      0.39999999999999997,
+      0.8
+    ],
+    "tangent_rel_tol": 0.02
+  },
+  "pass_min": 5,
+  "max_rerolls": 2,
+  "n_prompts": 6,
+  "n_pass": 6,
+  "auth_death": null,
+  "overall": "PASS",
+  "prompts": [
+    {
+      "prompt_id": "mickey_hemisphere",
+      "kind": "mickey",
+      "text": "a hemisphere phantom with a stiff Mickey Mouse shaped inclusion in the middle",
+      "rolls": [
+        {
+          "roll": 1,
+          "ok": true,
+          "attempts": 1,
+          "n_clamps": 0,
+          "failures": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "prompt_id": "mickey_dome_distinct",
+      "kind": "mickey",
+      "text": "a soft 4 cm dome containing a hard Mickey-Mouse blob \u2014 a head with two clearly distinct ears",
+      "rolls": [
+        {
+          "roll": 1,
+          "ok": true,
+          "attempts": 1,
+          "n_clamps": 0,
+          "failures": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "prompt_id": "mickey_cube",
+      "kind": "mickey",
+      "text": "make me a Mickey Mouse phantom: a soft cube with a stiff mickey head and ears buried inside",
+      "rolls": [
+        {
+          "roll": 1,
+          "ok": true,
+          "attempts": 1,
+          "n_clamps": 0,
+          "failures": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "prompt_id": "sphere_core",
+      "kind": "sphere",
+      "text": "a sphere phantom, 1 cm radius, soft, with a small stiff sphere at its center",
+      "rolls": [
+        {
+          "roll": 1,
+          "ok": true,
+          "attempts": 1,
+          "n_clamps": 0,
+          "failures": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "prompt_id": "ball_top",
+      "kind": "sphere",
+      "text": "I want a soft ball resting on the ground with a stiff inclusion near the top",
+      "rolls": [
+        {
+          "roll": 1,
+          "ok": true,
+          "attempts": 1,
+          "n_clamps": 0,
+          "failures": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "prompt_id": "generic_block",
+      "kind": "generic",
+      "text": "a soft rectangular block with two stiff spheres at different depths",
+      "rolls": [
+        {
+          "roll": 1,
+          "ok": true,
+          "attempts": 1,
+          "n_clamps": 0,
+          "failures": []
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

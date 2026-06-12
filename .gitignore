@@ -1,0 +1,69 @@
+# ============================================================
+# smartphone-camera-geometry — public repo ignore rules
+# Scope: code + docs + small artifacts. Excludes the 12 GB venv,
+# all copyrighted paper content, personal files, and big binaries.
+# ============================================================
+
+# --- Python virtualenv (≈12 GB — NEVER commit) ---
+.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# --- Copyrighted paper content (Xiang et al., IEEE T-RO 2025 + others) ---
+# PDFs (downloaded via institutional / shadow-library access) and any
+# figure crops or colormap strips sampled from the paywalled paper.
+papers/
+extracted_figures/
+*.pdf
+# Verbatim per-page text extractions + paper-excerpt journals (full-text reproduction)
+*_reconstruction/
+# Browser-session logs/snapshots from paper-download runs (may embed publisher-site content)
+.playwright-mcp/
+
+# --- Personal / conversation content ---
+affection.md
+Telegram_calls.md
+
+# --- Large build caches, meshes, and per-element field arrays ---
+samples/cache/
+samples/trash/
+samples/prompt_test/
+samples/voice_test/
+**/*.npz
+**/*.npy
+**/*.vtk
+**/*.vtu
+**/*.msh
+**/*.ply
+**/*.stl
+
+# --- Render/screenshot output (big binaries; composed atoms embed paper crops) ---
+samples/screenshots/
+perceptual_loss/**/*.png
+perceptual_loss/atoms_b3/
+perceptual_loss/crops_b2/
+perceptual_loss/crops_b3/
+perceptual_loss/renders_b2/
+perceptual_loss/renders_b3/
+perceptual_loss/fragments_b2/
+perceptual_loss/fragments_b3/
+perceptual_loss/pilot_b2/
+perceptual_loss/pilot_b3/
+perceptual_loss/byeye_b2/
+perceptual_loss/mode_evidence/
+
+# --- meta/ audit trail: keep markdown + json + py, drop images (overlays/
+#     evidence images embed paper figure + colorbar crops) ---
+meta/**/*.png
+meta/**/audit_overlays/
+meta/**/colormap_work/
+
+# --- Local tooling config (keep generated solve-*.js workflows, drop local settings) ---
+.claude/settings.local.json
+.claude/**/cache/
+
+# --- OS / editor noise ---
+.DS_Store
+*.swp
+*~

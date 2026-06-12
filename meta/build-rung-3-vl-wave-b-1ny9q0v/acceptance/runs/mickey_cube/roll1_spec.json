@@ -1,0 +1,67 @@
+{
+  "name": "box_mickey_mouse",
+  "outer_geometry": "box",
+  "dimensions": {
+    "size_m": [
+      0.05,
+      0.05,
+      0.05
+    ]
+  },
+  "E_matrix": {
+    "requested": 100000.0,
+    "applied": 100000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "blobs",
+      "pose": {
+        "blobs": [
+          {
+            "center_m": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "radius_m": 0.008
+          },
+          {
+            "center_m": [
+              0.014,
+              0.025,
+              0.034
+            ],
+            "radius_m": 0.005
+          },
+          {
+            "center_m": [
+              0.036,
+              0.025,
+              0.034
+            ],
+            "radius_m": 0.005
+          }
+        ]
+      },
+      "E": {
+        "requested": 1000000.0,
+        "applied": 1000000.0
+      }
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "notes": [
+    "Soft cube (5 cm, E=1e5 Pa) with stiff Mickey Mouse head and ears (E=1e6 Pa) buried inside.",
+    "CANONICAL MICKEY-MOUSE silhouette (WAVE_B1_CONTRACT M.3): exactly THREE spheres in ONE 'blobs' inclusion \u2014 one head (r=8 mm) plus two smaller DISTINCT ears (r=5 mm each).",
+    "Ears are separated from the head: center distance 14.2 mm >= r_head + r_ear = 13 mm.",
+    "Ear/head radius ratio 5/8 = 0.625 (canonical ~0.6).",
+    "Ears do not overlap: inter-ear distance 22 mm > 2*r_ear = 10 mm.",
+    "All inclusions strictly contained within [0, 0.05]^3 box.",
+    "10x contrast (1e6/1e5) within validator limits (contrast cap 100x).",
+    "Cube size (50 mm) inferred from centimetre-scale default (no size specified in request)."
+  ]
+}

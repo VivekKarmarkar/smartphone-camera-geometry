@@ -1,0 +1,59 @@
+{
+  "name": "fig4f_hyperboloid_inclusion",
+  "outer_geometry": "hyperboloid",
+  "dimensions": {
+    "waist_radius_m": 0.018,
+    "c_m": 0.015,
+    "height_m": 0.04
+  },
+  "E_matrix": {
+    "requested": 200000.0,
+    "applied": 200000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.0,
+          0.0,
+          0.025
+        ],
+        "radius_m": 0.0075
+      },
+      "E": {
+        "requested": 2000000.0,
+        "applied": 1000000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "approximation": true,
+  "citation": "printed p. 3728 / raw page 7",
+  "provenance": {
+    "paper": "Xiang et al., \"Tactile Elastography\", IEEE Transactions on Robotics, vol. 41, 2025 (papers/10.1109_tro.2025.3577024.pdf; printed pages 3722-3737)",
+    "replicates": "Fig. 4(f) \u2014 hyperboloid with an inclusion (printed p. 3728 / raw page 7)",
+    "approximation_table": "meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md",
+    "frame": "Spec frame: axis +z through (x,y)=(0,0), bottom cap z=0 (fixed), top cap z=0.040 m, waist at mid-height z=0.020 m. The table states z in [-0.020, +0.020] m about the waist -> +0.020 m z-translation (pure frame convention). Spec frame == world frame (Contract D baked-STL decision).",
+    "values": {
+      "hyperboloid_params": "approximation:true \u2014 one-sheet hyperboloid of revolution r(zeta)=a*sqrt(1+(zeta/c)^2), waist a=0.018 m, c=0.015 m, height 0.040 m, end radius ~0.030 m; y=0.0 silhouette w/h=1.51 pixel-measured -> 2*r_end/H ~ 1.5; slice labels z=1.0 cm, x=1.0 cm anchor the scale; waist/end ratio ~0.6 from the silhouette (printed p. 3728). 'Hyperboloid' itself: caption, not approximation",
+      "inclusion_sphere": "approximation:true \u2014 on-axis at the waist, table (0, 0, +0.005) m -> spec (0, 0, 0.025) m, radius 0.0075 m; y=0.0 slice dark-red blob centered slightly above center; z=1.0 cm slice blob still visible (0.5+0.75 > 1.0 cm) (printed p. 3728)",
+      "E_matrix_2e5_Pa": "approximation:false \u2014 paper-stated uniform 0.2 MPa initial/background modulus (printed p. 3727)",
+      "E_inclusion_2e6_Pa": "approximation:true \u2014 dark red at the top of the 0.001-2 MPa colorbar (printed p. 3728); clamps to the 1e6 Pa ceiling with provenance (by design)",
+      "bottom_face_fixed": "paper-stated kc=1000 rigid bottom attachment (printed p. 3727); the fixed-bottom-face mapping is a replica convention (approximation:false for the BC itself) (bottom cap z=0; annular-rim picker tolerance per Contract G)"
+    }
+  },
+  "notes": [
+    "Wave B paper-replica entry authored strictly from meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md; spec-authoring step only \u2014 no GPU build performed here.",
+    "E values on disk are post-ceiling_validator {requested, applied} pairs; the builder consumes 'applied' only (FORMAL_CONTRACT C.6 / Contract H).",
+    "Expected validator warning: E_ABOVE_CEILING on inclusions[0].E (2e6 -> 1e6 Pa)."
+  ],
+  "tag": "B",
+  "category": "B"
+}

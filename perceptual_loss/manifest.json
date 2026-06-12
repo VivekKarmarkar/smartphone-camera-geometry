@@ -1,0 +1,3807 @@
+{
+ "schema_version": 1,
+ "generated_utc": "2026-06-10",
+ "stage": "Wave B.2 - figure->subplot->entry->camera mapping manifest",
+ "source": {
+  "paper": "Xiang et al., IEEE T-RO 2025, DOI 10.1109/tro.2025.3577024",
+  "pdf": "/home/vivekkarmarkar/Python Files/smartphone-camera-geometry/papers/10.1109_tro.2025.3577024.pdf",
+  "figure_crops": "/home/vivekkarmarkar/Python Files/smartphone-camera-geometry/extracted_figures/tactile_elastography_fig1.png .. tactile_elastography_fig15.png (validated inputs, read-only)",
+  "page_text": "/home/vivekkarmarkar/Python Files/smartphone-camera-geometry/tactile_elastography_reconstruction/tactile_elastography_pageN_raw.txt (N=1..16); page citations below are PDF page numbers verified by grep in these files"
+ },
+ "box_convention": "box_px = [x0, y0, x1, y1], pixel coordinates in the named crop PNG, origin top-left",
+ "camera_note": "camera_intent fields are approximate intents; final numeric camera parameters are refined in the scoring stage and written back into this manifest",
+ "provenance": {
+  "classification_method": {
+   "judge": "single-threaded sweep: one judge read all 15 crops in one session so gt|recon|apparatus|plot stays mutually consistent",
+   "per_figure_box_method": {
+    "fig1": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig2": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig3": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig4": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig5": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig6": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig7": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig8": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig9": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig10": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig11": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig12": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig13": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig14": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay",
+    "fig15": "manual boxes read off the validated crop (zoomed Read passes), measurement-aided by projection profiles and saturated-component detection used as rulers; verified by rendering the boxes and visually Reading the overlay"
+   },
+   "segmentation_spike": {
+    "target": "tactile_elastography_fig4.png",
+    "tool": "scikit-image 0.25.2 projection profiles + saturated-component labeling (.venv python)",
+    "verdict": "REJECTED for adoption: colored slice panels segmented cleanly, but 3-D wireframe panels merged with colorbars and caption text, and thin slice bars in groups (e)-(g) were dropped; 100% precision bar not met on fig 4, fell back to manual per protocol",
+    "residual_use": "detector/profile outputs retained as measurement aids only; every final box was human-curated and overlay-verified"
+   }
+  },
+  "evidence_journal": {
+   "file": "/home/vivekkarmarkar/Python Files/smartphone-camera-geometry/tactile_elastography_reconstruction/find-evidence-in-paper_tactile_elastography.md",
+   "entries": [
+    {
+     "index": 5,
+     "establishes": "row convention: upper/labeled panels = prescribed ground truth, counterpart panels = inverse-solver output (Fig. 4/5 captions, PDF page 7, printed 3728)"
+    },
+    {
+     "index": 6,
+     "establishes": "the authors report SSIM (plus normalized correlation s, PSNR, RMSE) as evaluation metrics against the prescribed ground truth (Metrics paragraph, PDF page 6, printed 3727)"
+    }
+   ]
+  },
+  "settled_findings_consumed": [
+   "ground-truth slice views are faceted element-wise renderings",
+   "3-D views are translucent scatter",
+   "reconstruction panels look diffuse because the inverse solution is diffuse",
+   "tetgen FILLS cavities; voids are emulated as near-zero-E elements"
+  ],
+  "epistemic_rule": "nothing the paper does not literally state is delivered in citation voice; all such judgments are marked visual-inspection inference in mapping.status or notes",
+  "critical_target_rule": "CRITICAL TARGET RULE: only gt-classified subplots become scoring targets. The paper's reconstruction panels are their inverse solver's OUTPUT - matching them would replicate that solver's errors. recon subplots are EXCLUDED from targets and reserved as the future 5a baseline report card. The manifest marks every subplot gt|recon|apparatus|plot and the verifier asserts zero recon leakage.",
+  "revision_log": {
+   "wave": "B.3 Phase 1 - gt crop-box re-audit and repair",
+   "date_utc": "2026-06-11",
+   "method": "Every gt box_px was rendered onto its source figure crop (meta/build-rung-3-vl-wave-b-rkek7z/tools/overlay_boxes.py -> audit_overlays/: full-figure overlays + 8x nearest-neighbor zoomed sub-overlays per atom) and visually inspected; the depth-stack grids (fig7, fig8) and every flagged panel were additionally measured by luminance gutter scans (tools/measure_grid_tiles.py and companion scans) so all revised coordinates are pixel-measured, not eyeballed.",
+   "audit_coverage": "All 67 gt atoms inspected: fig7 (6) and fig8 (14) box-by-box at 8x zoom with measured tile boundaries; fig4 (28), fig6 (4), fig9 (9), fig12 (2), fig15 (4) at full-overlay level with zoomed spot-checks of every thin-bar, label-adjacent and stack panel. fig4, fig6 and fig9 boxes verified correctly registered (fig9: minor benign interior offsets of a few px, content-only crops, mapping-null non-targets) - unchanged. 26 boxes revised (fig7 6, fig8 14, fig12 2, fig15 4).",
+   "fig7_aspect_resolution": "The ~34x17 px (2:1) fig7 gt boxes were MISREGISTERED, not evidence of non-square printed thumbnails. Luminance gutter scan of the fig7 gt column measures six square ~34x34 px tiles (y 40..245, pitch 34.2 px) with the depth-axis ticks centered on the tiles; the B.2 boxes compressed the six rows into y 40..140, halving each tile. The printed thumbnails are square, consistent with the square cross-section of the unit-cube domain; the revised boxes restore 1:1 aspect. The same applies to the fig8 grid (square ~34x34 px tiles; B.2 used a 42.3 px pitch anchored on the column header text).",
+   "out_of_scope_findings": [
+    "fig7/fig8 recon strip boxes share the same vertical misregistration as the gt columns they flank (fig7 strips end at y 140 where the grid truly ends at y ~245). They are not scoring inputs (recon = source inverse-solver output, excluded by the critical target rule) and the subplot set is frozen this wave, so they are flagged here, not edited.",
+    "fig9 gt slice stack: the printed column contains SEVEN ~73 px tiles (measured y-spans 157-230, 232-306, 308-381, 383-457, 459-532, 534-607, 609-682), while the manifest records EIGHT evenly subdivided boxes over y 158..682 and glosses them 'of 8'. This is a subplot-count discrepancy, not a box-repairable defect: the subplot set, classifications and coverage totals are frozen this wave, and all fig9 gt atoms are mapping-null (withheld, never scored, no crops consumed). Corroboration: the adjacent 1.2(x,y,z) solver-output stack measures seven ~88 px tiles (inflated body -> larger slices). Flagged for the next manifest-schema wave."
+   ],
+   "changes": [
+    {
+     "figure": 7,
+     "subplot_id": "gt_m2_z0.4cm",
+     "box_px_original": [
+      210,
+      40,
+      244,
+      57
+     ],
+     "box_px_revised": [
+      210,
+      40,
+      244,
+      73
+     ],
+     "reason": "fig7 gt column tile 1 measured y[40,73]; old box covered only the upper half of the tile (2:1 box on a 1:1 printed thumbnail)"
+    },
+    {
+     "figure": 7,
+     "subplot_id": "gt_m2_z0.5cm",
+     "box_px_original": [
+      210,
+      57,
+      244,
+      73
+     ],
+     "box_px_revised": [
+      210,
+      74,
+      244,
+      108
+     ],
+     "reason": "fig7 gt column tile 2 measured y[74,108]; old box straddled the lower half of the 0.4 cm tile"
+    },
+    {
+     "figure": 7,
+     "subplot_id": "gt_m2_z0.6cm",
+     "box_px_original": [
+      210,
+      73,
+      244,
+      90
+     ],
+     "box_px_revised": [
+      210,
+      108,
+      244,
+      142
+     ],
+     "reason": "fig7 gt column tile 3 measured y[108,142]; old box straddled the 0.4/0.5 cm tile boundary"
+    },
+    {
+     "figure": 7,
+     "subplot_id": "gt_m2_z0.7cm",
+     "box_px_original": [
+      210,
+      90,
+      244,
+      107
+     ],
+     "box_px_revised": [
+      210,
+      143,
+      244,
+      176
+     ],
+     "reason": "fig7 gt column tile 4 measured y[143,176]; old box sat inside the 0.5 cm tile"
+    },
+    {
+     "figure": 7,
+     "subplot_id": "gt_m2_z0.8cm",
+     "box_px_original": [
+      210,
+      107,
+      244,
+      123
+     ],
+     "box_px_revised": [
+      210,
+      176,
+      244,
+      211
+     ],
+     "reason": "fig7 gt column tile 5 measured y[176,211]; old box straddled the 0.5/0.6 cm tile boundary"
+    },
+    {
+     "figure": 7,
+     "subplot_id": "gt_m2_z0.9cm",
+     "box_px_original": [
+      210,
+      123,
+      244,
+      140
+     ],
+     "box_px_revised": [
+      210,
+      211,
+      244,
+      245
+     ],
+     "reason": "fig7 gt column tile 6 measured y[211,245]; old box sat inside the 0.6 cm tile"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m1_z0cm",
+     "box_px_original": [
+      86,
+      335,
+      120,
+      377
+     ],
+     "box_px_revised": [
+      86,
+      416,
+      120,
+      450
+     ],
+     "reason": "fig8 M1 tile 1 measured y[416,450]; old box covered the 'Ground Truth' column-header text (no thumbnail content at all)"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m1_z0.1cm",
+     "box_px_original": [
+      86,
+      377,
+      120,
+      420
+     ],
+     "box_px_revised": [
+      86,
+      450,
+      120,
+      484
+     ],
+     "reason": "fig8 M1 tile 2 measured y[450,484]; old box covered header text, white space and a 4 px sliver of the depth-0 tile"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m1_z0.2cm",
+     "box_px_original": [
+      86,
+      420,
+      120,
+      462
+     ],
+     "box_px_revised": [
+      86,
+      485,
+      120,
+      519
+     ],
+     "reason": "fig8 M1 tile 3 measured y[485,519]; old box covered the depth-0 tile body (one-row shift)"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m1_z0.3cm",
+     "box_px_original": [
+      86,
+      462,
+      120,
+      504
+     ],
+     "box_px_revised": [
+      86,
+      519,
+      120,
+      553
+     ],
+     "reason": "fig8 M1 tile 4 measured y[519,553]; old box straddled the depth-0/0.1 tile boundary"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m1_z0.4cm",
+     "box_px_original": [
+      86,
+      504,
+      120,
+      547
+     ],
+     "box_px_revised": [
+      86,
+      553,
+      120,
+      587
+     ],
+     "reason": "fig8 M1 tile 5 measured y[553,587]; old box straddled the depth-0.2/0.3 tile boundary"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m1_z0.5cm",
+     "box_px_original": [
+      86,
+      547,
+      120,
+      589
+     ],
+     "box_px_revised": [
+      86,
+      588,
+      120,
+      621
+     ],
+     "reason": "fig8 M1 tile 6 measured y[588,621]; old box covered the depth-0.4 tile (one-row shift)"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m1_z0.6cm",
+     "box_px_original": [
+      86,
+      589,
+      120,
+      631
+     ],
+     "box_px_revised": [
+      86,
+      621,
+      120,
+      656
+     ],
+     "reason": "fig8 M1 tile 7 measured y[621,656]; old box straddled the depth-0.4/0.5 tile boundary"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m1_z0.7cm",
+     "box_px_original": [
+      86,
+      631,
+      120,
+      674
+     ],
+     "box_px_revised": [
+      86,
+      656,
+      120,
+      690
+     ],
+     "reason": "fig8 M1 tile 8 measured y[656,690]; old box straddled the depth-0.5/0.6 tile boundary"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m1_z0.8cm",
+     "box_px_original": [
+      86,
+      674,
+      120,
+      716
+     ],
+     "box_px_revised": [
+      86,
+      691,
+      120,
+      724
+     ],
+     "reason": "fig8 M1 tile 9 measured y[691,724]; old box straddled the depth-0.6/0.7 tile boundary"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m1_z0.9cm",
+     "box_px_original": [
+      86,
+      716,
+      120,
+      758
+     ],
+     "box_px_revised": [
+      86,
+      724,
+      120,
+      759
+     ],
+     "reason": "fig8 M1 tile 10 measured y[724,759]; old box straddled the depth-0.7/0.8 tile boundary"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m2_z0cm",
+     "box_px_original": [
+      86,
+      782,
+      120,
+      825
+     ],
+     "box_px_revised": [
+      86,
+      776,
+      120,
+      809
+     ],
+     "reason": "fig8 M2 tile 1 measured y[776,809]; old box straddled the depth-0/0.1 tile boundary"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m2_z0.1cm",
+     "box_px_original": [
+      86,
+      825,
+      120,
+      868
+     ],
+     "box_px_revised": [
+      86,
+      809,
+      120,
+      844
+     ],
+     "reason": "fig8 M2 tile 2 measured y[809,844]; old box straddled the depth-0.1/0.2 tile boundary"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m2_z0.2cm",
+     "box_px_original": [
+      86,
+      868,
+      120,
+      911
+     ],
+     "box_px_revised": [
+      86,
+      844,
+      120,
+      878
+     ],
+     "reason": "fig8 M2 tile 3 measured y[844,878]; old box covered the depth-0.2/0.3 boundary region"
+    },
+    {
+     "figure": 8,
+     "subplot_id": "gt_m2_z0.3cm",
+     "box_px_original": [
+      86,
+      911,
+      120,
+      954
+     ],
+     "box_px_revised": [
+      86,
+      878,
+      120,
+      912
+     ],
+     "reason": "fig8 M2 tile 4 measured y[878,912]; old box held only a 1 px tile sliver, the gutter, a clipped sliver of the next (out-of-set) row and white page"
+    },
+    {
+     "figure": 12,
+     "subplot_id": "a_gt_3d",
+     "box_px_original": [
+      100,
+      190,
+      190,
+      258
+     ],
+     "box_px_revised": [
+      100,
+      194,
+      190,
+      258
+     ],
+     "reason": "'Ground Truth' label text bottom measured at y 192; old top edge 190 let a 2 px text sliver contaminate the crop; dome content spans y[207,252]"
+    },
+    {
+     "figure": 12,
+     "subplot_id": "b_gt_3d",
+     "box_px_original": [
+      25,
+      395,
+      185,
+      478
+     ],
+     "box_px_revised": [
+      62,
+      395,
+      234,
+      478
+     ],
+     "reason": "quadruped phantom content measured x[66,232] (next column's content starts x 278); old box clipped the hindquarters/tail at x 185 and held dead white space on the left"
+    },
+    {
+     "figure": 15,
+     "subplot_id": "a_gt_designed_slice",
+     "box_px_original": [
+      68,
+      66,
+      170,
+      150
+     ],
+     "box_px_revised": [
+      68,
+      120,
+      170,
+      222
+     ],
+     "reason": "specimen (a) section panel measured x[68,170] y[120,222]; old box covered header text + white space + only the top 30 px of the panel"
+    },
+    {
+     "figure": 15,
+     "subplot_id": "a_gt_designed_3d",
+     "box_px_original": [
+      75,
+      210,
+      180,
+      336
+     ],
+     "box_px_revised": [
+      66,
+      226,
+      175,
+      338
+     ],
+     "reason": "specimen (a) translucent-volume panel measured x[68,173] y[235,336]; old top edge 210 included the section panel's black bottom strip (panel ends y 222) and old left edge clipped the wireframe"
+    },
+    {
+     "figure": 15,
+     "subplot_id": "b_gt_designed_slice",
+     "box_px_original": [
+      530,
+      66,
+      634,
+      150
+     ],
+     "box_px_revised": [
+      531,
+      120,
+      633,
+      222
+     ],
+     "reason": "specimen (b) section panel measured x[531,633] y[120,222]; old box covered header text + white space + only the top 30 px of the panel"
+    },
+    {
+     "figure": 15,
+     "subplot_id": "b_gt_designed_3d",
+     "box_px_original": [
+      531,
+      238,
+      628,
+      336
+     ],
+     "box_px_revised": [
+      521,
+      226,
+      635,
+      341
+     ],
+     "reason": "specimen (b) translucent-volume panel measured x[525,633] y[236,339]; old box clipped the wireframe on the left, right and bottom"
+    }
+   ]
+  }
+ },
+ "figures": [
+  {
+   "figure": 1,
+   "file": "tactile_elastography_fig1.png",
+   "size_px": [
+    800,
+    549
+   ],
+   "page_citations": {
+    "caption_page_pdf": 2,
+    "mention_pages_pdf": [
+     2
+    ]
+   },
+   "caption_gloss": "Concept teaser: robot-assisted tactile measurement pipeline imaging the interior 3-D stiffness distribution; a mechanics model supplies a credibility field for the inversion.",
+   "subplots": [
+    {
+     "id": "photo_robot_sensor",
+     "class": "apparatus",
+     "box_px": [
+      8,
+      40,
+      402,
+      372
+     ],
+     "gloss": "Photograph of the manipulator with the tactile sensor end-effector pressing a stack of phantoms; inset shows the sensor casing."
+    },
+    {
+     "id": "strip_tactile_images",
+     "class": "plot",
+     "box_px": [
+      404,
+      52,
+      670,
+      118
+     ],
+     "gloss": "Strip of three raw tactile-sensor RGB frames (data visualization, not a modulus field)."
+    },
+    {
+     "id": "strip_elastography_results",
+     "class": "recon",
+     "box_px": [
+      325,
+      225,
+      750,
+      290
+     ],
+     "gloss": "Strip of seven inverse-solver output slices (modulus heatmaps) - solver OUTPUT, excluded from targets."
+    },
+    {
+     "id": "strip_credibility",
+     "class": "plot",
+     "box_px": [
+      325,
+      305,
+      750,
+      372
+     ],
+     "gloss": "Strip of seven credibility-metric heatmaps (derived confidence field, not a modulus reconstruction; judgment call recorded in notes)."
+    }
+   ],
+   "notes": "Collage layout: the photo region and the two strips visually interleave; boxes overlap by design. Classification judgment: credibility maps are a derived scalar diagnostic, classed plot rather than recon; either way they are excluded from scoring targets."
+  },
+  {
+   "figure": 2,
+   "file": "tactile_elastography_fig2.png",
+   "size_px": [
+    1526,
+    699
+   ],
+   "page_citations": {
+    "caption_page_pdf": 4,
+    "mention_pages_pdf": [
+     3,
+     12
+    ]
+   },
+   "caption_gloss": "Framework schematic: pressing/sampling, contact-force computation, forward simulation of sensor and object, and the optimization loop minimizing displacement mismatch with a stop-gradient.",
+   "subplots": [
+    {
+     "id": "block_sampling",
+     "class": "apparatus",
+     "box_px": [
+      8,
+      55,
+      590,
+      592
+     ],
+     "gloss": "Sampling block: press depths d(i), tactile frames, nodal positions x_s(i)."
+    },
+    {
+     "id": "block_contact_force",
+     "class": "apparatus",
+     "box_px": [
+      600,
+      55,
+      945,
+      592
+     ],
+     "gloss": "Contact-force block: forward simulation of the sensor recovers contact tractions f_s from observed displacements u_s."
+    },
+    {
+     "id": "block_simulated_model",
+     "class": "apparatus",
+     "box_px": [
+      950,
+      55,
+      1500,
+      300
+     ],
+     "gloss": "Simulated-model block: sensor FE model (displacement -> force) and object FE model (force -> displacement)."
+    },
+    {
+     "id": "block_optimization",
+     "class": "apparatus",
+     "box_px": [
+      950,
+      310,
+      1500,
+      592
+     ],
+     "gloss": "Optimization block: forward simulation of the object, L2 mismatch between simulated and observed displacement fields, stop-gradient, optimal modulus field e-hat."
+    }
+   ],
+   "notes": "Pure pipeline schematic; no gt or recon imagery."
+  },
+  {
+   "figure": 3,
+   "file": "tactile_elastography_fig3.png",
+   "size_px": [
+    800,
+    536
+   ],
+   "page_citations": {
+    "caption_page_pdf": 6,
+    "mention_pages_pdf": [
+     5,
+     6
+    ]
+   },
+   "caption_gloss": "Sensitivity (integrated credibility) vs slice depth for three matrix moduli x three applied pressures; inset credibility slice maps; shallow layers dominate sensitivity.",
+   "subplots": [
+    {
+     "id": "axes_sensitivity_vs_depth",
+     "class": "plot",
+     "box_px": [
+      40,
+      45,
+      795,
+      332
+     ],
+     "gloss": "Single axes: 9 sensitivity-vs-depth curves with legend, inset credibility heatmaps, and right colorbar."
+    }
+   ],
+   "notes": "Single-axes figure; insets and colorbar are part of the one plot."
+  },
+  {
+   "figure": 4,
+   "file": "tactile_elastography_fig4.png",
+   "size_px": [
+    1532,
+    672
+   ],
+   "page_citations": {
+    "caption_page_pdf": 7,
+    "mention_pages_pdf": [
+     6,
+     10
+    ]
+   },
+   "caption_gloss": "Two-material benchmark, seven phantoms (a)-(g): per group a 2x2 prescribed-modulus block (z/y slices; x slice; 3-D translucent scatter) stacked above the matching inverse-solver block, with per-group SSIM / s / PSNR / RMSE annotations.",
+   "subplots": [
+    {
+     "id": "a_gt_z_slice",
+     "class": "gt",
+     "box_px": [
+      58,
+      66,
+      141,
+      150
+     ],
+     "gloss": "Prescribed modulus, cube, stiff two-tier-cake inclusion: planar slice z = 0.8 cm (faceted element-wise render).",
+     "mapping": {
+      "entry": "fig4a_cube_cake",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z = 0.8 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4a_cube_cake_axial.png"
+     }
+    },
+    {
+     "id": "a_gt_y_slice",
+     "class": "gt",
+     "box_px": [
+      151,
+      66,
+      235,
+      150
+     ],
+     "gloss": "Prescribed modulus, cube, stiff two-tier-cake inclusion: planar slice y = 0.0 cm.",
+     "mapping": {
+      "entry": "fig4a_cube_cake",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "y = 0.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "coronal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4a_cube_cake_coronal.png"
+     }
+    },
+    {
+     "id": "a_gt_x_slice",
+     "class": "gt",
+     "box_px": [
+      58,
+      161,
+      141,
+      245
+     ],
+     "gloss": "Prescribed modulus, cube, stiff two-tier-cake inclusion: planar slice x = 0.0 cm.",
+     "mapping": {
+      "entry": "fig4a_cube_cake",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "x = 0.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "sagittal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4a_cube_cake_sagittal.png"
+     }
+    },
+    {
+     "id": "a_gt_3d",
+     "class": "gt",
+     "box_px": [
+      147,
+      157,
+      236,
+      241
+     ],
+     "gloss": "Prescribed modulus, cube, stiff two-tier-cake inclusion: translucent 3-D scatter over the wireframe surface mesh (settled finding).",
+     "mapping": {
+      "entry": "fig4a_cube_cake",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     },
+     "camera_final": {
+      "mode": "impressionist",
+      "azimuth_deg": -55.0,
+      "elevation_deg": 30.0,
+      "zoom": 1.0,
+      "render_png": "perceptual_loss/renders_b2/fig4a_cube_cake_azm55_el30_z1.png"
+     }
+    },
+    {
+     "id": "a_recon_z_slice",
+     "class": "recon",
+     "box_px": [
+      58,
+      277,
+      141,
+      360
+     ],
+     "gloss": "Inverse-solver output slice z = 0.8 cm (diffuse; solver OUTPUT, excluded)."
+    },
+    {
+     "id": "a_recon_y_slice",
+     "class": "recon",
+     "box_px": [
+      151,
+      276,
+      235,
+      360
+     ],
+     "gloss": "Inverse-solver output slice y = 0.0 cm (excluded)."
+    },
+    {
+     "id": "a_recon_x_slice",
+     "class": "recon",
+     "box_px": [
+      58,
+      371,
+      141,
+      455
+     ],
+     "gloss": "Inverse-solver output slice x = 0.0 cm (excluded)."
+    },
+    {
+     "id": "a_recon_3d",
+     "class": "recon",
+     "box_px": [
+      148,
+      367,
+      237,
+      451
+     ],
+     "gloss": "Inverse-solver output, translucent 3-D scatter (excluded)."
+    },
+    {
+     "id": "b_gt_z_slice",
+     "class": "gt",
+     "box_px": [
+      248,
+      67,
+      332,
+      150
+     ],
+     "gloss": "Prescribed modulus, cube, stiff torus inclusion: planar slice z = 0.6 cm (faceted element-wise render).",
+     "mapping": {
+      "entry": "fig4b_cube_torus",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z = 0.6 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4b_cube_torus_axial.png"
+     }
+    },
+    {
+     "id": "b_gt_y_slice",
+     "class": "gt",
+     "box_px": [
+      341,
+      67,
+      425,
+      150
+     ],
+     "gloss": "Prescribed modulus, cube, stiff torus inclusion: planar slice y = 0.0 cm.",
+     "mapping": {
+      "entry": "fig4b_cube_torus",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "y = 0.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "coronal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4b_cube_torus_coronal.png"
+     }
+    },
+    {
+     "id": "b_gt_x_slice",
+     "class": "gt",
+     "box_px": [
+      248,
+      162,
+      332,
+      245
+     ],
+     "gloss": "Prescribed modulus, cube, stiff torus inclusion: planar slice x = 0.0 cm.",
+     "mapping": {
+      "entry": "fig4b_cube_torus",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "x = 0.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "sagittal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4b_cube_torus_sagittal.png"
+     }
+    },
+    {
+     "id": "b_gt_3d",
+     "class": "gt",
+     "box_px": [
+      341,
+      157,
+      426,
+      245
+     ],
+     "gloss": "Prescribed modulus, cube, stiff torus inclusion: translucent 3-D scatter over the wireframe surface mesh (settled finding).",
+     "mapping": {
+      "entry": "fig4b_cube_torus",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     },
+     "camera_final": {
+      "mode": "impressionist",
+      "azimuth_deg": -37.5,
+      "elevation_deg": 40.0,
+      "zoom": 1.0,
+      "render_png": "perceptual_loss/renders_b2/fig4b_cube_torus_azm37p5_el40_z1.png"
+     }
+    },
+    {
+     "id": "b_recon_z_slice",
+     "class": "recon",
+     "box_px": [
+      248,
+      276,
+      332,
+      360
+     ],
+     "gloss": "Inverse-solver output slice z = 0.6 cm (diffuse; solver OUTPUT, excluded)."
+    },
+    {
+     "id": "b_recon_y_slice",
+     "class": "recon",
+     "box_px": [
+      343,
+      276,
+      427,
+      360
+     ],
+     "gloss": "Inverse-solver output slice y = 0.0 cm (excluded)."
+    },
+    {
+     "id": "b_recon_x_slice",
+     "class": "recon",
+     "box_px": [
+      248,
+      371,
+      331,
+      454
+     ],
+     "gloss": "Inverse-solver output slice x = 0.0 cm (excluded)."
+    },
+    {
+     "id": "b_recon_3d",
+     "class": "recon",
+     "box_px": [
+      343,
+      366,
+      427,
+      450
+     ],
+     "gloss": "Inverse-solver output, translucent 3-D scatter (excluded)."
+    },
+    {
+     "id": "c_gt_z_slice",
+     "class": "gt",
+     "box_px": [
+      438,
+      66,
+      522,
+      150
+     ],
+     "gloss": "Prescribed modulus, cube, stiff cone inclusion: planar slice z = 0.6 cm (faceted element-wise render).",
+     "mapping": {
+      "entry": "fig4c_cube_cone_hard",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z = 0.6 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4c_cube_cone_hard_axial.png"
+     }
+    },
+    {
+     "id": "c_gt_y_slice",
+     "class": "gt",
+     "box_px": [
+      531,
+      66,
+      615,
+      150
+     ],
+     "gloss": "Prescribed modulus, cube, stiff cone inclusion: planar slice y = 0.1 cm.",
+     "mapping": {
+      "entry": "fig4c_cube_cone_hard",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "y = 0.1 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "coronal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4c_cube_cone_hard_coronal.png"
+     }
+    },
+    {
+     "id": "c_gt_x_slice",
+     "class": "gt",
+     "box_px": [
+      438,
+      161,
+      522,
+      245
+     ],
+     "gloss": "Prescribed modulus, cube, stiff cone inclusion: planar slice x = -0.15 cm.",
+     "mapping": {
+      "entry": "fig4c_cube_cone_hard",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "x = -0.15 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "sagittal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4c_cube_cone_hard_sagittal.png"
+     }
+    },
+    {
+     "id": "c_gt_3d",
+     "class": "gt",
+     "box_px": [
+      520,
+      156,
+      617,
+      245
+     ],
+     "gloss": "Prescribed modulus, cube, stiff cone inclusion: translucent 3-D scatter over the wireframe surface mesh (settled finding).",
+     "mapping": {
+      "entry": "fig4c_cube_cone_hard",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     },
+     "camera_final": {
+      "mode": "impressionist",
+      "azimuth_deg": -45.0,
+      "elevation_deg": 25.0,
+      "zoom": 1.0,
+      "render_png": "perceptual_loss/renders_b2/fig4c_cube_cone_hard_azm45_el25_z1.png"
+     }
+    },
+    {
+     "id": "c_recon_z_slice",
+     "class": "recon",
+     "box_px": [
+      438,
+      277,
+      522,
+      360
+     ],
+     "gloss": "Inverse-solver output slice z = 0.6 cm (diffuse; solver OUTPUT, excluded)."
+    },
+    {
+     "id": "c_recon_y_slice",
+     "class": "recon",
+     "box_px": [
+      533,
+      277,
+      616,
+      360
+     ],
+     "gloss": "Inverse-solver output slice y = 0.1 cm (excluded)."
+    },
+    {
+     "id": "c_recon_x_slice",
+     "class": "recon",
+     "box_px": [
+      438,
+      370,
+      522,
+      454
+     ],
+     "gloss": "Inverse-solver output slice x = -0.15 cm (excluded)."
+    },
+    {
+     "id": "c_recon_3d",
+     "class": "recon",
+     "box_px": [
+      528,
+      367,
+      616,
+      451
+     ],
+     "gloss": "Inverse-solver output, translucent 3-D scatter (excluded)."
+    },
+    {
+     "id": "d_gt_z_slice",
+     "class": "gt",
+     "box_px": [
+      655,
+      68,
+      738,
+      151
+     ],
+     "gloss": "Prescribed modulus, cube, compliant cone inclusion (matrix stiffer; red background): planar slice z = 0.6 cm (faceted element-wise render).",
+     "mapping": {
+      "entry": "fig4d_cube_cone_soft",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z = 0.6 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4d_cube_cone_soft_axial.png"
+     }
+    },
+    {
+     "id": "d_gt_y_slice",
+     "class": "gt",
+     "box_px": [
+      749,
+      68,
+      831,
+      151
+     ],
+     "gloss": "Prescribed modulus, cube, compliant cone inclusion (matrix stiffer; red background): planar slice y = 0.1 cm.",
+     "mapping": {
+      "entry": "fig4d_cube_cone_soft",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "y = 0.1 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "coronal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4d_cube_cone_soft_coronal.png"
+     }
+    },
+    {
+     "id": "d_gt_x_slice",
+     "class": "gt",
+     "box_px": [
+      655,
+      162,
+      738,
+      246
+     ],
+     "gloss": "Prescribed modulus, cube, compliant cone inclusion (matrix stiffer; red background): planar slice x = -0.15 cm.",
+     "mapping": {
+      "entry": "fig4d_cube_cone_soft",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "x = -0.15 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "sagittal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4d_cube_cone_soft_sagittal.png"
+     }
+    },
+    {
+     "id": "d_gt_3d",
+     "class": "gt",
+     "box_px": [
+      744,
+      157,
+      833,
+      246
+     ],
+     "gloss": "Prescribed modulus, cube, compliant cone inclusion (matrix stiffer; red background): translucent 3-D scatter over the wireframe surface mesh (settled finding).",
+     "mapping": {
+      "entry": "fig4d_cube_cone_soft",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     },
+     "camera_final": {
+      "mode": "impressionist",
+      "azimuth_deg": -42.0,
+      "elevation_deg": 32.0,
+      "zoom": 1.0,
+      "render_png": "perceptual_loss/renders_b2/fig4d_cube_cone_soft_azm42_el32_z1.png"
+     }
+    },
+    {
+     "id": "d_recon_z_slice",
+     "class": "recon",
+     "box_px": [
+      655,
+      276,
+      738,
+      359
+     ],
+     "gloss": "Inverse-solver output slice z = 0.6 cm (diffuse; solver OUTPUT, excluded)."
+    },
+    {
+     "id": "d_recon_y_slice",
+     "class": "recon",
+     "box_px": [
+      749,
+      277,
+      831,
+      359
+     ],
+     "gloss": "Inverse-solver output slice y = 0.1 cm (excluded)."
+    },
+    {
+     "id": "d_recon_x_slice",
+     "class": "recon",
+     "box_px": [
+      655,
+      370,
+      738,
+      453
+     ],
+     "gloss": "Inverse-solver output slice x = -0.15 cm (excluded)."
+    },
+    {
+     "id": "d_recon_3d",
+     "class": "recon",
+     "box_px": [
+      745,
+      366,
+      833,
+      450
+     ],
+     "gloss": "Inverse-solver output, translucent 3-D scatter (excluded)."
+    },
+    {
+     "id": "e_gt_z_slice",
+     "class": "gt",
+     "box_px": [
+      870,
+      69,
+      949,
+      149
+     ],
+     "gloss": "Prescribed modulus, cylinder with a hole and a stiff inclusion: planar slice z = 3.0 cm (faceted element-wise render).",
+     "mapping": {
+      "entry": "fig4e_cylinder_hole_inclusion",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z = 3.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4e_cylinder_hole_inclusion_axial.png"
+     }
+    },
+    {
+     "id": "e_gt_y_slice",
+     "class": "gt",
+     "box_px": [
+      963,
+      101,
+      1046,
+      122
+     ],
+     "gloss": "Prescribed modulus, cylinder with a hole and a stiff inclusion: planar slice y = 0.0 cm.",
+     "mapping": {
+      "entry": "fig4e_cylinder_hole_inclusion",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "y = 0.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "coronal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4e_cylinder_hole_inclusion_coronal.png"
+     }
+    },
+    {
+     "id": "e_gt_x_slice",
+     "class": "gt",
+     "box_px": [
+      869,
+      195,
+      956,
+      218
+     ],
+     "gloss": "Prescribed modulus, cylinder with a hole and a stiff inclusion: planar slice x = 0.0 cm.",
+     "mapping": {
+      "entry": "fig4e_cylinder_hole_inclusion",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "x = 0.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "sagittal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4e_cylinder_hole_inclusion_sagittal.png"
+     }
+    },
+    {
+     "id": "e_gt_3d",
+     "class": "gt",
+     "box_px": [
+      963,
+      182,
+      1046,
+      226
+     ],
+     "gloss": "Prescribed modulus, cylinder with a hole and a stiff inclusion: translucent 3-D scatter over the wireframe surface mesh (settled finding).",
+     "mapping": {
+      "entry": "fig4e_cylinder_hole_inclusion",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     },
+     "camera_final": {
+      "mode": "impressionist",
+      "azimuth_deg": -35.0,
+      "elevation_deg": 25.0,
+      "zoom": 1.0,
+      "render_png": "perceptual_loss/renders_b2/fig4e_cylinder_hole_inclusion_azm35_el25_z1.png"
+     }
+    },
+    {
+     "id": "e_recon_z_slice",
+     "class": "recon",
+     "box_px": [
+      870,
+      280,
+      949,
+      359
+     ],
+     "gloss": "Inverse-solver output slice z = 3.0 cm (diffuse; solver OUTPUT, excluded)."
+    },
+    {
+     "id": "e_recon_y_slice",
+     "class": "recon",
+     "box_px": [
+      965,
+      310,
+      1046,
+      332
+     ],
+     "gloss": "Inverse-solver output slice y = 0.0 cm (excluded)."
+    },
+    {
+     "id": "e_recon_x_slice",
+     "class": "recon",
+     "box_px": [
+      869,
+      403,
+      956,
+      426
+     ],
+     "gloss": "Inverse-solver output slice x = 0.0 cm (excluded)."
+    },
+    {
+     "id": "e_recon_3d",
+     "class": "recon",
+     "box_px": [
+      963,
+      390,
+      1046,
+      434
+     ],
+     "gloss": "Inverse-solver output, translucent 3-D scatter (excluded)."
+    },
+    {
+     "id": "f_gt_z_slice",
+     "class": "gt",
+     "box_px": [
+      1078,
+      84,
+      1121,
+      127
+     ],
+     "gloss": "Prescribed modulus, hyperboloid with a stiff inclusion: planar slice z = 1.0 cm (faceted element-wise render).",
+     "mapping": {
+      "entry": "fig4f_hyperboloid_inclusion",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z = 1.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4f_hyperboloid_inclusion_axial.png"
+     }
+    },
+    {
+     "id": "f_gt_y_slice",
+     "class": "gt",
+     "box_px": [
+      1157,
+      84,
+      1224,
+      129
+     ],
+     "gloss": "Prescribed modulus, hyperboloid with a stiff inclusion: planar slice y = 0.0 cm.",
+     "mapping": {
+      "entry": "fig4f_hyperboloid_inclusion",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "y = 0.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "coronal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4f_hyperboloid_inclusion_coronal.png"
+     }
+    },
+    {
+     "id": "f_gt_x_slice",
+     "class": "gt",
+     "box_px": [
+      1066,
+      178,
+      1133,
+      223
+     ],
+     "gloss": "Prescribed modulus, hyperboloid with a stiff inclusion: planar slice x = 1.0 cm.",
+     "mapping": {
+      "entry": "fig4f_hyperboloid_inclusion",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "x = 1.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "sagittal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4f_hyperboloid_inclusion_sagittal.png"
+     }
+    },
+    {
+     "id": "f_gt_3d",
+     "class": "gt",
+     "box_px": [
+      1159,
+      165,
+      1224,
+      228
+     ],
+     "gloss": "Prescribed modulus, hyperboloid with a stiff inclusion: translucent 3-D scatter over the wireframe surface mesh (settled finding).",
+     "mapping": {
+      "entry": "fig4f_hyperboloid_inclusion",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     },
+     "camera_final": {
+      "mode": "impressionist",
+      "azimuth_deg": -45.0,
+      "elevation_deg": 30.0,
+      "zoom": 1.0,
+      "render_png": "perceptual_loss/renders_b2/fig4f_hyperboloid_inclusion_azm45_el30_z1.png"
+     }
+    },
+    {
+     "id": "f_recon_z_slice",
+     "class": "recon",
+     "box_px": [
+      1078,
+      296,
+      1121,
+      339
+     ],
+     "gloss": "Inverse-solver output slice z = 1.0 cm (diffuse; solver OUTPUT, excluded)."
+    },
+    {
+     "id": "f_recon_y_slice",
+     "class": "recon",
+     "box_px": [
+      1157,
+      296,
+      1224,
+      341
+     ],
+     "gloss": "Inverse-solver output slice y = 0.0 cm (excluded)."
+    },
+    {
+     "id": "f_recon_x_slice",
+     "class": "recon",
+     "box_px": [
+      1066,
+      388,
+      1133,
+      433
+     ],
+     "gloss": "Inverse-solver output slice x = 1.0 cm (excluded)."
+    },
+    {
+     "id": "f_recon_3d",
+     "class": "recon",
+     "box_px": [
+      1159,
+      379,
+      1224,
+      442
+     ],
+     "gloss": "Inverse-solver output, translucent 3-D scatter (excluded)."
+    },
+    {
+     "id": "g_gt_z_slice",
+     "class": "gt",
+     "box_px": [
+      1269,
+      72,
+      1340,
+      143
+     ],
+     "gloss": "Prescribed modulus, hemisphere with distributed blob inclusions: planar slice z = 3.0 cm (faceted element-wise render).",
+     "mapping": {
+      "entry": "fig4g_hemisphere_blobs",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z = 3.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4g_hemisphere_blobs_axial.png"
+     }
+    },
+    {
+     "id": "g_gt_y_slice",
+     "class": "gt",
+     "box_px": [
+      1355,
+      94,
+      1427,
+      131
+     ],
+     "gloss": "Prescribed modulus, hemisphere with distributed blob inclusions: planar slice y = 0.0 cm.",
+     "mapping": {
+      "entry": "fig4g_hemisphere_blobs",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "y = 0.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "coronal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4g_hemisphere_blobs_coronal.png"
+     }
+    },
+    {
+     "id": "g_gt_x_slice",
+     "class": "gt",
+     "box_px": [
+      1269,
+      181,
+      1340,
+      223
+     ],
+     "gloss": "Prescribed modulus, hemisphere with distributed blob inclusions: planar slice x = 0.0 cm.",
+     "mapping": {
+      "entry": "fig4g_hemisphere_blobs",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "x = 0.0 cm",
+      "look": "normal to the slice plane (in-plane 2D render)"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "sagittal",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/fig4g_hemisphere_blobs_sagittal.png"
+     }
+    },
+    {
+     "id": "g_gt_3d",
+     "class": "gt",
+     "box_px": [
+      1355,
+      165,
+      1429,
+      230
+     ],
+     "gloss": "Prescribed modulus, hemisphere with distributed blob inclusions: translucent 3-D scatter over the wireframe surface mesh (settled finding).",
+     "mapping": {
+      "entry": "fig4g_hemisphere_blobs",
+      "status": "caption-backed (Fig. 4 caption, raw page 7) + element-wise faceted rendering (settled finding)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     },
+     "camera_final": {
+      "mode": "impressionist",
+      "azimuth_deg": -40.0,
+      "elevation_deg": 12.0,
+      "zoom": 1.0,
+      "render_png": "perceptual_loss/renders_b2/fig4g_hemisphere_blobs_azm40_el12_z1.png"
+     }
+    },
+    {
+     "id": "g_recon_z_slice",
+     "class": "recon",
+     "box_px": [
+      1269,
+      280,
+      1340,
+      351
+     ],
+     "gloss": "Inverse-solver output slice z = 3.0 cm (diffuse; solver OUTPUT, excluded)."
+    },
+    {
+     "id": "g_recon_y_slice",
+     "class": "recon",
+     "box_px": [
+      1357,
+      300,
+      1429,
+      337
+     ],
+     "gloss": "Inverse-solver output slice y = 0.0 cm (excluded)."
+    },
+    {
+     "id": "g_recon_x_slice",
+     "class": "recon",
+     "box_px": [
+      1269,
+      389,
+      1340,
+      431
+     ],
+     "gloss": "Inverse-solver output slice x = 0.0 cm (excluded)."
+    },
+    {
+     "id": "g_recon_3d",
+     "class": "recon",
+     "box_px": [
+      1355,
+      373,
+      1429,
+      438
+     ],
+     "gloss": "Inverse-solver output, translucent 3-D scatter (excluded)."
+    },
+    {
+     "id": "colorbar_abc",
+     "class": "plot",
+     "box_px": [
+      620,
+      262,
+      648,
+      488
+     ],
+     "gloss": "Shared modulus colorbar for groups (a)-(c), 0.001-4 MPa."
+    },
+    {
+     "id": "colorbar_d",
+     "class": "plot",
+     "box_px": [
+      835,
+      262,
+      860,
+      488
+     ],
+     "gloss": "Modulus colorbar for group (d), 0.001-0.15 MPa."
+    },
+    {
+     "id": "colorbar_efg",
+     "class": "plot",
+     "box_px": [
+      1437,
+      262,
+      1478,
+      488
+     ],
+     "gloss": "Shared modulus colorbar for groups (e)-(g), 0.001-2 MPa."
+    }
+   ],
+   "notes": "Upper block per group = prescribed ground truth, lower block = solver output (caption-cited, raw page 7; evidence journal entry 5). Per-group metric text lines (SSIM/s/PSNR/RMSE, y~461-515) are annotations, not subplots."
+  },
+  {
+   "figure": 5,
+   "file": "tactile_elastography_fig5.png",
+   "size_px": [
+    1730,
+    448
+   ],
+   "page_citations": {
+    "caption_page_pdf": 7,
+    "mention_pages_pdf": [
+     6
+    ]
+   },
+   "caption_gloss": "Heterogeneous-material benchmark (three phantoms). In the printed figure each group stacks a prescribed-modulus block above a solver-output block; THIS CROP CONTAINS ONLY THE SOLVER-OUTPUT BLOCK plus metric annotations and caption.",
+   "subplots": [
+    {
+     "id": "a_recon_z_slice",
+     "class": "recon",
+     "box_px": [
+      170,
+      40,
+      267,
+      104
+     ],
+     "gloss": "Solver output slice z = 0.8 cm, heterogeneous cube 1 (slice-plane titles cropped; planes inherited from the printed figure)."
+    },
+    {
+     "id": "a_recon_y_slice",
+     "class": "recon",
+     "box_px": [
+      275,
+      40,
+      373,
+      105
+     ],
+     "gloss": "Solver output slice y = 0.1 cm, heterogeneous cube 1."
+    },
+    {
+     "id": "a_recon_x_slice",
+     "class": "recon",
+     "box_px": [
+      170,
+      117,
+      267,
+      214
+     ],
+     "gloss": "Solver output slice x = 0.05 cm, heterogeneous cube 1."
+    },
+    {
+     "id": "a_recon_3d",
+     "class": "recon",
+     "box_px": [
+      275,
+      117,
+      375,
+      215
+     ],
+     "gloss": "Solver output, translucent 3-D scatter, heterogeneous cube 1."
+    },
+    {
+     "id": "b_recon_z_slice",
+     "class": "recon",
+     "box_px": [
+      390,
+      40,
+      487,
+      105
+     ],
+     "gloss": "Solver output slice z = 0.4 cm, heterogeneous cube 2."
+    },
+    {
+     "id": "b_recon_y_slice",
+     "class": "recon",
+     "box_px": [
+      501,
+      40,
+      598,
+      104
+     ],
+     "gloss": "Solver output slice y = 0.1 cm, heterogeneous cube 2."
+    },
+    {
+     "id": "b_recon_x_slice",
+     "class": "recon",
+     "box_px": [
+      390,
+      117,
+      487,
+      215
+     ],
+     "gloss": "Solver output slice x = 0.2 cm, heterogeneous cube 2."
+    },
+    {
+     "id": "b_recon_3d",
+     "class": "recon",
+     "box_px": [
+      501,
+      117,
+      598,
+      215
+     ],
+     "gloss": "Solver output, translucent 3-D scatter, heterogeneous cube 2."
+    },
+    {
+     "id": "c_recon_z_slice",
+     "class": "recon",
+     "box_px": [
+      613,
+      40,
+      695,
+      98
+     ],
+     "gloss": "Solver output slice z = 0.4 cm, heterogeneous hemisphere."
+    },
+    {
+     "id": "c_recon_y_slice",
+     "class": "recon",
+     "box_px": [
+      717,
+      40,
+      805,
+      82
+     ],
+     "gloss": "Solver output slice y = 0.0 cm, heterogeneous hemisphere."
+    },
+    {
+     "id": "c_recon_x_slice",
+     "class": "recon",
+     "box_px": [
+      605,
+      143,
+      704,
+      193
+     ],
+     "gloss": "Solver output slice x = -0.0 cm, heterogeneous hemisphere."
+    },
+    {
+     "id": "c_recon_3d",
+     "class": "recon",
+     "box_px": [
+      717,
+      138,
+      805,
+      196
+     ],
+     "gloss": "Solver output, translucent 3-D scatter dome, heterogeneous hemisphere."
+    },
+    {
+     "id": "colorbar",
+     "class": "plot",
+     "box_px": [
+      814,
+      40,
+      846,
+      205
+     ],
+     "gloss": "Shared modulus colorbar, 0.001-1.5 MPa."
+    }
+   ],
+   "notes": "LOAD-BEARING CROP LIMITATION: the prescribed ground-truth block of the printed figure is absent from this validated crop (verified by template correlation against a render of PDF page 7: crop panel matches the lower/solver block, NCC 0.772 vs 0.628 for the upper block). Zero gt atoms here; library entries fig5a_hetero_cube1, fig5b_hetero_cube2, fig5c_hetero_hemisphere therefore have NO gt counterpart panel in the validated crops. Slice-plane titles were cropped; planes read from the printed figure (PDF page 7). The right half of the crop (x>880) is body text, not figure content."
+  },
+  {
+   "figure": 6,
+   "file": "tactile_elastography_fig6.png",
+   "size_px": [
+    801,
+    395
+   ],
+   "page_citations": {
+    "caption_page_pdf": 7,
+    "mention_pages_pdf": [
+     7
+    ]
+   },
+   "caption_gloss": "Design-factor phantoms: unit cubes with a stiff spherical inclusion at a shallow layer (Model 1) and a deep layer (Model 2); each shown as translucent 3-D scatter and as crossing slice planes.",
+   "subplots": [
+    {
+     "id": "a_gt_3d_scatter",
+     "class": "gt",
+     "box_px": [
+      75,
+      52,
+      230,
+      195
+     ],
+     "gloss": "Prescribed modulus, Model 1: translucent 3-D scatter, shallow stiff sphere.",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 6 caption, raw page 7: Model 1, shallow inclusion)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     },
+     "camera_final": {
+      "mode": "impressionist",
+      "azimuth_deg": -37.5,
+      "elevation_deg": 30.0,
+      "zoom": 1.0,
+      "render_png": "perceptual_loss/renders_b2/model1_shallow_azm37p5_el30_z1.png"
+     }
+    },
+    {
+     "id": "a_gt_slice_planes",
+     "class": "gt",
+     "box_px": [
+      235,
+      52,
+      374,
+      195
+     ],
+     "gloss": "Prescribed modulus, Model 1: crossing z/y slice planes through the inclusion, oblique view.",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 6 caption, raw page 7: Model 1, shallow inclusion)"
+     },
+     "camera_intent": {
+      "view": "3d_with_crossing_slice_planes",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "two orthogonal modulus slice planes rendered inside the wireframe box, oblique view; refine in scoring stage"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "b_gt_3d_scatter",
+     "class": "gt",
+     "box_px": [
+      391,
+      52,
+      543,
+      195
+     ],
+     "gloss": "Prescribed modulus, Model 2: translucent 3-D scatter, deep stiff sphere.",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 6 caption, raw page 7: Model 2, deep inclusion)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     },
+     "camera_final": {
+      "mode": "impressionist",
+      "azimuth_deg": -45.0,
+      "elevation_deg": 30.0,
+      "zoom": 1.0,
+      "render_png": "perceptual_loss/renders_b2/model2_deep_azm45_el30_z1.png"
+     }
+    },
+    {
+     "id": "b_gt_slice_planes",
+     "class": "gt",
+     "box_px": [
+      548,
+      52,
+      694,
+      195
+     ],
+     "gloss": "Prescribed modulus, Model 2: crossing slice planes through the inclusion, oblique view.",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 6 caption, raw page 7: Model 2, deep inclusion)"
+     },
+     "camera_intent": {
+      "view": "3d_with_crossing_slice_planes",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "two orthogonal modulus slice planes rendered inside the wireframe box, oblique view; refine in scoring stage"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "colorbar",
+     "class": "plot",
+     "box_px": [
+      703,
+      40,
+      742,
+      205
+     ],
+     "gloss": "Modulus colorbar, 0.1-1 MPa."
+    }
+   ],
+   "notes": "All four panels are prescribed phantom renderings (no solver output in this figure)."
+  },
+  {
+   "figure": 7,
+   "file": "tactile_elastography_fig7.png",
+   "size_px": [
+    1730,
+    462
+   ],
+   "page_citations": {
+    "caption_page_pdf": 8,
+    "mention_pages_pdf": [
+     7,
+     9
+    ]
+   },
+   "caption_gloss": "Design-factor sweep grid (printed Fig. 7): column (a) prescribed ground truth, columns (b)-(e) solver outputs under pressure-range / resolution / direction / noise variations; rows are slice depths.",
+   "subplots": [
+    {
+     "id": "gt_m2_z0.4cm",
+     "class": "gt",
+     "box_px": [
+      210,
+      40,
+      244,
+      73
+     ],
+     "gloss": "Prescribed modulus, Model 2: planar slice at depth 0.4 cm (ground-truth column (a)).",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: lower row = Model 2) + axis depth labels in-crop"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.4 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "gt_m2_z0.5cm",
+     "class": "gt",
+     "box_px": [
+      210,
+      74,
+      244,
+      108
+     ],
+     "gloss": "Prescribed modulus, Model 2: planar slice at depth 0.5 cm (ground-truth column (a)).",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: lower row = Model 2) + axis depth labels in-crop"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.5 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "gt_m2_z0.6cm",
+     "class": "gt",
+     "box_px": [
+      210,
+      108,
+      244,
+      142
+     ],
+     "gloss": "Prescribed modulus, Model 2: planar slice at depth 0.6 cm (ground-truth column (a)).",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: lower row = Model 2) + axis depth labels in-crop"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.6 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "gt_m2_z0.7cm",
+     "class": "gt",
+     "box_px": [
+      210,
+      143,
+      244,
+      176
+     ],
+     "gloss": "Prescribed modulus, Model 2: planar slice at depth 0.7 cm (ground-truth column (a)).",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: lower row = Model 2) + axis depth labels in-crop"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.7 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "gt_m2_z0.8cm",
+     "class": "gt",
+     "box_px": [
+      210,
+      176,
+      244,
+      211
+     ],
+     "gloss": "Prescribed modulus, Model 2: planar slice at depth 0.8 cm (ground-truth column (a)).",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: lower row = Model 2) + axis depth labels in-crop"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.8 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "gt_m2_z0.9cm",
+     "class": "gt",
+     "box_px": [
+      210,
+      211,
+      244,
+      245
+     ],
+     "gloss": "Prescribed modulus, Model 2: planar slice at depth 0.9 cm (ground-truth column (a)).",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: lower row = Model 2) + axis depth labels in-crop"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.9 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "recon_group_b_pressure",
+     "class": "recon",
+     "box_px": [
+      265,
+      40,
+      413,
+      140
+     ],
+     "gloss": "Solver outputs, Model 2 rows 0.4-0.9 cm: three external-pressure-range settings (excluded)."
+    },
+    {
+     "id": "recon_group_c_resolution",
+     "class": "recon",
+     "box_px": [
+      426,
+      40,
+      574,
+      140
+     ],
+     "gloss": "Solver outputs: four sampling-resolution settings (excluded)."
+    },
+    {
+     "id": "recon_group_d_directions",
+     "class": "recon",
+     "box_px": [
+      589,
+      40,
+      699,
+      140
+     ],
+     "gloss": "Solver outputs: three pressing-direction settings (excluded)."
+    },
+    {
+     "id": "recon_group_e_noise",
+     "class": "recon",
+     "box_px": [
+      713,
+      40,
+      784,
+      140
+     ],
+     "gloss": "Solver outputs: two noisy-input settings (excluded)."
+    },
+    {
+     "id": "colorbar",
+     "class": "plot",
+     "box_px": [
+      799,
+      40,
+      834,
+      140
+     ],
+     "gloss": "Modulus colorbar, 0.001-1 MPa."
+    }
+   ],
+   "notes": "CROP LIMITATION: this validated crop holds only the Model-2 rows 0.4-0.9 cm of the printed grid plus the Fig. 7 caption; the Model-1 rows and Model-2 rows 0-0.3 cm appear inside the crop file tactile_elastography_fig8.png (the two crops tile the printed grid). x>860 is body text. Recon groups are recorded strip-level; group (b) shows 3 columns in this crop segment ((b) spans 4 columns in the upper grid segment - one column boundary falls between the two crops)."
+  },
+  {
+   "figure": 8,
+   "file": "tactile_elastography_fig8.png",
+   "size_px": [
+    1502,
+    964
+   ],
+   "page_citations": {
+    "caption_page_pdf": 8,
+    "mention_pages_pdf": [
+     9
+    ]
+   },
+   "caption_gloss": "Composite crop: TABLE II (printed page 3729) + the upper portion of the printed Fig. 7 grid (Model 1 all depths; Model 2 depths 0-0.3 cm) + the four printed Fig. 8 similarity-trend plots.",
+   "subplots": [
+    {
+     "id": "table_accuracy_metrics",
+     "class": "plot",
+     "box_px": [
+      30,
+      44,
+      1485,
+      285
+     ],
+     "gloss": "TABLE II 'Accuracy Metrics for Different Situations': s / SSIM / PSNR / RMSE for Models 1-2 across p_max, sampling count t, directions, SNR. Authors' own SSIM-class metric table (evidence journal entry 6)."
+    },
+    {
+     "id": "grid_header_icons",
+     "class": "apparatus",
+     "box_px": [
+      55,
+      288,
+      700,
+      342
+     ],
+     "gloss": "Header strip: press-configuration schematic cubes and signal icon labeling the condition columns (setup schematics)."
+    },
+    {
+     "id": "gt_m1_z0cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      416,
+      120,
+      450
+     ],
+     "gloss": "Prescribed modulus, Model 1: planar slice at depth 0 cm (Ground-Truth column of the printed Fig. 7 grid).",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: upper row = Model 1) + shallow-inclusion depth consistency with samples/specs/model1_shallow.json"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "gt_m1_z0.1cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      450,
+      120,
+      484
+     ],
+     "gloss": "Prescribed modulus, Model 1: planar slice at depth 0.1 cm (Ground-Truth column of the printed Fig. 7 grid).",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: upper row = Model 1) + shallow-inclusion depth consistency with samples/specs/model1_shallow.json"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.1 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "gt_m1_z0.2cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      485,
+      120,
+      519
+     ],
+     "gloss": "Prescribed modulus, Model 1: planar slice at depth 0.2 cm (Ground-Truth column of the printed Fig. 7 grid).",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: upper row = Model 1) + shallow-inclusion depth consistency with samples/specs/model1_shallow.json"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.2 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "gt_m1_z0.3cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      519,
+      120,
+      553
+     ],
+     "gloss": "Prescribed modulus, Model 1: planar slice at depth 0.3 cm (Ground-Truth column of the printed Fig. 7 grid).",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: upper row = Model 1) + shallow-inclusion depth consistency with samples/specs/model1_shallow.json"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.3 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "gt_m1_z0.4cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      553,
+      120,
+      587
+     ],
+     "gloss": "Prescribed modulus, Model 1: planar slice at depth 0.4 cm (Ground-Truth column of the printed Fig. 7 grid).",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: upper row = Model 1) + shallow-inclusion depth consistency with samples/specs/model1_shallow.json"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.4 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "gt_m1_z0.5cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      588,
+      120,
+      621
+     ],
+     "gloss": "Prescribed modulus, Model 1: planar slice at depth 0.5 cm (Ground-Truth column of the printed Fig. 7 grid).",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: upper row = Model 1) + shallow-inclusion depth consistency with samples/specs/model1_shallow.json"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.5 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "gt_m1_z0.6cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      621,
+      120,
+      656
+     ],
+     "gloss": "Prescribed modulus, Model 1: planar slice at depth 0.6 cm (Ground-Truth column of the printed Fig. 7 grid).",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: upper row = Model 1) + shallow-inclusion depth consistency with samples/specs/model1_shallow.json"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.6 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "gt_m1_z0.7cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      656,
+      120,
+      690
+     ],
+     "gloss": "Prescribed modulus, Model 1: planar slice at depth 0.7 cm (Ground-Truth column of the printed Fig. 7 grid).",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: upper row = Model 1) + shallow-inclusion depth consistency with samples/specs/model1_shallow.json"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.7 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "gt_m1_z0.8cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      691,
+      120,
+      724
+     ],
+     "gloss": "Prescribed modulus, Model 1: planar slice at depth 0.8 cm (Ground-Truth column of the printed Fig. 7 grid).",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: upper row = Model 1) + shallow-inclusion depth consistency with samples/specs/model1_shallow.json"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.8 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "gt_m1_z0.9cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      724,
+      120,
+      759
+     ],
+     "gloss": "Prescribed modulus, Model 1: planar slice at depth 0.9 cm (Ground-Truth column of the printed Fig. 7 grid).",
+     "mapping": {
+      "entry": "model1_shallow",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: upper row = Model 1) + shallow-inclusion depth consistency with samples/specs/model1_shallow.json"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.9 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model1_shallow_axial.png"
+     }
+    },
+    {
+     "id": "recon_m1_pmax",
+     "class": "recon",
+     "box_px": [
+      142,
+      335,
+      290,
+      758
+     ],
+     "gloss": "Solver outputs, Model 1: four maximum-pressure settings (excluded)."
+    },
+    {
+     "id": "recon_m1_t",
+     "class": "recon",
+     "box_px": [
+      303,
+      335,
+      453,
+      758
+     ],
+     "gloss": "Solver outputs, Model 1: four sampling-count settings (excluded)."
+    },
+    {
+     "id": "recon_m1_dir",
+     "class": "recon",
+     "box_px": [
+      466,
+      335,
+      585,
+      758
+     ],
+     "gloss": "Solver outputs, Model 1: three pressing-direction settings (excluded)."
+    },
+    {
+     "id": "recon_m1_snr",
+     "class": "recon",
+     "box_px": [
+      591,
+      335,
+      663,
+      758
+     ],
+     "gloss": "Solver outputs, Model 1: two SNR settings (excluded)."
+    },
+    {
+     "id": "gt_m2_z0cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      776,
+      120,
+      809
+     ],
+     "gloss": "Prescribed modulus, Model 2: planar slice at depth 0 cm.",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: lower row = Model 2); rows 0-0.3 cm sit above the inclusion (plain matrix slices)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "gt_m2_z0.1cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      809,
+      120,
+      844
+     ],
+     "gloss": "Prescribed modulus, Model 2: planar slice at depth 0.1 cm.",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: lower row = Model 2); rows 0-0.3 cm sit above the inclusion (plain matrix slices)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.1 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "gt_m2_z0.2cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      844,
+      120,
+      878
+     ],
+     "gloss": "Prescribed modulus, Model 2: planar slice at depth 0.2 cm.",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: lower row = Model 2); rows 0-0.3 cm sit above the inclusion (plain matrix slices)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.2 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "gt_m2_z0.3cm",
+     "class": "gt",
+     "box_px": [
+      86,
+      878,
+      120,
+      912
+     ],
+     "gloss": "Prescribed modulus, Model 2: planar slice at depth 0.3 cm.",
+     "mapping": {
+      "entry": "model2_deep",
+      "status": "caption-backed (Fig. 7 caption, raw page 8: lower row = Model 2); rows 0-0.3 cm sit above the inclusion (plain matrix slices)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-depth 0.3 cm",
+      "look": "top-down, normal to the z slice"
+     },
+     "camera_final": {
+      "mode": "normal_knife_preset",
+      "preset": "axial",
+      "camera": "pyvista iso (preset, fixed)",
+      "render_png": "samples/screenshots/model2_deep_axial.png"
+     }
+    },
+    {
+     "id": "recon_m2_pmax",
+     "class": "recon",
+     "box_px": [
+      142,
+      782,
+      290,
+      954
+     ],
+     "gloss": "Solver outputs, Model 2 rows 0-0.3 cm: maximum-pressure settings (excluded)."
+    },
+    {
+     "id": "recon_m2_t",
+     "class": "recon",
+     "box_px": [
+      303,
+      782,
+      453,
+      954
+     ],
+     "gloss": "Solver outputs, Model 2: sampling-count settings (excluded)."
+    },
+    {
+     "id": "recon_m2_dir",
+     "class": "recon",
+     "box_px": [
+      466,
+      782,
+      585,
+      954
+     ],
+     "gloss": "Solver outputs, Model 2: pressing-direction settings (excluded)."
+    },
+    {
+     "id": "recon_m2_snr",
+     "class": "recon",
+     "box_px": [
+      591,
+      782,
+      663,
+      954
+     ],
+     "gloss": "Solver outputs, Model 2: SNR settings (excluded)."
+    },
+    {
+     "id": "plot_m1_pmax_trend",
+     "class": "plot",
+     "box_px": [
+      785,
+      327,
+      1095,
+      509
+     ],
+     "gloss": "Similarity-vs-depth trend curves, Model 1, varying maximum pressure (printed Fig. 8(a) upper)."
+    },
+    {
+     "id": "plot_m2_pmax_trend",
+     "class": "plot",
+     "box_px": [
+      1100,
+      327,
+      1450,
+      509
+     ],
+     "gloss": "Similarity-vs-depth trends, Model 2, varying maximum pressure (Fig. 8(b) upper)."
+    },
+    {
+     "id": "plot_m1_t_trend",
+     "class": "plot",
+     "box_px": [
+      785,
+      556,
+      1095,
+      757
+     ],
+     "gloss": "Similarity-vs-depth trends, Model 1, varying pressure resolution (Fig. 8(a) lower)."
+    },
+    {
+     "id": "plot_m2_t_trend",
+     "class": "plot",
+     "box_px": [
+      1100,
+      556,
+      1450,
+      757
+     ],
+     "gloss": "Similarity-vs-depth trends, Model 2, varying pressure resolution (Fig. 8(b) lower)."
+    }
+   ],
+   "notes": "CROP COMPOSITION: this validated crop merges three printed objects sharing the page region - TABLE II, the printed Fig. 7 grid's upper portion, and printed Fig. 8's trend plots with the Fig. 8 caption. Page citations: Fig. 8 caption and TABLE II on raw page 8; slice-wise similarity discussion continues on raw page 9. Model-2 grid row 0.3 cm reaches the crop's bottom edge (last ~10 px of the row may be clipped)."
+  },
+  {
+   "figure": 9,
+   "file": "tactile_elastography_fig9.png",
+   "size_px": [
+    801,
+    952
+   ],
+   "page_citations": {
+    "caption_page_pdf": 9,
+    "mention_pages_pdf": [
+     9
+    ]
+   },
+   "caption_gloss": "Imperfect-geometry study: solver outputs when the rest shape is rescaled 80-120% (isotropic and per-axis); leftmost column and bottom-left cube are the prescribed ground truth.",
+   "subplots": [
+    {
+     "id": "gt_slice_1",
+     "class": "gt",
+     "box_px": [
+      120,
+      158,
+      192,
+      224
+     ],
+     "gloss": "Prescribed modulus, cubic phantom with stiff inclusion: planar slice 1 of 8 (top-to-bottom stack).",
+     "mapping": {
+      "entry": null,
+      "status": "mapping withheld: caption/text (raw page 9) do not name the resized model; visual-inspection inference only - depth (~65-75% below the top face) and extent (~40% of edge length) are consistent with model2_deep; not promoted to a scoring mapping"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-slice level 1/8",
+      "look": "top-down, normal to the z slice"
+     }
+    },
+    {
+     "id": "gt_slice_2",
+     "class": "gt",
+     "box_px": [
+      120,
+      224,
+      192,
+      289
+     ],
+     "gloss": "Prescribed modulus, cubic phantom with stiff inclusion: planar slice 2 of 8 (top-to-bottom stack).",
+     "mapping": {
+      "entry": null,
+      "status": "mapping withheld: caption/text (raw page 9) do not name the resized model; visual-inspection inference only - depth (~65-75% below the top face) and extent (~40% of edge length) are consistent with model2_deep; not promoted to a scoring mapping"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-slice level 2/8",
+      "look": "top-down, normal to the z slice"
+     }
+    },
+    {
+     "id": "gt_slice_3",
+     "class": "gt",
+     "box_px": [
+      120,
+      289,
+      192,
+      355
+     ],
+     "gloss": "Prescribed modulus, cubic phantom with stiff inclusion: planar slice 3 of 8 (top-to-bottom stack).",
+     "mapping": {
+      "entry": null,
+      "status": "mapping withheld: caption/text (raw page 9) do not name the resized model; visual-inspection inference only - depth (~65-75% below the top face) and extent (~40% of edge length) are consistent with model2_deep; not promoted to a scoring mapping"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-slice level 3/8",
+      "look": "top-down, normal to the z slice"
+     }
+    },
+    {
+     "id": "gt_slice_4",
+     "class": "gt",
+     "box_px": [
+      120,
+      355,
+      192,
+      420
+     ],
+     "gloss": "Prescribed modulus, cubic phantom with stiff inclusion: planar slice 4 of 8 (top-to-bottom stack).",
+     "mapping": {
+      "entry": null,
+      "status": "mapping withheld: caption/text (raw page 9) do not name the resized model; visual-inspection inference only - depth (~65-75% below the top face) and extent (~40% of edge length) are consistent with model2_deep; not promoted to a scoring mapping"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-slice level 4/8",
+      "look": "top-down, normal to the z slice"
+     }
+    },
+    {
+     "id": "gt_slice_5",
+     "class": "gt",
+     "box_px": [
+      120,
+      420,
+      192,
+      486
+     ],
+     "gloss": "Prescribed modulus, cubic phantom with stiff inclusion: planar slice 5 of 8 (top-to-bottom stack).",
+     "mapping": {
+      "entry": null,
+      "status": "mapping withheld: caption/text (raw page 9) do not name the resized model; visual-inspection inference only - depth (~65-75% below the top face) and extent (~40% of edge length) are consistent with model2_deep; not promoted to a scoring mapping"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-slice level 5/8",
+      "look": "top-down, normal to the z slice"
+     }
+    },
+    {
+     "id": "gt_slice_6",
+     "class": "gt",
+     "box_px": [
+      120,
+      486,
+      192,
+      551
+     ],
+     "gloss": "Prescribed modulus, cubic phantom with stiff inclusion: planar slice 6 of 8 (top-to-bottom stack).",
+     "mapping": {
+      "entry": null,
+      "status": "mapping withheld: caption/text (raw page 9) do not name the resized model; visual-inspection inference only - depth (~65-75% below the top face) and extent (~40% of edge length) are consistent with model2_deep; not promoted to a scoring mapping"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-slice level 6/8",
+      "look": "top-down, normal to the z slice"
+     }
+    },
+    {
+     "id": "gt_slice_7",
+     "class": "gt",
+     "box_px": [
+      120,
+      551,
+      192,
+      617
+     ],
+     "gloss": "Prescribed modulus, cubic phantom with stiff inclusion: planar slice 7 of 8 (top-to-bottom stack).",
+     "mapping": {
+      "entry": null,
+      "status": "mapping withheld: caption/text (raw page 9) do not name the resized model; visual-inspection inference only - depth (~65-75% below the top face) and extent (~40% of edge length) are consistent with model2_deep; not promoted to a scoring mapping"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-slice level 7/8",
+      "look": "top-down, normal to the z slice"
+     }
+    },
+    {
+     "id": "gt_slice_8",
+     "class": "gt",
+     "box_px": [
+      120,
+      617,
+      192,
+      682
+     ],
+     "gloss": "Prescribed modulus, cubic phantom with stiff inclusion: planar slice 8 of 8 (top-to-bottom stack).",
+     "mapping": {
+      "entry": null,
+      "status": "mapping withheld: caption/text (raw page 9) do not name the resized model; visual-inspection inference only - depth (~65-75% below the top face) and extent (~40% of edge length) are consistent with model2_deep; not promoted to a scoring mapping"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "z-slice level 8/8",
+      "look": "top-down, normal to the z slice"
+     }
+    },
+    {
+     "id": "gt_3d",
+     "class": "gt",
+     "box_px": [
+      60,
+      685,
+      202,
+      820
+     ],
+     "gloss": "Prescribed modulus: translucent 3-D scatter of the same phantom ('Ground truth' label).",
+     "mapping": {
+      "entry": null,
+      "status": "mapping withheld: caption/text (raw page 9) do not name the resized model; visual-inspection inference only - depth (~65-75% below the top face) and extent (~40% of edge length) are consistent with model2_deep; not promoted to a scoring mapping"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     }
+    },
+    {
+     "id": "recon_12xyz_stack",
+     "class": "recon",
+     "box_px": [
+      218,
+      52,
+      304,
+      683
+     ],
+     "gloss": "Solver output slice stack, rest shape inflated 1.2x isotropically (excluded)."
+    },
+    {
+     "id": "recon_12z_stack",
+     "class": "recon",
+     "box_px": [
+      330,
+      58,
+      403,
+      677
+     ],
+     "gloss": "Solver output slice stack, rest shape inflated 1.2x along z (excluded)."
+    },
+    {
+     "id": "recon_1xyz_stack",
+     "class": "recon",
+     "box_px": [
+      429,
+      158,
+      502,
+      684
+     ],
+     "gloss": "Solver output slice stack, exact rest shape (excluded)."
+    },
+    {
+     "id": "recon_08x_stack",
+     "class": "recon",
+     "box_px": [
+      529,
+      158,
+      587,
+      684
+     ],
+     "gloss": "Solver output slice stack, rest shape shrunk 0.8x along x (excluded)."
+    },
+    {
+     "id": "recon_08xyz_stack",
+     "class": "recon",
+     "box_px": [
+      609,
+      275,
+      666,
+      685
+     ],
+     "gloss": "Solver output slice stack, rest shape shrunk 0.8x isotropically (excluded)."
+    },
+    {
+     "id": "recon_12xyz_3d",
+     "class": "recon",
+     "box_px": [
+      209,
+      685,
+      318,
+      820
+     ],
+     "gloss": "Solver output 3-D scatter, 1.2(x,y,z) (excluded)."
+    },
+    {
+     "id": "recon_12z_3d",
+     "class": "recon",
+     "box_px": [
+      322,
+      685,
+      413,
+      820
+     ],
+     "gloss": "Solver output 3-D scatter, 1.2z (excluded)."
+    },
+    {
+     "id": "recon_1xyz_3d",
+     "class": "recon",
+     "box_px": [
+      417,
+      685,
+      511,
+      815
+     ],
+     "gloss": "Solver output 3-D scatter, 1(x,y,z) (excluded)."
+    },
+    {
+     "id": "recon_08x_3d",
+     "class": "recon",
+     "box_px": [
+      515,
+      690,
+      597,
+      812
+     ],
+     "gloss": "Solver output 3-D scatter, 0.8x (excluded)."
+    },
+    {
+     "id": "recon_08xyz_3d",
+     "class": "recon",
+     "box_px": [
+      602,
+      690,
+      678,
+      812
+     ],
+     "gloss": "Solver output 3-D scatter, 0.8(x,y,z) (excluded)."
+    },
+    {
+     "id": "colorbar",
+     "class": "plot",
+     "box_px": [
+      695,
+      560,
+      742,
+      715
+     ],
+     "gloss": "Modulus colorbar pair, 0.001-1 MPa."
+    }
+   ],
+   "notes": "gt atoms kept with mapping null (honest withholding; see mapping status). Column labels ('Ground truth', '1.2(x,y,z)', ...) at y~855-875 and the axis triad at lower left are annotations, not subplots."
+  },
+  {
+   "figure": 10,
+   "file": "tactile_elastography_fig10.png",
+   "size_px": [
+    1508,
+    421
+   ],
+   "page_citations": {
+    "caption_page_pdf": 10,
+    "mention_pages_pdf": [
+     10
+    ]
+   },
+   "caption_gloss": "Box plots of inclusion-depth estimation vs reference depth.",
+   "subplots": [
+    {
+     "id": "boxplot_depth_estimation",
+     "class": "plot",
+     "box_px": [
+      74,
+      51,
+      725,
+      330
+     ],
+     "gloss": "Box plots: prediction depth vs reference depth (0.2-0.8 cm), dashed reference grid."
+    },
+    {
+     "id": "dup_fig11_matrices",
+     "class": "plot",
+     "box_px": [
+      782,
+      51,
+      1468,
+      378
+     ],
+     "gloss": "Duplicate rendering of the Fig. 11 matrices and caption captured by this crop; canonical version lives in tactile_elastography_fig11.png.",
+     "note": "duplicate-of: figure 11; excluded from any counting beyond coverage"
+    }
+   ],
+   "notes": "The crop spans both print columns; the right half duplicates Fig. 11 content."
+  },
+  {
+   "figure": 11,
+   "file": "tactile_elastography_fig11.png",
+   "size_px": [
+    801,
+    454
+   ],
+   "page_citations": {
+    "caption_page_pdf": 10,
+    "mention_pages_pdf": [
+     10
+    ]
+   },
+   "caption_gloss": "Inclusion-recognition experiment matrices: (a) inter-model similarity, (b) human-judgment confusion, (c) inversion-based confusion.",
+   "subplots": [
+    {
+     "id": "a_similarity_matrix",
+     "class": "plot",
+     "box_px": [
+      75,
+      51,
+      290,
+      273
+     ],
+     "gloss": "3x3 similarity matrix between test models."
+    },
+    {
+     "id": "b_confusion_human",
+     "class": "plot",
+     "box_px": [
+      289,
+      51,
+      500,
+      273
+     ],
+     "gloss": "3x3 confusion matrix, human-based recognition."
+    },
+    {
+     "id": "c_confusion_elastography",
+     "class": "plot",
+     "box_px": [
+      499,
+      51,
+      705,
+      273
+     ],
+     "gloss": "3x3 confusion matrix, inversion-based recognition."
+    },
+    {
+     "id": "colorbar",
+     "class": "plot",
+     "box_px": [
+      716,
+      60,
+      740,
+      220
+     ],
+     "gloss": "Shared 0-1 colorbar."
+    }
+   ],
+   "notes": "All heatmap tables; no modulus-field imagery."
+  },
+  {
+   "figure": 12,
+   "file": "tactile_elastography_fig12.png",
+   "size_px": [
+    801,
+    893
+   ],
+   "page_citations": {
+    "caption_page_pdf": 11,
+    "mention_pages_pdf": [
+     11
+    ]
+   },
+   "caption_gloss": "Uncertainty-driven sampling-strategy demonstrations: prescribed phantoms, per-update sampling-point layouts, and progressively updated solver outputs with normalized-correlation scores.",
+   "subplots": [
+    {
+     "id": "a_gt_3d",
+     "class": "gt",
+     "box_px": [
+      100,
+      194,
+      190,
+      258
+     ],
+     "gloss": "Prescribed modulus: hemispherical phantom with two stiff inclusions, translucent scatter ('Ground Truth').",
+     "mapping": {
+      "entry": null,
+      "status": "no buildable counterpart: hemispherical phantom with TWO separate inclusions; nearest library entries (fig4g_hemisphere_blobs - one 3-blob region; hemisphere_mickey_mouse_inclusion - one head+ears region) do not match the two-inclusion layout (visual inspection)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": 0,
+      "elevation_deg_approx": 15,
+      "note": "near side-on dome view; refine in scoring stage"
+     }
+    },
+    {
+     "id": "a_sampling_discs",
+     "class": "plot",
+     "box_px": [
+      280,
+      80,
+      660,
+      172
+     ],
+     "gloss": "Five top-down dome views marking accumulated sampling points after updates 1,3,5,7,9."
+    },
+    {
+     "id": "a_recon_domes",
+     "class": "recon",
+     "box_px": [
+      280,
+      195,
+      660,
+      258
+     ],
+     "gloss": "Five updated solver outputs (translucent domes) after updates 1-9 (excluded)."
+    },
+    {
+     "id": "a_colorbar",
+     "class": "plot",
+     "box_px": [
+      695,
+      95,
+      745,
+      265
+     ],
+     "gloss": "Modulus colorbar, 0.001-1 MPa."
+    },
+    {
+     "id": "b_gt_3d",
+     "class": "gt",
+     "box_px": [
+      62,
+      395,
+      234,
+      478
+     ],
+     "gloss": "Prescribed modulus: toy-like quadruped phantom with two stiff inclusions, translucent scatter ('Ground Truth').",
+     "mapping": {
+      "entry": null,
+      "status": "no buildable counterpart: free-form toy-like (quadruped) phantom with two inclusions; no library entry has this outer geometry"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -20,
+      "elevation_deg_approx": 20,
+      "note": "3/4 view of the quadruped; refine in scoring stage"
+     }
+    },
+    {
+     "id": "b_recon_row1",
+     "class": "recon",
+     "box_px": [
+      215,
+      395,
+      650,
+      478
+     ],
+     "gloss": "Updated solver outputs after sampling updates 1 and 3, sampling points overlaid (excluded)."
+    },
+    {
+     "id": "b_recon_row2",
+     "class": "recon",
+     "box_px": [
+      25,
+      598,
+      665,
+      685
+     ],
+     "gloss": "Updated solver outputs after updates 5, 7, 9 (excluded)."
+    },
+    {
+     "id": "b_colorbar",
+     "class": "plot",
+     "box_px": [
+      690,
+      555,
+      745,
+      690
+     ],
+     "gloss": "Modulus colorbar, 0.001-0.8 MPa."
+    }
+   ],
+   "notes": "s-value annotations under result rows are annotations, not subplots."
+  },
+  {
+   "figure": 13,
+   "file": "tactile_elastography_fig13.png",
+   "size_px": [
+    801,
+    669
+   ],
+   "page_citations": {
+    "caption_page_pdf": 11,
+    "mention_pages_pdf": [
+     11
+    ]
+   },
+   "caption_gloss": "Robot-assisted data processing: (a) manipulator positions the sensor over the object; (b) tactile signals mapped to object-frame displacement/force via the tracked sensor pose.",
+   "subplots": [
+    {
+     "id": "a_photo_robot",
+     "class": "apparatus",
+     "box_px": [
+      25,
+      22,
+      380,
+      463
+     ],
+     "gloss": "Photograph: 7-DoF manipulator, tactile sensor end-effector, object platform (annotated)."
+    },
+    {
+     "id": "b_schematic_processing",
+     "class": "apparatus",
+     "box_px": [
+      385,
+      25,
+      750,
+      463
+     ],
+     "gloss": "Schematic: sensor-pose frames, displacement/force transform equations, tactile frame inset."
+    }
+   ],
+   "notes": "Hardware photo + setup schematic only."
+  },
+  {
+   "figure": 14,
+   "file": "tactile_elastography_fig14.png",
+   "size_px": [
+    800,
+    394
+   ],
+   "page_citations": {
+    "caption_page_pdf": 12,
+    "mention_pages_pdf": [
+     11,
+     13
+    ]
+   },
+   "caption_gloss": "Physical specimens for the hardware experiment: (a) soft cube with stiff spherical inclusion, (b) soft cube with a void, (c) human hand with marked perception area.",
+   "subplots": [
+    {
+     "id": "a_photos_cube_inclusion",
+     "class": "apparatus",
+     "box_px": [
+      126,
+      51,
+      300,
+      231
+     ],
+     "gloss": "Four photographs of the cube-with-inclusion specimen."
+    },
+    {
+     "id": "b_photos_cube_hole",
+     "class": "apparatus",
+     "box_px": [
+      312,
+      51,
+      486,
+      231
+     ],
+     "gloss": "Four photographs of the cube-with-void specimen."
+    },
+    {
+     "id": "c_hand_illustration",
+     "class": "apparatus",
+     "box_px": [
+      500,
+      51,
+      673,
+      231
+     ],
+     "gloss": "Illustration of the hand with the perception area marked."
+    }
+   ],
+   "notes": "Physical-specimen photos; the prescribed DESIGNS of (a)/(b) appear as gt panels in Fig. 15."
+  },
+  {
+   "figure": 15,
+   "file": "tactile_elastography_fig15.png",
+   "size_px": [
+    1532,
+    501
+   ],
+   "page_citations": {
+    "caption_page_pdf": 13,
+    "mention_pages_pdf": [
+     12
+    ]
+   },
+   "caption_gloss": "Hardware-experiment results: designed specimen layouts, ultrasound reference images (with SSIM annotations), and solver outputs as tilted slice stacks plus translucent cubes; (c) human-hand trial.",
+   "subplots": [
+    {
+     "id": "a_gt_designed_slice",
+     "class": "gt",
+     "box_px": [
+      68,
+      120,
+      170,
+      222
+     ],
+     "gloss": "Prescribed design, specimen (a): binary cross-section, stiff sphere (white) in compliant matrix (black).",
+     "mapping": {
+      "entry": null,
+      "status": "no buildable counterpart: physical-specimen design (cube with one large stiff sphere); dimensions/contrast of the hardware phantom are not replicated by any library spec (model1_shallow/model2_deep use a 2 mm sphere at different relative depth)"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "central cross-section through the sphere",
+      "look": "front view, normal to the section"
+     }
+    },
+    {
+     "id": "a_ultrasound",
+     "class": "plot",
+     "box_px": [
+      178,
+      66,
+      280,
+      150
+     ],
+     "gloss": "Ultrasound B-mode reference image of specimen (a); annotated SSIM:0.3048 vs the design."
+    },
+    {
+     "id": "a_recon_slice_stack",
+     "class": "recon",
+     "box_px": [
+      380,
+      80,
+      492,
+      345
+     ],
+     "gloss": "Solver output: tilted stack of modulus slices, specimen (a); annotated SSIM:0.5684 (excluded)."
+    },
+    {
+     "id": "a_gt_designed_3d",
+     "class": "gt",
+     "box_px": [
+      66,
+      226,
+      175,
+      338
+     ],
+     "gloss": "Prescribed design, specimen (a): translucent cube with the stiff sphere.",
+     "mapping": {
+      "entry": null,
+      "status": "no buildable counterpart: physical-specimen design (cube with one large stiff sphere); dimensions/contrast of the hardware phantom are not replicated by any library spec (model1_shallow/model2_deep use a 2 mm sphere at different relative depth)"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     }
+    },
+    {
+     "id": "a_recon_3d",
+     "class": "recon",
+     "box_px": [
+      291,
+      224,
+      388,
+      336
+     ],
+     "gloss": "Solver output: translucent cube, diffuse stiff region (excluded)."
+    },
+    {
+     "id": "a_colorbar",
+     "class": "plot",
+     "box_px": [
+      499,
+      212,
+      514,
+      312
+     ],
+     "gloss": "Modulus colorbar, 0.001-4 MPa."
+    },
+    {
+     "id": "b_gt_designed_slice",
+     "class": "gt",
+     "box_px": [
+      531,
+      120,
+      633,
+      222
+     ],
+     "gloss": "Prescribed design, specimen (b): binary cross-section, corner void (black) in matrix (white).",
+     "mapping": {
+      "entry": null,
+      "status": "no buildable counterpart: cube with a corner void; tetgen FILLS cavities (settled finding) so a void phantom would need near-zero-E element emulation - no such library entry exists"
+     },
+     "camera_intent": {
+      "view": "planar_slice",
+      "plane": "central cross-section through the void",
+      "look": "front view, normal to the section"
+     }
+    },
+    {
+     "id": "b_ultrasound",
+     "class": "plot",
+     "box_px": [
+      640,
+      66,
+      743,
+      150
+     ],
+     "gloss": "Ultrasound B-mode reference image of specimen (b); annotated SSIM:0.4016."
+    },
+    {
+     "id": "b_recon_slice_stack",
+     "class": "recon",
+     "box_px": [
+      848,
+      80,
+      952,
+      345
+     ],
+     "gloss": "Solver output: tilted slice stack, specimen (b); annotated SSIM:0.5823 (excluded)."
+    },
+    {
+     "id": "b_gt_designed_3d",
+     "class": "gt",
+     "box_px": [
+      521,
+      226,
+      635,
+      341
+     ],
+     "gloss": "Prescribed design, specimen (b): translucent cube with the void region.",
+     "mapping": {
+      "entry": null,
+      "status": "no buildable counterpart: cube with a corner void; tetgen FILLS cavities (settled finding) so a void phantom would need near-zero-E element emulation - no such library entry exists"
+     },
+     "camera_intent": {
+      "view": "3d_translucent_scatter",
+      "azimuth_deg_approx": -37.5,
+      "elevation_deg_approx": 30,
+      "note": "oblique 3/4 view, x toward lower-left, y toward lower-right; numeric params refined in scoring stage"
+     }
+    },
+    {
+     "id": "b_recon_3d",
+     "class": "recon",
+     "box_px": [
+      753,
+      238,
+      850,
+      336
+     ],
+     "gloss": "Solver output: translucent cube (excluded)."
+    },
+    {
+     "id": "b_colorbar",
+     "class": "plot",
+     "box_px": [
+      962,
+      212,
+      978,
+      311
+     ],
+     "gloss": "Modulus colorbar, 0.001-2.5 MPa."
+    },
+    {
+     "id": "c_ultrasound_pair_green",
+     "class": "plot",
+     "box_px": [
+      1022,
+      80,
+      1150,
+      195
+     ],
+     "gloss": "Hand trial: ultrasound image pair (green-framed site)."
+    },
+    {
+     "id": "c_ultrasound_pair_blue",
+     "class": "plot",
+     "box_px": [
+      1187,
+      80,
+      1311,
+      195
+     ],
+     "gloss": "Hand trial: ultrasound image pair (blue-framed site)."
+    },
+    {
+     "id": "c_ultrasound_pair_red",
+     "class": "plot",
+     "box_px": [
+      1015,
+      230,
+      1165,
+      348
+     ],
+     "gloss": "Hand trial: ultrasound image pair (red-framed site)."
+    },
+    {
+     "id": "c_cube_slice_planes",
+     "class": "plot",
+     "box_px": [
+      1175,
+      225,
+      1330,
+      348
+     ],
+     "gloss": "Hand trial: translucent volume with color-framed planes locating the ultrasound sections."
+    },
+    {
+     "id": "c_recon_slice_stack",
+     "class": "recon",
+     "box_px": [
+      1335,
+      80,
+      1430,
+      345
+     ],
+     "gloss": "Solver output: tilted slice stack for the hand perception volume (excluded)."
+    },
+    {
+     "id": "c_colorbar",
+     "class": "plot",
+     "box_px": [
+      1442,
+      212,
+      1457,
+      312
+     ],
+     "gloss": "Modulus colorbar, 0.001-4 MPa."
+    }
+   ],
+   "notes": "Ultrasound panels are reference measurements from a second modality - classed plot (not gt: they are not prescribed modulus fields; not recon: not the tactile inverse solver's output). 'Designed Model' panels ARE prescribed specimen layouts, hence gt, but have no buildable library counterpart (mapping null)."
+  }
+ ],
+ "coverage": {
+  "per_figure_class_counts": {
+   "fig1": {
+    "apparatus": 1,
+    "plot": 2,
+    "recon": 1
+   },
+   "fig2": {
+    "apparatus": 4
+   },
+   "fig3": {
+    "plot": 1
+   },
+   "fig4": {
+    "gt": 28,
+    "recon": 28,
+    "plot": 3
+   },
+   "fig5": {
+    "recon": 12,
+    "plot": 1
+   },
+   "fig6": {
+    "gt": 4,
+    "plot": 1
+   },
+   "fig7": {
+    "gt": 6,
+    "recon": 4,
+    "plot": 1
+   },
+   "fig8": {
+    "plot": 5,
+    "apparatus": 1,
+    "gt": 14,
+    "recon": 8
+   },
+   "fig9": {
+    "gt": 9,
+    "recon": 10,
+    "plot": 1
+   },
+   "fig10": {
+    "plot": 2
+   },
+   "fig11": {
+    "plot": 4
+   },
+   "fig12": {
+    "gt": 2,
+    "plot": 3,
+    "recon": 3
+   },
+   "fig13": {
+    "apparatus": 2
+   },
+   "fig14": {
+    "apparatus": 3
+   },
+   "fig15": {
+    "gt": 4,
+    "plot": 9,
+    "recon": 5
+   }
+  },
+  "subplot_total": 182,
+  "gt_atoms_total": 67,
+  "gt_atoms_with_entry_mapping": 52,
+  "gt_atoms_mapping_null": 15
+ }
+}

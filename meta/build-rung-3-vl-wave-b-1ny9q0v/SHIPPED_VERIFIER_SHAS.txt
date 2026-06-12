@@ -1,0 +1,2 @@
+a016396a1891a0dd16f18ab1916bb6927c49ca1758c8666baee31ec1331fdc65  samples/verify_all.py
+732e4a49276f1587e2c258d2bbd40ac88000e8e06d893533693871151bedf0eb  samples/verify_wave_b.py

@@ -1,0 +1,56 @@
+{
+  "name": "hemisphere_mickey_mouse",
+  "outer_geometry": "hemisphere",
+  "dimensions": {
+    "radius_m": 0.04
+  },
+  "E_matrix": {
+    "requested": 100000.0,
+    "applied": 100000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "blobs",
+      "pose": {
+        "blobs": [
+          {
+            "center_m": [
+              0.0,
+              0.0,
+              0.018
+            ],
+            "radius_m": 0.008
+          },
+          {
+            "center_m": [
+              -0.0085,
+              0.0,
+              0.0285
+            ],
+            "radius_m": 0.005
+          },
+          {
+            "center_m": [
+              0.0085,
+              0.0,
+              0.0285
+            ],
+            "radius_m": 0.005
+          }
+        ]
+      },
+      "E": {
+        "requested": 1000000.0,
+        "applied": 1000000.0
+      }
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "notes": [
+    "CANONICAL MICKEY-MOUSE silhouette (WAVE_B1_CONTRACT M.3): exactly THREE spheres in ONE 'blobs' inclusion \u2014 one head (radius 8 mm) plus two clearly DISTINCT ears (radius 5 mm each, 0.625 ratio). Head center (0, 0, 18 mm); ear centers at (\u00b18.5, 0, 28.5 mm), symmetrically placed. Each ear center distance to head = 13.5 mm \u2265 13 mm (r_head + r_ear), ensuring ears are tangent-or-separated and read as distinct silhouette features, never merged into the head. Ears do not overlap each other (center distance 17 mm > 2\u00d7r_ear = 10 mm). All blobs strictly interior to dome-up hemisphere (flat base z=0, apex z=40 mm). 10x E contrast (soft matrix 1e5 Pa, hard blobs 1e6 Pa) is validator-clean. Request honored exactly; no substitutions."
+  ]
+}

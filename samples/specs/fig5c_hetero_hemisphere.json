@@ -1,0 +1,130 @@
+{
+  "name": "fig5c_hetero_hemisphere",
+  "outer_geometry": "hemisphere",
+  "dimensions": {
+    "radius_m": 0.04
+  },
+  "E_matrix": {
+    "requested": 200000.0,
+    "applied": 200000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.01,
+          0.005,
+          0.025
+        ],
+        "radius_m": 0.008
+      },
+      "E": {
+        "requested": 1200000.0,
+        "applied": 1000000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    },
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          -0.015,
+          -0.005,
+          0.015
+        ],
+        "radius_m": 0.009
+      },
+      "E": {
+        "requested": 600000.0,
+        "applied": 600000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    },
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.005,
+          -0.015,
+          0.01
+        ],
+        "radius_m": 0.008
+      },
+      "E": {
+        "requested": 80000.0,
+        "applied": 80000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    },
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          -0.005,
+          0.015,
+          0.02
+        ],
+        "radius_m": 0.007
+      },
+      "E": {
+        "requested": 300000.0,
+        "applied": 300000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    },
+    {
+      "shape": "sphere",
+      "pose": {
+        "center_m": [
+          0.0,
+          0.0,
+          0.009
+        ],
+        "radius_m": 0.009
+      },
+      "E": {
+        "requested": 150000.0,
+        "applied": 150000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "approximation": true,
+  "citation": "printed p. 3728 / raw page 7",
+  "provenance": {
+    "paper": "Xiang et al., \"Tactile Elastography\", IEEE Transactions on Robotics, vol. 41, 2025 (papers/10.1109_tro.2025.3577024.pdf; printed pages 3722-3737)",
+    "replicates": "Fig. 5(c) \u2014 heterogeneous hemisphere (printed p. 3728 / raw page 7; slice label x=-0.0 cm)",
+    "approximation_table": "meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md",
+    "frame": "Spec frame: hemisphere DOME-UP, flat base on z=0 (fixed), apex at z=0.040 m, axis +z through (x,y)=(0,0); identical to the table's frame \u2014 coordinates carry over verbatim (one D-I2 nudge listed below). Dome-up per Contract G-C2. Spec frame == world frame (Contract D).",
+    "values": {
+      "hemisphere_R_0.040_m": "approximation:true \u2014 radius reused from fig4g_hemisphere_blobs; Fig. 5(c) gives no independent scale (printed p. 3728). 'Hemisphere' + dome-up: caption + inset",
+      "material_model": "the paper gives NO analytic heterogeneous field \u2014 the entire blob parameterization (count, centers, radii, per-blob E) is replica-designed (approximation:true) to reproduce the random-looking smooth GT distribution on the jet 0.001-1.5 MPa colorbar (printed p. 3728 / raw page 7); expressed as a multi-region inclusion list (5 spheres, one E each) per the Wave B schema extension",
+      "blob_table": "approximation:true (all) \u2014 centers (m)/radius (m)/E_req (Pa): b1 (+0.010,+0.005,+0.025)/0.008/1.2e6 (hottest); b2 (-0.015,-0.005,+0.015)/0.009/6e5; b3 (+0.005,-0.015,+0.010)/0.008/8e4 (softest); b4 (-0.005,+0.015,+0.020)/0.007/3e5; b5 (0.000,0.000,+0.008)/0.009/1.5e5 (b5 z nudged, see below) (printed p. 3728)",
+      "E_matrix_2e5_Pa": "approximation:false \u2014 paper-stated uniform 0.2 MPa initial/background modulus (printed p. 3727)",
+      "contrast_check": "applied min 8e4 Pa, max 1e6 Pa -> 12.5x <= 100x cap; max clamped from 1.2e6 Pa (printed p. 3728)",
+      "bottom_face_fixed": "paper-stated kc=1000 rigid bottom attachment (printed p. 3727); the fixed-bottom-face mapping is a replica convention (approximation:false for the BC itself) (flat circular base z=0)"
+    },
+    "beyond_table_adjustments": [
+      "b5 center z: table +0.008 m -> +0.009 m (1 mm up; sphere bottom was 1 mm below the z=0 base plane; now exactly tangent). Forced by WAVE_B_CONTRACT D-I2 (region AABB within body AABB); below the table's pixel-read resolution."
+    ]
+  },
+  "notes": [
+    "Wave B paper-replica entry authored strictly from meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md; spec-authoring step only \u2014 no GPU build performed here.",
+    "E values on disk are post-ceiling_validator {requested, applied} pairs; the builder consumes 'applied' only (FORMAL_CONTRACT C.6 / Contract H).",
+    "Heterogeneous entry: 5 sphere regions, one E each; hemisphere dome-up (G-C2).",
+    "Expected validator warnings: E_ABOVE_CEILING on inclusions[0].E (1.2e6 -> 1e6 Pa) + CONTRAST_ABOVE_DEFAULT advisory (12.5x)."
+  ],
+  "tag": "B",
+  "category": "B"
+}

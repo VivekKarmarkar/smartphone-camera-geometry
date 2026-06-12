@@ -1,0 +1,77 @@
+{
+  "name": "fig4a_cube_cake",
+  "outer_geometry": "box",
+  "dimensions": {
+    "size_m": [
+      0.02,
+      0.02,
+      0.02
+    ]
+  },
+  "E_matrix": {
+    "requested": 200000.0,
+    "applied": 200000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "cake",
+      "pose": {
+        "tiers": [
+          {
+            "base_center_m": [
+              0.01,
+              0.01,
+              0.009
+            ],
+            "radius_m": 0.005,
+            "height_m": 0.0045
+          },
+          {
+            "base_center_m": [
+              0.01,
+              0.01,
+              0.0135
+            ],
+            "radius_m": 0.003,
+            "height_m": 0.005
+          }
+        ]
+      },
+      "E": {
+        "requested": 3000000.0,
+        "applied": 1000000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "approximation": true,
+  "citation": "printed p. 3728 / raw page 7",
+  "provenance": {
+    "paper": "Xiang et al., \"Tactile Elastography\", IEEE Transactions on Robotics, vol. 41, 2025 (papers/10.1109_tro.2025.3577024.pdf; printed pages 3722-3737)",
+    "replicates": "Fig. 4(a) \u2014 cube with a hard two-tier cake-shaped inclusion (printed p. 3728 / raw page 7)",
+    "approximation_table": "meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md",
+    "frame": "Spec frame [0, 0.020]^3 m, z up; bottom face z=0 (fixed), pressed top face z=0.020 m. APPROXIMATION_TABLE.md states cube coordinates in a centered frame (cube z in [-0.010, +0.010] m); every table coordinate is translated by +0.010 m on each axis into this spec frame (pure frame convention per sample_schema.json, not a value change). Spec frame == world frame (Contract A box decision).",
+    "values": {
+      "cube_side_0.020_m": "approximation:true \u2014 side 0.020 m inferred from slice labels (z=0.8 cm, x=0.0 cm, y=0.0 cm; x=-0.15 cm on panels c/d) requiring span within [-1, +1] cm; printed p. 3728 / raw page 7. 'Cube' itself: caption, not approximation",
+      "inclusion_shape_cake": "approximation:false \u2014 caption: 'hard two-tier cake-shaped inclusion' (printed p. 3728); the union-of-2-coaxial-z-cylinders parameterization is the Contract E cake mask",
+      "bottom_tier": "approximation:true \u2014 radius 0.005 m, height 0.0045 m; table z in [-0.001, +0.0035] m -> spec z in [0.009, 0.0135] m, axis through table (0,0) -> spec (0.010, 0.010); gt_a.png y=0.0 slice blob spans ~middle 50% of width at upper-middle height (printed p. 3728)",
+      "top_tier": "approximation:true \u2014 radius 0.003 m, height 0.005 m; table z in [+0.0035, +0.0085] m -> spec z in [0.0135, 0.0185] m; z=0.8 cm slice shows a small (~0.3 cm radius) blob -> top tier crosses z=0.8 cm (printed p. 3728)",
+      "E_matrix_2e5_Pa": "approximation:false \u2014 paper-stated uniform 0.2 MPa initial/background modulus (printed p. 3727)",
+      "E_inclusion_3e6_Pa": "approximation:true \u2014 salmon on the 0.001-4 MPa colorbar read as ~3 MPa (printed p. 3728); exceeds the 1e6 Pa project ceiling -> validator clamps to 1e6 Pa with {requested, applied} provenance (by design, not an error)",
+      "bottom_face_fixed": "paper-stated kc=1000 rigid bottom attachment (printed p. 3727); the fixed-bottom-face mapping is a replica convention (approximation:false for the BC itself)"
+    }
+  },
+  "notes": [
+    "Wave B paper-replica entry authored strictly from meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md; spec-authoring step only \u2014 no GPU build performed here.",
+    "E values on disk are post-ceiling_validator {requested, applied} pairs; the builder consumes 'applied' only (FORMAL_CONTRACT C.6 / Contract H).",
+    "Expected validator warning: E_ABOVE_CEILING on inclusions[0].E (3e6 -> 1e6 Pa)."
+  ],
+  "tag": "B",
+  "category": "B"
+}

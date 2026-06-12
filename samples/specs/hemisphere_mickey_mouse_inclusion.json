@@ -1,0 +1,58 @@
+{
+  "name": "hemisphere_mickey_mouse_inclusion",
+  "outer_geometry": "hemisphere",
+  "dimensions": {
+    "radius_m": 0.01
+  },
+  "E_matrix": {
+    "requested": 100000.0,
+    "applied": 100000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "blobs",
+      "pose": {
+        "blobs": [
+          {
+            "center_m": [
+              0.0,
+              0.0,
+              0.004
+            ],
+            "radius_m": 0.002
+          },
+          {
+            "center_m": [
+              -0.002,
+              0.0,
+              0.006
+            ],
+            "radius_m": 0.0015
+          },
+          {
+            "center_m": [
+              0.002,
+              0.0,
+              0.006
+            ],
+            "radius_m": 0.0015
+          }
+        ]
+      },
+      "E": {
+        "requested": 500000.0,
+        "applied": 500000.0
+      }
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "notes": [
+    "Input 'A sphere' interpreted as hemisphere (dome-up: flat base z=0, apex z=0.01 m). Mickey Mouse inclusion is a single 'blobs' region: one head sphere at (0, 0, 0.004) plus two ear spheres at (\u00b10.002, 0, 0.006). 5x stiffness contrast (soft matrix 100 kPa, stiff inclusion 500 kPa)."
+  ],
+  "tag": "hemisphere_mickey_mouse_inclusion",
+  "category": "C"
+}

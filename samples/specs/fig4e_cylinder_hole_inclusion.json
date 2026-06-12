@@ -1,0 +1,86 @@
+{
+  "name": "fig4e_cylinder_hole_inclusion",
+  "outer_geometry": "cylinder",
+  "dimensions": {
+    "radius_m": 0.055,
+    "height_m": 0.032
+  },
+  "E_matrix": {
+    "requested": 10000.0,
+    "applied": 10000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "sphere",
+      "role": "inclusion",
+      "pose": {
+        "center_m": [
+          0.044,
+          0.0,
+          0.023
+        ],
+        "radius_m": 0.009
+      },
+      "E": {
+        "requested": 100000.0,
+        "applied": 100000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    },
+    {
+      "shape": "cake",
+      "role": "hole",
+      "pose": {
+        "tiers": [
+          {
+            "base_center_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "radius_m": 0.027,
+            "height_m": 0.032
+          }
+        ]
+      },
+      "E": {
+        "requested": 1000.0,
+        "applied": 1000.0
+      },
+      "approximation": true,
+      "citation": "printed p. 3728 / raw page 7"
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "approximation": true,
+  "citation": "printed p. 3728 / raw page 7",
+  "provenance": {
+    "paper": "Xiang et al., \"Tactile Elastography\", IEEE Transactions on Robotics, vol. 41, 2025 (papers/10.1109_tro.2025.3577024.pdf; printed pages 3722-3737)",
+    "replicates": "Fig. 4(e) \u2014 cylinder with a hole AND an inclusion (printed p. 3728 / raw page 7)",
+    "approximation_table": "meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md",
+    "frame": "Spec frame: axis +z through (x,y)=(0,0), base disk z=0 (fixed), top face z=0.032 m; identical to the table's frame (base at z=0) \u2014 coordinates carry over verbatim. Spec frame == world frame (Contract D baked-STL decision).",
+    "values": {
+      "cylinder_R_0.055_m_H_0.032_m": "approximation:true \u2014 side-view (x=0.0 cm) aspect w/h=3.70 pixel-measured -> 2R ~ 3.7H; slice z=3.0 cm inside the body -> H > 3 cm -> H ~ 3.2 cm, R ~ 5.5 cm (printed p. 3728)",
+      "hole_region": "hole PRESENCE approximation:false (caption); radius 0.027 m + coaxial placement approximation:true (dark band ~0.52 of diameter in the y=0.0 slice, full height; printed p. 3728). Modeled as a single-tier cake region with role:'hole' at the 1e3 Pa validator floor \u2014 tetgen FILLS cavities (project convention, verified in hetero_tests/test5.py; WAVE_B_CONTRACT Contract I)",
+      "inclusion_sphere": "approximation:true \u2014 center (+0.044, 0, +0.023) m, radius 0.009 m, touching the lateral wall near the top face; z=3.0 cm slice salmon blob at the right rim (x ~ +0.8R, y ~ 0); y=0.0 slice blob at right end, upper half (printed p. 3728)",
+      "E_design_contrast_cap_anchor": "CONTRAST-CAP ANCHOR (WAVE_B_CONTRACT Contract H): the hole's requested E = 1e3 Pa (the paper-stated el floor, printed p. 3727 \u2014 NOT an approximation) pins the post-bounds contrast anchor, so ALL applied E must lie in [1e3, 1e5] Pa. The paper-derived raw values \u2014 matrix 2e5 Pa (stated 0.2 MPa, printed p. 3727); inclusion ~1.5e6 Pa (salmon on the 0.001-2 MPa colorbar, approximation:true, printed p. 3728) \u2014 are RESCALED by replica design to requested matrix 1e4 Pa and inclusion 1e5 Pa, preserving the ordering hole << matrix << inclusion under the 100x cap (H-C3 authoring discipline). Recorded here because feeding the raw values through the clamp pipeline (2e5 -> 1e5, 1.5e6 -> 1e5) would collapse matrix and inclusion to the same applied value, destroying the figure's three-band structure",
+      "bottom_face_fixed": "paper-stated kc=1000 rigid bottom attachment (printed p. 3727); the fixed-bottom-face mapping is a replica convention (approximation:false for the BC itself) (bottom disk z=0)"
+    },
+    "beyond_table_adjustments": [
+      "inclusion sphere center z: table +0.024 m -> +0.023 m (1 mm down). The table value put the sphere top at z=0.033 m, 1 mm above the 0.032 m top face; nudged to exact top-face tangency to satisfy region interiority (WAVE_B_CONTRACT D-I2: region AABB within body AABB). Below the table's stated pixel-measurement resolution; still 'touching wall near top'."
+    ]
+  },
+  "notes": [
+    "Wave B paper-replica entry authored strictly from meta/build-rung-3-vl-wave-b-rs8dxo/APPROXIMATION_TABLE.md; spec-authoring step only \u2014 no GPU build performed here.",
+    "E values on disk are post-ceiling_validator {requested, applied} pairs; the builder consumes 'applied' only (FORMAL_CONTRACT C.6 / Contract H).",
+    "Hole-bearing entry: all applied E designed inside [1e3, 1e5] Pa per the contrast-cap anchor (Contract H); hole applied == 1e3 Pa (H-C2).",
+    "Expected validator warning: CONTRAST_ABOVE_DEFAULT advisory only (ratio exactly 100x; value-free, no clamp)."
+  ],
+  "tag": "B",
+  "category": "B"
+}

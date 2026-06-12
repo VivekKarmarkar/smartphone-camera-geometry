@@ -1,0 +1,24 @@
+{
+  "wave": "B.3",
+  "phase": 9,
+  "delivered_utc": "2026-06-11",
+  "channel": "SendUserFile",
+  "status": "proactive",
+  "files": [
+    "/home/vivekkarmarkar/Python Files/smartphone-camera-geometry/perceptual_loss/scoreboard.md",
+    "/home/vivekkarmarkar/Python Files/smartphone-camera-geometry/perceptual_loss/atoms_b3/atom_fig7_gt_m2_z0.7cm_model2_deep.png",
+    "/home/vivekkarmarkar/Python Files/smartphone-camera-geometry/perceptual_loss/atoms_b3/atom_fig4_e_gt_z_slice_fig4e_cylinder_hole_inclusion.png",
+    "/home/vivekkarmarkar/Python Files/smartphone-camera-geometry/perceptual_loss/atoms_b3/atom_fig4_b_gt_z_slice_fig4b_cube_torus.png",
+    "/home/vivekkarmarkar/Python Files/smartphone-camera-geometry/meta/build-rung-3-vl-wave-b-rkek7z/gui_b3_screenshot.png"
+  ],
+  "file_uuids": {
+    "scoreboard.md": "f6cd29c1-583e-4a09-ad75-461de4ff2d8b",
+    "atom_fig7_gt_m2_z0.7cm_model2_deep.png": "a4285797-73d5-46ff-a0a9-13afc35aaf02",
+    "atom_fig4_e_gt_z_slice_fig4e_cylinder_hole_inclusion.png": "ecc1fcde-2540-49b8-854f-4c36ec95cc59",
+    "atom_fig4_b_gt_z_slice_fig4b_cube_torus.png": "d66c4885-9a2d-4c1c-a509-876a75522e31",
+    "gui_b3_screenshot.png": "5cedb9ae-58a5-4f3c-ae14-16f43894d786"
+  },
+  "caption": "Wave B.3 complete — slice-family re-score under the registered v2 metric (scoreboard v3 attached). All 41 re-scored slice atoms improved on their B.2 rows: best 0.0465, median 0.4451, vs the B.2 slice band of 0.64-1.10 (and 0 anticorrelated atoms remain, down from 8). Calibration separates cleanly under the identical v2 prep: matched 0.757655 vs mismatched 0.854356. Atoms attached: fig7 z=0.7 cm depth-stack (0.7536, the matched-floor anchor against Xiang et al., IEEE T-RO 2025, DOI 10.1109/tro.2025.3577024), fig4e cylinder-hole-inclusion section (0.0966, structured agreement), and fig4b torus section (0.8405, the worst case — print-side faceted-element rendering vs our smooth C0 ring). The GUI screenshot shows the new controls: a Meshless render checkbox (next to Impressionist) plus AI suggestion and AI batch buttons. To pick them up, close any open Sample Library window and relaunch from the project root with: DISPLAY=:1 python3 samples/gui_sample_library.py (system python3, not the venv).",
+  "gui_process_state": "not running",
+  "relaunch_note": "Close any open Sample Library window, then from the project root run: DISPLAY=:1 python3 samples/gui_sample_library.py — SYSTEM python3, never .venv/bin/python (cairo/GTK are system packages) — to pick up the new Meshless checkbox + AI suggestion / AI batch buttons."
+}

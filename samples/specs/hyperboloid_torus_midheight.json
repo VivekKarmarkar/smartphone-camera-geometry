@@ -1,0 +1,41 @@
+{
+  "name": "hyperboloid_torus_midheight",
+  "outer_geometry": "hyperboloid",
+  "dimensions": {
+    "waist_radius_m": 0.02,
+    "c_m": 0.04,
+    "height_m": 0.06
+  },
+  "E_matrix": {
+    "requested": 100000.0,
+    "applied": 100000.0
+  },
+  "nu": 0.45,
+  "inclusions": [
+    {
+      "shape": "torus",
+      "pose": {
+        "center_m": [
+          0.0,
+          0.0,
+          0.03
+        ],
+        "major_radius_m": 0.01,
+        "minor_radius_m": 0.003
+      },
+      "E": {
+        "requested": 1000000.0,
+        "applied": 1000000.0
+      }
+    }
+  ],
+  "route": "fem_internals",
+  "boundary": {
+    "bottom_face_fixed": true
+  },
+  "notes": [
+    "Wave B hyperboloid pattern: height = 6 cm (0.06 m); waist_radius = 2 cm (0.02 m); c = 4 cm (0.04 m) controlling flare to ~2.5 cm at top/bottom. Embedded torus at mid-height z = 3 cm with major_radius = 1 cm (2 cm major diameter as specified), minor_radius = 3 mm (standard proportions for embedded torus). Stiffness 10x honored: E_matrix = 1e5 Pa, E_torus = 1e6 Pa. Hyperboloid spec frame: axis +z through (0,0), bottom at z=0, fixed. Torus fully interior: outer edge 1.3 cm from axis fits within waist radius 2 cm. Request honored exactly; standard tube proportions inferred from major diameter spec."
+  ],
+  "tag": "ai_suggested",
+  "category": "C"
+}

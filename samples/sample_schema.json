@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartphone-camera-geometry/samples/sample_schema.json",
+  "title": "Rung 3-vL sample spec (Wave A + Wave B additive extension)",
+  "description": "Phantom-library entry for the heterogeneous-stiffness sample library (RUNGS.md 3-vL; SPEC_CHECKLIST items 1-5). Samples are data, not code. All lengths are SI metres in the spec frame (z up). Box outers (Wave A): spec frame [0,L]^3, bottom face z=0, pressed top face z=L; spec frame == world frame by the Contract-A builder decision (Box pos=(L/2,L/2,L/2)). Curved outers (Wave B: cylinder/hemisphere/hyperboloid): axis +z through (x,y)=(0,0), bottom of the body at z=0; the spec frame is BAKED into the factory STL vertices and gs.morphs.Mesh gets pos=(0,0,0), so spec frame == world frame identically (WAVE_B_CONTRACT Contract D). Young's moduli are Pa; each E field is either a plain requested number (pre-validation) or the {requested, applied} provenance pair written by ceiling_validator.py (post-validation).",
+  "type": "object",
+  "required": ["name", "outer_geometry", "dimensions", "E_matrix", "nu", "inclusions", "route", "boundary"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outer_geometry": {
+      "$comment": "Wave A: 'box'. Wave B adds cylinder/hemisphere/hyperboloid additively (WAVE_B_CONTRACT Contract D; SPEC_CHECKLIST item 50). The hemisphere is DOME-UP: flat face at z=0, apex at z=R (G-C2). Wave B.1 adds 'sphere' additively (WAVE_B1_CONTRACT Contract M): full sphere tangent to the plane, baked frame center (0,0,R), AABB z_min == 0. Shape-conditional dimension requiredness is enforced by the top-level allOf, so the box form validates EXACTLY as in Wave A.",
+      "enum": ["box", "cylinder", "hemisphere", "hyperboloid", "sphere"]
+    },
+    "dimensions": {
+      "$comment": "Shape-conditional (see top-level allOf): box -> size_m; cylinder -> radius_m + height_m; hemisphere -> radius_m; hyperboloid -> waist_radius_m + c_m + height_m. The per-shape requiredness (and exclusion of the other shapes' keys) lives in the allOf conditionals so the Wave A box form is byte-equivalent.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "size_m": {
+          "description": "Outer-body edge lengths [x, y, z] in metres.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/positive_number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "radius_m": {
+          "description": "Cylinder, hemisphere or sphere radius in metres (cylinder: base disk radius; hemisphere: dome radius; sphere: full-sphere radius, tangent at z=0).",
+          "$ref": "#/$defs/positive_number"
+        },
+        "height_m": {
+          "description": "Cylinder or hyperboloid height in metres (bottom cap at z=0, top cap at z=height_m).",
+          "$ref": "#/$defs/positive_number"
+        },
+        "waist_radius_m": {
+          "description": "Hyperboloid waist radius a in metres: r(zeta) = a*sqrt(1+(zeta/c)^2), waist at mid-height.",
+          "$ref": "#/$defs/positive_number"
+        },
+        "c_m": {
+          "description": "Hyperboloid shape parameter c in metres (controls flare: end radius = a*sqrt(1+(h/(2c))^2)).",
+          "$ref": "#/$defs/positive_number"
+        }
+      }
+    },
+    "E_matrix": { "$ref": "#/$defs/youngs_modulus" },
+    "nu": {
+      "$comment": "Wave A pins nu = 0.45 (MODEL_NUMERICS row 9). Contract C's envelope constants (E in [1e3, 1e6] Pa, contrast cap 100x) assume this regime; admitting variable nu requires revisiting ceiling_validator.py constants (FORMAL_CONTRACT C.6).",
+      "const": 0.45
+    },
+    "inclusions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/inclusion" }
+    },
+    "route": {
+      "$comment": "Build route. Wave A builds exclusively via fem_internals; the two MPM values are schema-reserved for future entries (SPEC_CHECKLIST items 2, 48).",
+      "enum": ["fem_internals", "mpm_two_entity", "mpm_rigid_inclusion"]
+    },
+    "boundary": {
+      "type": "object",
+      "required": ["bottom_face_fixed"],
+      "additionalProperties": false,
+      "properties": {
+        "bottom_face_fixed": { "type": "boolean" }
+      }
+    },
+    "provenance": {
+      "description": "Free-form provenance: paper citation, page-cited value rationale, known units inconsistencies, frame conventions (SPEC_CHECKLIST items 18, 51).",
+      "type": "object"
+    },
+    "approximation": {
+      "$comment": "Wave B optional provenance flag (additive): true iff any value in this entry is figure-derived / replica-designed rather than paper-stated (APPROXIMATION_TABLE.md). Never invented silently.",
+      "type": "boolean"
+    },
+    "citation": {
+      "$comment": "Wave B optional provenance field (additive): page citation for figure-derived values (e.g. 'printed p. 3728 / raw page 7').",
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tag": {
+      "$comment": "Wave B.1 optional library field (additive, WAVE_B1_CONTRACT Contract O): free-form non-empty label. SCHEMA-OPTIONAL by design (O-C1) — never added to 'required'; presence is enforced one layer up by verify_wave_b1 and the GUI. Benchmark roster entries carry tag 'B'; customs carry a non-empty user tag.",
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "$comment": "Wave B.1 optional library field (additive, WAVE_B1_CONTRACT Contract O): 'B' = benchmark (the 12 wave_b_manifest.json roster ids, undeletable via library_meta.delete_entry), 'C' = custom. SCHEMA-OPTIONAL by design (O-C1); presence enforced by verify_wave_b1 + GUI.",
+      "enum": ["B", "C"]
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "Wave B shape-conditional dimensions (additive): the box branch reproduces the Wave A requirement size_m EXACTLY and excludes the curved-outer keys.",
+      "if": { "properties": { "outer_geometry": { "const": "box" } } },
+      "then": {
+        "properties": {
+          "dimensions": {
+            "required": ["size_m"],
+            "not": { "anyOf": [
+              { "required": ["radius_m"] },
+              { "required": ["height_m"] },
+              { "required": ["waist_radius_m"] },
+              { "required": ["c_m"] }
+            ] }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "outer_geometry": { "const": "cylinder" } } },
+      "then": {
+        "properties": {
+          "dimensions": {
+            "required": ["radius_m", "height_m"],
+            "not": { "anyOf": [
+              { "required": ["size_m"] },
+              { "required": ["waist_radius_m"] },
+              { "required": ["c_m"] }
+            ] }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "outer_geometry": { "const": "hemisphere" } } },
+      "then": {
+        "properties": {
+          "dimensions": {
+            "required": ["radius_m"],
+            "not": { "anyOf": [
+              { "required": ["size_m"] },
+              { "required": ["height_m"] },
+              { "required": ["waist_radius_m"] },
+              { "required": ["c_m"] }
+            ] }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "outer_geometry": { "const": "hyperboloid" } } },
+      "then": {
+        "properties": {
+          "dimensions": {
+            "required": ["waist_radius_m", "c_m", "height_m"],
+            "not": { "anyOf": [
+              { "required": ["size_m"] },
+              { "required": ["radius_m"] }
+            ] }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Wave B.1 sphere branch (additive, WAVE_B1_CONTRACT Contract M): radius_m required, all other dim keys excluded — the existing allOf pattern.",
+      "if": { "properties": { "outer_geometry": { "const": "sphere" } } },
+      "then": {
+        "properties": {
+          "dimensions": {
+            "required": ["radius_m"],
+            "not": { "anyOf": [
+              { "required": ["size_m"] },
+              { "required": ["height_m"] },
+              { "required": ["waist_radius_m"] },
+              { "required": ["c_m"] }
+            ] }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "positive_number": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "point3_m": {
+      "description": "A point [x, y, z] in metres, spec frame.",
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "youngs_modulus": {
+      "description": "Young's modulus in Pa: either a plain positive number (the requested value, pre-validation) or the {requested, applied} pair written by ceiling_validator.py. Non-positive values are unclampable garbage rejected at this schema layer (Contract C step 0); NaN/inf are not representable in JSON and are rejected by the validator on dict input.",
+      "oneOf": [
+        { "$ref": "#/$defs/positive_number" },
+        {
+          "type": "object",
+          "required": ["requested", "applied"],
+          "additionalProperties": false,
+          "properties": {
+            "requested": {
+              "$comment": "Verbatim as entered; never overwritten by re-validation (C-C4: the JSON never lies).",
+              "$ref": "#/$defs/positive_number"
+            },
+            "applied": {
+              "$comment": "Post-clamp value inside [1e3, 1e6] Pa with pairwise contrast <= 100x; the only value the builder may consume (C.6).",
+              "$ref": "#/$defs/positive_number"
+            }
+          }
+        }
+      ]
+    },
+    "pose_sphere": {
+      "$comment": "Wave A sphere pose, moved verbatim from the inline Wave A inclusion.pose object — validates byte-identically.",
+      "type": "object",
+      "required": ["center_m", "radius_m"],
+      "additionalProperties": false,
+      "properties": {
+        "center_m": {
+          "description": "Sphere centre [x, y, z] in metres, spec frame.",
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "radius_m": { "$ref": "#/$defs/positive_number" }
+      }
+    },
+    "pose_cone": {
+      "$comment": "Right circular cone, VERTICAL axis (E-C4): apex at apex_m = (c_x, c_y, a_z); the base centre shares (c_x, c_y) at z = base_z_m (a_z != base_z_m); works apex-up or apex-down (WAVE_B_CONTRACT E.2(2)).",
+      "type": "object",
+      "required": ["apex_m", "base_z_m", "base_radius_m"],
+      "additionalProperties": false,
+      "properties": {
+        "apex_m": { "$ref": "#/$defs/point3_m" },
+        "base_z_m": {
+          "description": "z of the base plane in metres (may be negative in a centered frame).",
+          "type": "number"
+        },
+        "base_radius_m": { "$ref": "#/$defs/positive_number" }
+      }
+    },
+    "pose_torus": {
+      "$comment": "Ring torus, vertical axis (E-C4). HARD R > r (E-C2) is a cross-field comparison enforced at build time by geometry_wave_b.mask_torus, not representable here.",
+      "type": "object",
+      "required": ["center_m", "major_radius_m", "minor_radius_m"],
+      "additionalProperties": false,
+      "properties": {
+        "center_m": { "$ref": "#/$defs/point3_m" },
+        "major_radius_m": { "$ref": "#/$defs/positive_number" },
+        "minor_radius_m": { "$ref": "#/$defs/positive_number" }
+      }
+    },
+    "pose_cake": {
+      "$comment": "Stacked-cylinder cake: union of vertical-axis tiers, each a half-open z-slab [z_i, z_i+h_i) x open disk. Tier z-intervals must be pairwise disjoint (E-C3, enforced at build time by geometry_wave_b.assert_disjoint_tiers). A single tier is a plain cylinder region (e.g. the fig4e coaxial through-hole).",
+      "type": "object",
+      "required": ["tiers"],
+      "additionalProperties": false,
+      "properties": {
+        "tiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["base_center_m", "radius_m", "height_m"],
+            "additionalProperties": false,
+            "properties": {
+              "base_center_m": { "$ref": "#/$defs/point3_m" },
+              "radius_m": { "$ref": "#/$defs/positive_number" },
+              "height_m": { "$ref": "#/$defs/positive_number" }
+            }
+          }
+        }
+      }
+    },
+    "pose_blobs": {
+      "$comment": "Union of spheres (E.2(5)). Blobs SHOULD be pairwise disjoint (F-C8, SOFT — overlap permitted but biases the volume estimate; the sanity band absorbs moderate overlap).",
+      "type": "object",
+      "required": ["blobs"],
+      "additionalProperties": false,
+      "properties": {
+        "blobs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["center_m", "radius_m"],
+            "additionalProperties": false,
+            "properties": {
+              "center_m": { "$ref": "#/$defs/point3_m" },
+              "radius_m": { "$ref": "#/$defs/positive_number" }
+            }
+          }
+        }
+      }
+    },
+    "inclusion": {
+      "type": "object",
+      "required": ["shape", "pose", "E"],
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "$comment": "Wave A: 'sphere' only. Wave B adds cone/torus/cake/blobs additively (WAVE_B_CONTRACT Contract E). A hole is NOT a shape: it is any of these shapes tagged role:'hole' (Contract I) — e.g. the fig4e cylindrical through-hole is a single-tier cake with role:'hole'. The pose form is bound to the shape by the inclusion-level allOf.",
+          "enum": ["sphere", "cone", "torus", "cake", "blobs"]
+        },
+        "role": {
+          "$comment": "OPTIONAL, default 'inclusion' (I-C2) — Wave A specs without this key validate byte-identically. role:'hole' marks an E-floor region: requested E EXACTLY 1e3 Pa (I-C1), applied LAST in the E-map (holes win, E-C1); tetgen FILLS cavities so holes are material regions, never geometric voids (I-C5).",
+          "enum": ["inclusion", "hole"]
+        },
+        "pose": { "type": "object" },
+        "E": { "$ref": "#/$defs/youngs_modulus" },
+        "approximation": {
+          "$comment": "Wave B optional provenance flag (additive): true iff this region's geometry/E is figure-derived (APPROXIMATION_TABLE.md).",
+          "type": "boolean"
+        },
+        "citation": {
+          "$comment": "Wave B optional provenance field (additive): page citation for this region's figure-derived values.",
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "shape": { "const": "sphere" } } },
+          "then": { "properties": { "pose": { "$ref": "#/$defs/pose_sphere" } } }
+        },
+        {
+          "if": { "properties": { "shape": { "const": "cone" } } },
+          "then": { "properties": { "pose": { "$ref": "#/$defs/pose_cone" } } }
+        },
+        {
+          "if": { "properties": { "shape": { "const": "torus" } } },
+          "then": { "properties": { "pose": { "$ref": "#/$defs/pose_torus" } } }
+        },
+        {
+          "if": { "properties": { "shape": { "const": "cake" } } },
+          "then": { "properties": { "pose": { "$ref": "#/$defs/pose_cake" } } }
+        },
+        {
+          "if": { "properties": { "shape": { "const": "blobs" } } },
+          "then": { "properties": { "pose": { "$ref": "#/$defs/pose_blobs" } } }
+        }
+      ]
+    }
+  }
+}
